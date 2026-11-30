@@ -278,6 +278,9 @@ const DOM = {
   resWrong: document.getElementById("resWrong"),
   resTime: document.getElementById("resTime"),
   resWarnings: document.getElementById("resWarnings"),
+  guidanceCard: document.getElementById("guidanceCard"),
+  guidanceDiagnostic: document.getElementById("guidanceDiagnostic"),
+  guidanceChaptersList: document.getElementById("guidanceChaptersList"),
   btnReviewAnswers: document.getElementById("btnReviewAnswers"),
   btnExportResult: document.getElementById("btnExportResult"),
   btnShowLeaderboard: document.getElementById("btnShowLeaderboard"),
@@ -537,6 +540,9 @@ function handleOptionClick(chosenIdx, question) {
     chosenIndex: chosenIdx,
     correctIndex: question.correctIndex,
     isCorrect: isCorrect,
+    chapter: question.chapter || "General",
+    topic: question.topic || "General Concept",
+    studyTip: question.studyTip || "",
     explanation: question.explanation || ""
   });
 
@@ -607,7 +613,163 @@ function finishExam(forcedReason = null) {
   DOM.resTime.textContent = timeFormatted;
   DOM.resWarnings.textContent = AppState.violations;
 
+  renderFocusGuidance(AppState.questions, AppState.userAnswers, AppState.score);
+
   showScreen("result");
+}
+
+// Personalized Chapter & Topic Study Guidance
+function renderFocusGuidance(questions, userAnswers, score) {
+  if (!DOM.guidanceCard || !DOM.guidanceDiagnostic || !DOM.guidanceChaptersList) return;
+
+  const totalQuestions = (questions && questions.length) ? questions.length : 25;
+  const answeredMap = new Map();
+  (userAnswers || []).forEach(ans => {
+    answeredMap.set(ans.questionId, ans);
+  });
+
+  // Group questions by chapter
+  const chaptersMap = new Map();
+
+  questions.forEach(q => {
+    const chap = q.chapter || "General Revision";
+    if (!chaptersMap.has(chap)) {
+      chaptersMap.set(chap, {
+        chapter: chap,
+        total: 0,
+        correct: 0,
+        wrong: 0,
+        weakTopics: [],
+        masteredTopics: []
+      });
+    }
+
+    const chapObj = chaptersMap.get(chap);
+    chapObj.total++;
+
+    const userAns = answeredMap.get(q.id);
+    if (userAns && userAns.isCorrect) {
+      chapObj.correct++;
+      if (q.topic && !chapObj.masteredTopics.includes(q.topic)) {
+        chapObj.masteredTopics.push(q.topic);
+      }
+    } else {
+      chapObj.wrong++;
+      chapObj.weakTopics.push({
+        topic: q.topic || "Core Concept",
+        tip: q.studyTip || q.hint || "Review NCERT chapter examples and practice question patterns.",
+        questionText: q.question
+      });
+    }
+  });
+
+  const chapters = Array.from(chaptersMap.values()).map(c => {
+    c.accuracy = Math.round((c.correct / c.total) * 100);
+    return c;
+  });
+
+  // Sort: lowest accuracy (highest mistakes) first
+  chapters.sort((a, b) => {
+    if (a.accuracy !== b.accuracy) return a.accuracy - b.accuracy;
+    return b.wrong - a.wrong;
+  });
+
+  const weakChapters = chapters.filter(c => c.accuracy < 80);
+  const masteredChapters = chapters.filter(c => c.accuracy >= 80);
+
+  // Overall Diagnostic Advice
+  const overallPct = Math.round((score / totalQuestions) * 100);
+  let diagnosticHtml = "";
+
+  if (overallPct >= 90) {
+    diagnosticHtml = `
+      <strong>Outstanding conceptual mastery (${overallPct}%)!</strong> 
+      ${weakChapters.length ? `You performed exceptionally well. Polish the targeted topic below to ensure a perfect 100%.` : `You demonstrated flawless performance across all tested chapters.`}
+    `;
+  } else if (overallPct >= 70) {
+    diagnosticHtml = `
+      <strong>Strong foundation (${overallPct}%).</strong> 
+      To push your score to the next tier, focus your revision on the <strong>${weakChapters.length} chapter${weakChapters.length === 1 ? '' : 's'}</strong> and concepts highlighted below.
+    `;
+  } else {
+    diagnosticHtml = `
+      <strong>Targeted revision recommended (${overallPct}%).</strong> 
+      Prioritize the chapters below where you lost marks. Carefully study the action tips provided before taking the next test.
+    `;
+  }
+
+  DOM.guidanceDiagnostic.innerHTML = diagnosticHtml;
+  DOM.guidanceChaptersList.innerHTML = "";
+
+  // Render Chapters Requiring Focus
+  if (weakChapters.length) {
+    weakChapters.forEach(chap => {
+      let priorityClass = "medium-priority";
+      let badgeClass = "yellow";
+      let badgeText = "Review Needed";
+      let barClass = "yellow";
+
+      if (chap.accuracy < 50) {
+        priorityClass = "high-priority";
+        badgeClass = "red";
+        badgeText = "High Focus";
+        barClass = "red";
+      }
+
+      const card = document.createElement("div");
+      card.className = `guidance-chapter-card ${priorityClass}`;
+
+      // Build topic tips
+      const topicsHtml = chap.weakTopics.map(w => `
+        <div class="chapter-topic-item">
+          <div class="chapter-topic-title">
+            <ion-icon name="alert-circle-outline" style="color: ${chap.accuracy < 50 ? 'var(--red)' : '#d97706'};"></ion-icon>
+            <span>${escapeHtml(w.topic)}</span>
+          </div>
+          <div class="chapter-topic-tip">
+            💡 ${escapeHtml(w.tip)}
+          </div>
+        </div>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="chapter-card-top">
+          <span class="chapter-name">${escapeHtml(chap.chapter)}</span>
+          <span class="chapter-badge ${badgeClass}">${badgeText} (${chap.correct}/${chap.total} &bull; ${chap.accuracy}%)</span>
+        </div>
+        <div class="chapter-bar-wrap">
+          <div class="chapter-bar-fill ${barClass}" style="width: ${chap.accuracy}%;"></div>
+        </div>
+        <div class="chapter-topics-wrap">
+          ${topicsHtml}
+        </div>
+      `;
+
+      DOM.guidanceChaptersList.appendChild(card);
+    });
+  }
+
+  // Render Mastered Chapters as clean pills
+  if (masteredChapters.length) {
+    const masteredWrap = document.createElement("div");
+    masteredWrap.className = "mastered-summary-pills";
+
+    const pillsHtml = masteredChapters.map(chap => `
+      <span class="mastered-pill">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        ${escapeHtml(chap.chapter)} (${chap.accuracy}%)
+      </span>
+    `).join("");
+
+    masteredWrap.innerHTML = `
+      <div style="width: 100%; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.2rem;">
+        Mastered chapters:
+      </div>
+      ${pillsHtml}
+    `;
+
+    DOM.guidanceChaptersList.appendChild(masteredWrap);
+  }
 }
 
 // Anti-Cheat Focus Tracking
