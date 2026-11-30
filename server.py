@@ -4,7 +4,18 @@ import os
 import socketserver
 
 PORT = 8000
-DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attempts.json")
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".data")
+os.makedirs(DATA_DIR, exist_ok=True)
+DATA_FILE = os.path.join(DATA_DIR, "attempts.json")
+
+# Migrate old root attempts.json if present
+OLD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attempts.json")
+if os.path.exists(OLD_FILE) and not os.path.exists(DATA_FILE):
+    try:
+        import shutil
+        shutil.copyfile(OLD_FILE, DATA_FILE)
+    except Exception:
+        pass
 
 def load_attempts():
     if not os.path.exists(DATA_FILE):

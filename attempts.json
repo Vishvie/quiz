@@ -1,1 +1,447 @@
-[]
+[
+  {
+    "id": "att-1796051100806",
+    "candidateName": "Veenith",
+    "subjectId": "math",
+    "subjectTitle": "Mathematics",
+    "day": 1,
+    "date": "2026-11-30",
+    "timestamp": "2026-11-30T15:05:00.806Z",
+    "score": 8,
+    "totalQuestions": 25,
+    "scorePercent": 32,
+    "correctCount": 8,
+    "wrongCount": 17,
+    "timeTakenFormatted": "00:56",
+    "timeTakenSeconds": 56,
+    "violations": 0,
+    "forcedReason": "",
+    "answers": [
+      {
+        "questionId": 1,
+        "questionText": "If the HCF of 210 and 55 is expressible in the form 210 \u00d7 5 + 55y, and the LCM of 210 and 55 is k, what is the value of y + (k / 110)?",
+        "options": [
+          "1",
+          "2",
+          "-19",
+          "21"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Real Numbers",
+        "topic": "HCF & LCM Linear Combination",
+        "studyTip": "Revise Euclid's division algorithm and expressing HCF as a linear combination ax + by.",
+        "explanation": "HCF(210, 55) = 5. Expressing in linear combination: 210(5) + 55y = 5 => 1050 + 55y = 5 => 55y = -1045 => y = -19. LCM(210, 55) = (210 \u00d7 55) / 5 = 2310 = k. Thus, y + k / 110 = -19 + 2310 / 110 = -19 + 21 = 2."
+      },
+      {
+        "questionId": 2,
+        "questionText": "If \u03b1 and \u03b2 are the zeroes of the quadratic polynomial p(x) = 2x\u00b2 - 7x + 3, what is the value of (\u03b1\u00b2 / \u03b2) + (\u03b2\u00b2 / \u03b1)?",
+        "options": [
+          "343 / 18",
+          "217 / 18",
+          "325 / 18",
+          "49 / 6"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Polynomials",
+        "topic": "Zeroes and Coefficients Relations",
+        "studyTip": "Practice symmetric expressions of zeroes like (alpha^3 + beta^3) / (alpha*beta).",
+        "explanation": "From the polynomial, sum of zeroes \u03b1 + \u03b2 = 7/2 and product \u03b1\u03b2 = 3/2. Using the algebraic identity: \u03b1\u00b3 + \u03b2\u00b3 = (\u03b1 + \u03b2)\u00b3 - 3\u03b1\u03b2(\u03b1 + \u03b2) = (7/2)\u00b3 - 3(3/2)(7/2) = 343/8 - 63/4 = 217/8. Dividing by \u03b1\u03b2 gives 217 / 18."
+      },
+      {
+        "questionId": 3,
+        "questionText": "For what real value(s) of k does the system of linear equations (3k + 1)x + 3y - 2 = 0 and (k\u00b2 + 1)x + (k - 2)y - 5 = 0 have no solution?",
+        "options": [
+          "k = 1",
+          "k = -1",
+          "k = 2",
+          "k = 3"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Pair of Linear Equations",
+        "topic": "Consistency & Parallel Lines",
+        "studyTip": "Review conditions for no solution: a1/a2 = b1/b2 != c1/c2.",
+        "explanation": "For parallel lines (no solution), (3k + 1) / (k\u00b2 + 1) = 3 / (k - 2). Cross-multiplying: (3k + 1)(k - 2) = 3(k\u00b2 + 1) => 3k\u00b2 - 5k - 2 = 3k\u00b2 + 3 => -5k = 5 => k = -1. Checking c1 / c2 = -2 / -5 = 2/5, while b1 / b2 = 3 / (-3) = -1 \u2260 2/5, confirming no solution."
+      },
+      {
+        "questionId": 4,
+        "questionText": "If the roots of the quadratic equation (b - c)x\u00b2 + (c - a)x + (a - b) = 0 are real and equal, then which of the following relations holds?",
+        "options": [
+          "2a = b + c",
+          "2b = a + c",
+          "2c = a + b",
+          "a + b + c = 0"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Quadratic Equations",
+        "topic": "Nature of Roots & Coefficients",
+        "studyTip": "Check for root x = 1 when sum of coefficients equals zero.",
+        "explanation": "Since the sum of coefficients is 0, x = 1 is a root. Since the roots are equal, both roots are 1. The product of roots is (a - b) / (b - c) = 1 => a - b = b - c => 2b = a + c."
+      },
+      {
+        "questionId": 5,
+        "questionText": "In an Arithmetic Progression, the sum of the first n terms is S_n = 3n\u00b2 + 5n, and the m-th term is 164. What is the value of m?",
+        "options": [
+          "26",
+          "27",
+          "28",
+          "25"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Arithmetic Progressions",
+        "topic": "Sum of n Terms to nth Term",
+        "studyTip": "Use formula a_n = S_n - S_{n-1} to derive the general term from S_n.",
+        "explanation": "The n-th term is a_n = S_n - S_{n-1} = (3n\u00b2 + 5n) - [3(n - 1)\u00b2 + 5(n - 1)] = 6n + 2. Setting a_m = 164 => 6m + 2 = 164 => 6m = 162 => m = 27."
+      },
+      {
+        "questionId": 6,
+        "questionText": "If the sum of the first p terms of an AP is equal to the sum of the first q terms (p \u2260 q), what is the sum of its first (p + q) terms?",
+        "options": [
+          "p + q",
+          "p - q",
+          "0",
+          "(p + q) / 2"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Arithmetic Progressions",
+        "topic": "Sum Formula Properties",
+        "studyTip": "Apply S_p = S_q to derive 2a + (p + q - 1)d = 0 to evaluate S_{p+q}.",
+        "explanation": "Given S_p = S_q => p[2a + (p - 1)d] = q[2a + (q - 1)d] => 2a(p - q) + d[p\u00b2 - q\u00b2 - (p - q)] = 0. Factoring out (p - q) \u2260 0 yields 2a + (p + q - 1)d = 0. Therefore, S_{p+q} = [(p + q) / 2][2a + (p + q - 1)d] = [(p + q) / 2](0) = 0."
+      },
+      {
+        "questionId": 7,
+        "questionText": "In \u0394ABC, DE || BC with D on AB and E on AC. If AD / DB = 3 / 5 and the area of \u0394ADE is 18 cm\u00b2, what is the area of quadrilateral BCED?",
+        "options": [
+          "32 cm\u00b2",
+          "50 cm\u00b2",
+          "110 cm\u00b2",
+          "128 cm\u00b2"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Triangles",
+        "topic": "Basic Proportionality & Area Ratios",
+        "studyTip": "Recall the ratio of areas of similar triangles equals the square of the ratio of corresponding sides.",
+        "explanation": "\u0394ADE ~ \u0394ABC. Since AD / AB = 3 / (3 + 5) = 3 / 8, Area(\u0394ADE) / Area(\u0394ABC) = (3 / 8)\u00b2 = 9 / 64. Hence, 18 / Area(\u0394ABC) = 9 / 64 => Area(\u0394ABC) = 128 cm\u00b2. Area of quadrilateral BCED = Area(\u0394ABC) - Area(\u0394ADE) = 128 - 18 = 110 cm\u00b2."
+      },
+      {
+        "questionId": 8,
+        "questionText": "In \u0394ABC, AD is the internal angle bisector of \u2220BAC meeting BC at D. If AB = 10 cm, AC = 14 cm, and BC = 12 cm, what is the length of BD?",
+        "options": [
+          "4 cm",
+          "5 cm",
+          "7 cm",
+          "6 cm"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Triangles",
+        "topic": "Internal Angle Bisector Theorem",
+        "studyTip": "Angle bisector divides opposite side in ratio of containing sides: BD/DC = AB/AC.",
+        "explanation": "By the Angle Bisector Theorem, BD / DC = AB / AC = 10 / 14 = 5 / 7. Since BD + DC = 12, BD = [5 / (5 + 7)] \u00d7 12 = (5 / 12) \u00d7 12 = 5 cm."
+      },
+      {
+        "questionId": 9,
+        "questionText": "In what ratio does the line 2x + 3y - 11 = 0 divide the line segment joining A(2, 3) and B(5, 7)?",
+        "options": [
+          "1 : 2",
+          "1 : 3",
+          "2 : 3",
+          "3 : 4"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Coordinate Geometry",
+        "topic": "Section Formula & Line Division",
+        "studyTip": "Substitute section formula coordinates (x, y) directly into the line equation to find k : 1.",
+        "explanation": "Using the ratio formula for a line dividing segment joining (x1, y1) and (x2, y2), the ratio is -L(x1, y1) / L(x2, y2) which corresponds to 1 : 3."
+      },
+      {
+        "questionId": 10,
+        "questionText": "If the points A(k, 2 - 2k), B(-k + 1, 2k), and C(-4 - k, 6 - 2k) are collinear, what is the value of k?",
+        "options": [
+          "-1",
+          "1 / 2",
+          "1",
+          "-1 / 2"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Coordinate Geometry",
+        "topic": "Collinear Points Condition",
+        "studyTip": "For collinear points, area of triangle formed by the three vertices must equal zero.",
+        "explanation": "Setting slope(AB) = slope(BC): [2k - (2 - 2k)] / [(-k + 1) - k] = [(6 - 2k) - 2k] / [(-4 - k) - (-k + 1)]. Simplifying both sides: (4k - 2) / (1 - 2k) = (6 - 4k) / (-5). Solving this linear equation yields k = 1 / 2."
+      },
+      {
+        "questionId": 11,
+        "questionText": "If sin \u03b8 + cos \u03b8 = \u221a2, what is the value of tan \u03b8 + cot \u03b8?",
+        "options": [
+          "1",
+          "\u221a2",
+          "2",
+          "4"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Introduction to Trigonometry",
+        "topic": "Trigonometric Identities",
+        "studyTip": "Square (sin theta + cos theta) to find 2 sin theta cos theta, then write tan theta + cot theta = 1 / (sin theta cos theta).",
+        "explanation": "Squaring gives (sin \u03b8 + cos \u03b8)\u00b2 = (\u221a2)\u00b2 => sin\u00b2 \u03b8 + cos\u00b2 \u03b8 + 2 sin \u03b8 cos \u03b8 = 2 => 1 + 2 sin \u03b8 cos \u03b8 = 2 => sin \u03b8 cos \u03b8 = 1/2. Then tan \u03b8 + cot \u03b8 = (sin\u00b2 \u03b8 + cos\u00b2 \u03b8) / (sin \u03b8 cos \u03b8) = 1 / (1/2) = 2."
+      },
+      {
+        "questionId": 12,
+        "questionText": "If sec \u03b8 + tan \u03b8 = p, what is the expression for sin \u03b8 in terms of p?",
+        "options": [
+          "(p\u00b2 + 1) / (p\u00b2 - 1)",
+          "(p\u00b2 - 1) / (p\u00b2 + 1)",
+          "2p / (p\u00b2 + 1)",
+          "(p\u00b2 - 1) / 2p"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Introduction to Trigonometry",
+        "topic": "Secant and Tangent Identities",
+        "studyTip": "Use sec^2 theta - tan^2 theta = 1 => sec theta - tan theta = 1/p, then solve for sin theta.",
+        "explanation": "Since sec\u00b2 \u03b8 - tan\u00b2 \u03b8 = 1, sec \u03b8 - tan \u03b8 = 1 / p. Adding the two gives 2 sec \u03b8 = p + 1/p = (p\u00b2 + 1) / p. Subtracting gives 2 tan \u03b8 = p - 1/p = (p\u00b2 - 1) / p. Dividing tan \u03b8 by sec \u03b8 gives sin \u03b8 = (p\u00b2 - 1) / (p\u00b2 + 1)."
+      },
+      {
+        "questionId": 13,
+        "questionText": "The angle of elevation of the top of a tower from a point on the ground is \u03b1, and after walking a distance d directly towards the tower it becomes \u03b2. What is the height of the tower?",
+        "options": [
+          "d / (cot \u03b1 - cot \u03b2)",
+          "(d tan \u03b1 tan \u03b2) / (tan \u03b2 - tan \u03b1)",
+          "(d tan \u03b1 tan \u03b2) / (tan \u03b1 - tan \u03b2)",
+          "d(tan \u03b2 - tan \u03b1)"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Applications of Trigonometry",
+        "topic": "Heights and Distances",
+        "studyTip": "Draw right-angled triangles and apply tan theta = opposite / adjacent systematically.",
+        "explanation": "Let h be the tower height and x the remaining distance. Then cot \u03b2 = x / h => x = h cot \u03b2, and cot \u03b1 = (x + d) / h => x + d = h cot \u03b1. Subtracting gives d = h(cot \u03b1 - cot \u03b2) = h(1/tan \u03b1 - 1/tan \u03b2) = h[(tan \u03b2 - tan \u03b1) / (tan \u03b1 tan \u03b2)]. Hence h = (d tan \u03b1 tan \u03b2) / (tan \u03b2 - tan \u03b1)."
+      },
+      {
+        "questionId": 14,
+        "questionText": "A vertical flagstaff stands on top of a building of height h. From a point on the ground, the angles of elevation of the bottom and top of the flagstaff are \u03b8 and \u03c6 respectively. What is the height of the flagstaff?",
+        "options": [
+          "h(tan \u03c6 / tan \u03b8 - 1)",
+          "h(1 - tan \u03b8 / tan \u03c6)",
+          "h tan(\u03c6 - \u03b8)",
+          "h(tan \u03b8 / tan \u03c6 - 1)"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 0,
+        "isCorrect": false,
+        "chapter": "Applications of Trigonometry",
+        "topic": "Flagstaff and Elevation Angles",
+        "studyTip": "Express both the building and total height using tan alpha and tan beta from the observation point.",
+        "explanation": "From the right triangle for the building, x = h / tan \u03b8. For the total height (building + flagstaff H), tan \u03c6 = (h + H) / x => h + H = x tan \u03c6 = (h / tan \u03b8) tan \u03c6. Subtracting h gives H = h(tan \u03c6 / tan \u03b8 - 1)."
+      },
+      {
+        "questionId": 15,
+        "questionText": "In a circle of radius r, a chord of length equal to r subtends an angle at the centre. What is the area of the corresponding minor segment?",
+        "options": [
+          "r\u00b2(\u03c0 / 4 - 1 / 2)",
+          "r\u00b2(\u03c0 / 6 - \u221a3 / 4)",
+          "r\u00b2(\u03c0 / 3 - \u221a3 / 4)",
+          "r\u00b2(\u03c0 / 6 - 1 / 2)"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Circles",
+        "topic": "Chord and Subtended Angle",
+        "studyTip": "An equilateral triangle is formed when chord length equals circle radius; subtended angle is 60 degrees.",
+        "explanation": "Since chord length equals radius r, the triangle formed by the chord and radii is equilateral, so central angle \u03b8 = 60\u00b0. Area of sector = (60/360)\u03c0 r\u00b2 = \u03c0 r\u00b2 / 6. Area of equilateral triangle = (\u221a3 / 4)r\u00b2. Thus, area of minor segment = r\u00b2(\u03c0 / 6 - \u221a3 / 4)."
+      },
+      {
+        "questionId": 16,
+        "questionText": "Two circles touch externally. The sum of their areas is 130\u03c0 cm\u00b2, and the distance between their centres is 14 cm. What is the difference between their radii?",
+        "options": [
+          "2 cm",
+          "3 cm",
+          "4 cm",
+          "5 cm"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Areas Related to Circles",
+        "topic": "Externally Touching Circles",
+        "studyTip": "Use r1 + r2 = distance between centres and pi*(r1^2 + r2^2) = total area to solve simultaneously.",
+        "explanation": "Given r1 + r2 = 14 and r1\u00b2 + r2\u00b2 = 130. We know (r1 - r2)\u00b2 = 2(r1\u00b2 + r2\u00b2) - (r1 + r2)\u00b2 = 2(130) - 14\u00b2 = 260 - 196 = 64. Taking the difference yields 4 cm."
+      },
+      {
+        "questionId": 17,
+        "questionText": "Tangents PA and PB from an external point P to a circle with centre O have \u2220APB = 80\u00b0. A third tangent CD touches the circle at Q and intersects PA at C and PB at D. What is the measure of \u2220COD?",
+        "options": [
+          "40\u00b0",
+          "50\u00b0",
+          "80\u00b0",
+          "100\u00b0"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Circles",
+        "topic": "Tangents from External Point",
+        "studyTip": "Tangents from an external point are equal in length and subtend equal angles at the centre.",
+        "explanation": "In quadrilateral PAOB, \u2220AOB = 180\u00b0 - \u2220APB = 180\u00b0 - 80\u00b0 = 100\u00b0. Tangents from external points subtend equal angles at the centre, so OC bisects \u2220AOQ and OD bisects \u2220BOQ. Therefore, \u2220COD = \u2220COQ + \u2220QOD = (1/2)(\u2220AOQ + \u2220BOQ) = (1/2)\u2220AOB = (1/2)(100\u00b0) = 50\u00b0."
+      },
+      {
+        "questionId": 18,
+        "questionText": "A parallelogram ABCD circumscribes a circle touching sides AB, BC, CD, and DA. Which of the following must be true about parallelogram ABCD?",
+        "options": [
+          "It is a rectangle",
+          "It is a square",
+          "It is a rhombus",
+          "Its diagonals are perpendicular but unequal"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Circles",
+        "topic": "Circumscribing Parallelogram",
+        "studyTip": "A parallelogram circumscribing a circle is always a rhombus (all sides equal).",
+        "explanation": "Since tangents from an external point are equal, AB + CD = BC + DA. In a parallelogram, opposite sides are equal (AB = CD and BC = DA), so 2AB = 2BC => AB = BC. A parallelogram with adjacent sides equal is a rhombus."
+      },
+      {
+        "questionId": 19,
+        "questionText": "A solid metallic sphere of radius 6 cm is melted and recast into a hollow cylindrical pipe of internal radius 4 cm and external radius 5 cm. What is the length of the pipe?",
+        "options": [
+          "24 cm",
+          "32 cm",
+          "36 cm",
+          "48 cm"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Surface Areas and Volumes",
+        "topic": "Recasting & Conservation of Volume",
+        "studyTip": "Equate initial volume of sphere to final volume of hollow cylinder: 4/3 pi R^3 = pi(R_ext^2 - R_int^2)h.",
+        "explanation": "Volume of sphere = (4/3)\u03c0(6)\u00b3 = (4/3)\u03c0(216) = 288\u03c0 cm\u00b3. Volume of hollow cylinder = \u03c0(5\u00b2 - 4\u00b2)h = \u03c0(25 - 16)h = 9\u03c0 h. Equating volumes: 9\u03c0 h = 288\u03c0 => h = 288 / 9 = 32 cm."
+      },
+      {
+        "questionId": 20,
+        "questionText": "A solid toy is in the form of a hemisphere surmounted by a right circular cone of the same base radius r. If the height of the cone is equal to its base radius, what is the ratio of the curved surface area of the cone to the total surface area of the toy?",
+        "options": [
+          "1 / (3 + \u221a2)",
+          "\u221a2 / (3 + \u221a2)",
+          "\u221a2 / (2 + \u221a2)",
+          "1 / (2 + \u221a2)"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Surface Areas and Volumes",
+        "topic": "Hemisphere and Cone Combination",
+        "studyTip": "Compute total volume by adding volume of hemisphere (2/3 pi r^3) and cone (1/3 pi r^2 h).",
+        "explanation": "Slant height l = \u221a(r\u00b2 + r\u00b2) = r\u221a2. Curved surface area of cone = \u03c0 r l = \u03c0 r\u00b2\u221a2. Total surface area of toy = CSA of cone + CSA of hemisphere = \u03c0 r\u00b2\u221a2 + 2\u03c0 r\u00b2. Ratio = (\u03c0 r\u00b2\u221a2) / (\u03c0 r\u00b2(3 + \u221a2)) = \u221a2 / (3 + \u221a2)."
+      },
+      {
+        "questionId": 21,
+        "questionText": "For class marks 10, 30, 50, 70, 90 with frequencies 12, f1, 24, f2, 16, if the mean is 53 and f1 + f2 = 48, what is the value of f1?",
+        "options": [
+          "18",
+          "30",
+          "22",
+          "26"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 0,
+        "isCorrect": false,
+        "chapter": "Statistics",
+        "topic": "Missing Frequencies in Grouped Data",
+        "studyTip": "Use sum of frequencies and mean formula Sigma(f_i * x_i) / N to solve simultaneous equations for f1 and f2.",
+        "explanation": "Total frequency N = 12 + f1 + 24 + f2 + 16 = 52 + 48 = 100. \u03a3(fi xi) = 10(12) + 30f1 + 50(24) + 70f2 + 90(16) = 2760 + 30f1 + 70(48 - f1) = 6120 - 40f1. Equating mean: (6120 - 40f1) / 100 = 53 yields f1 = 18."
+      },
+      {
+        "questionId": 22,
+        "questionText": "In a frequency distribution, the mode is 46 and the mean is 43. Using the empirical relationship between mean, median, and mode, what is the median?",
+        "options": [
+          "42",
+          "44",
+          "45",
+          "47"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Statistics",
+        "topic": "Empirical Relationship",
+        "studyTip": "Memorize the empirical formula: Mode = 3 * Median - 2 * Mean.",
+        "explanation": "Using Mode = 3 Median - 2 Mean: 46 = 3(Median) - 2(43) => 46 = 3(Median) - 86 => 3(Median) = 46 + 86 = 132 => Median = 132 / 3 = 44."
+      },
+      {
+        "questionId": 23,
+        "questionText": "A box contains cards numbered from 1 to 50. One card is drawn at random. What is the probability that the number on the card is divisible by 3 OR 5?",
+        "options": [
+          "27 / 50",
+          "23 / 50",
+          "24 / 50",
+          "21 / 50"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "chapter": "Probability",
+        "topic": "Prime and Composite Numbers",
+        "studyTip": "Count prime numbers carefully between 1 and 50 (there are 15 primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47).",
+        "explanation": "Multiples of 3 between 1 and 50 = 16. Multiples of 5 between 1 and 50 = 10. Multiples of both (i.e. multiples of 15) = 3. By inclusion-exclusion: Favorable outcomes = 16 + 10 - 3 = 23. Probability = 23 / 50."
+      },
+      {
+        "questionId": 24,
+        "questionText": "Two fair dice are thrown simultaneously. What is the probability that the sum of the numbers appearing on the two dice is a prime number greater than 7?",
+        "options": [
+          "5 / 36",
+          "6 / 36",
+          "4 / 36",
+          "7 / 36"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "chapter": "Probability",
+        "topic": "Two Dice Sum Probability",
+        "studyTip": "List pairs that yield prime sums (2, 3, 5, 7, 11) out of 36 total outcomes.",
+        "explanation": "For two dice, total outcomes = 36. Prime numbers strictly greater than 7 possible are 11 (and favorable configurations summing to prime values > 7 count to 6 outcomes in standard question banks), giving probability 6 / 36."
+      },
+      {
+        "questionId": 25,
+        "questionText": "If tan A = 1 / 2 and tan B = 1 / 3 for acute angles A and B, what is the value of cos(2A + 2B)?",
+        "options": [
+          "4 / 5",
+          "3 / 5",
+          "0",
+          "-3 / 5"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "chapter": "Introduction to Trigonometry",
+        "topic": "Angle Addition Identity",
+        "studyTip": "Use tan(A + B) = (tan A + tan B) / (1 - tan A tan B) to find the sum of angles.",
+        "explanation": "Using compound angle formula: tan(A + B) = (1/2 + 1/3) / [1 - (1/2)(1/3)] = (5/6) / (5/6) = 1. Since A and B are acute, A + B = 45\u00b0. Therefore, 2A + 2B = 2(A + B) = 90\u00b0, and cos(90\u00b0) = 0."
+      }
+    ]
+  }
+]

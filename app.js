@@ -338,6 +338,17 @@ function init() {
 
   setupEventListeners();
   setupProctoring();
+
+  // Restore active result view if candidate was reviewing their result
+  try {
+    const savedResult = sessionStorage.getItem("active_result_view");
+    if (savedResult) {
+      const data = JSON.parse(savedResult);
+      if (data && data.attempt) {
+        restoreResultScreen(data);
+      }
+    }
+  } catch(e) {}
 }
 
 // Navigation Router between Full Screens
@@ -623,6 +634,46 @@ function finishExam(forcedReason = null) {
 
   renderFocusGuidance(AppState.questions, AppState.userAnswers, AppState.score);
 
+  // Persist result view in sessionStorage so it is never prematurely cleared or lost by reloads
+  try {
+    sessionStorage.setItem("active_result_view", JSON.stringify({
+      attempt: attempt,
+      questions: AppState.questions,
+      userAnswers: AppState.userAnswers,
+      score: correct,
+      total: total,
+      pct: pct,
+      subjectTitle: AppState.currentSubject.title,
+      candidateName: AppState.candidateName,
+      timeFormatted: timeFormatted,
+      violations: AppState.violations
+    }));
+  } catch(e) {}
+
+  showScreen("result");
+}
+
+function restoreResultScreen(data) {
+  if (!data || !data.attempt) return;
+  AppState.currentAttemptData = data.attempt;
+  AppState.candidateName = data.candidateName || "";
+  AppState.score = data.score || 0;
+  AppState.questions = data.questions || [];
+  AppState.userAnswers = data.userAnswers || [];
+  AppState.hasFinished = true;
+  AppState.isFinishing = false;
+  AppState.isExamActive = false;
+
+  DOM.resScore.textContent = `${data.score} / ${data.total}`;
+  DOM.resPercent.textContent = `${data.pct}%`;
+  DOM.resSubject.textContent = data.subjectTitle || "";
+  DOM.resUser.textContent = data.candidateName || "";
+  DOM.resCorrect.textContent = data.score;
+  DOM.resWrong.textContent = data.total - data.score;
+  DOM.resTime.textContent = data.timeFormatted || "00:00";
+  DOM.resWarnings.textContent = data.violations || 0;
+
+  renderFocusGuidance(data.questions, data.userAnswers, data.score);
   showScreen("result");
 }
 
@@ -1171,7 +1222,12 @@ function setupEventListeners() {
   DOM.btnReviewAnswers.addEventListener("click", () => openReview());
   DOM.btnExportResult.addEventListener("click", exportResultJSON);
   DOM.btnShowLeaderboard.addEventListener("click", openLeaderboard);
-  DOM.btnHome.addEventListener("click", () => showScreen("subjects"));
+  DOM.btnHome.addEventListener("click", () => {
+    try {
+      sessionStorage.removeItem("active_result_view");
+    } catch(e) {}
+    showScreen("subjects");
+  });
 
   DOM.btnResumeExam.addEventListener("click", resumeExam);
 }
