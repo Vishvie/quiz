@@ -55,7 +55,8 @@ const DOM = {
   btnRefresh: document.getElementById("btnRefresh"),
   btnExportCsv: document.getElementById("btnExportCsv"),
 
-  attemptsTbody: document.getElementById("attemptsTbody"),
+  logsList: document.getElementById("logsList"),
+  logsCountText: document.getElementById("logsCountText"),
   emptyState: document.getElementById("emptyState"),
 
   // Details Modal
@@ -197,8 +198,13 @@ function applyFilters() {
     return true;
   });
 
+  if (DOM.logsCountText) {
+    const count = AdminState.filteredAttempts.length;
+    DOM.logsCountText.textContent = `${count} record${count === 1 ? '' : 's'}`;
+  }
+
   updateMetrics();
-  renderTable();
+  renderLogsList();
 }
 
 function isAttemptTerminated(att) {
@@ -220,9 +226,9 @@ function updateMetrics() {
   DOM.metricTerminated.textContent = terminated;
 }
 
-// Table Rendering
-function renderTable() {
-  DOM.attemptsTbody.innerHTML = "";
+// Mobile Log Cards Rendering
+function renderLogsList() {
+  DOM.logsList.innerHTML = "";
 
   if (!AdminState.filteredAttempts.length) {
     DOM.emptyState.style.display = "block";
@@ -232,53 +238,50 @@ function renderTable() {
   DOM.emptyState.style.display = "none";
 
   AdminState.filteredAttempts.forEach(att => {
-    const tr = document.createElement("tr");
-
     const isTerminated = isAttemptTerminated(att);
     const d = new Date(att.timestamp);
     const dateFormatted = isNaN(d) ? (att.date || "N/A") : d.toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
-    const statusBadge = isTerminated
-      ? `<span class="badge-status terminated" title="${escapeHtml(att.forcedReason || 'Focus violations')}"><ion-icon name="alert-circle-outline"></ion-icon> Terminated</span>`
-      : `<span class="badge-status completed"><ion-icon name="checkmark-circle-outline"></ion-icon> Completed</span>`;
+    const statusPill = isTerminated
+      ? `<span class="status-pill terminated" title="${escapeHtml(att.forcedReason || 'Focus violations')}"><ion-icon name="alert-circle-outline"></ion-icon> Terminated</span>`
+      : `<span class="status-pill completed"><ion-icon name="checkmark-circle-outline"></ion-icon> Completed</span>`;
 
-    const warningsClass = (att.violations >= 3) ? "high" : "low";
+    const warningsClass = (att.violations >= 3) ? "high" : "";
+    const warningsText = `${att.violations || 0} strike${(att.violations === 1) ? '' : 's'}`;
 
-    tr.innerHTML = `
-      <td>
-        <div class="cand-name-title">${escapeHtml(att.candidateName || 'Anonymous')}</div>
-        <div class="cand-meta-id">${escapeHtml(att.id || '')}</div>
-      </td>
-      <td>${escapeHtml(att.subjectTitle || att.subjectId || 'General')}</td>
-      <td>
-        <div>Day ${att.day || '-'}</div>
-        <div class="cand-meta-id">${dateFormatted}</div>
-      </td>
-      <td>
-        <strong>${att.score} / ${att.totalQuestions}</strong>
-        <span class="cand-meta-id">(${att.scorePercent}%)</span>
-      </td>
-      <td>${statusBadge}</td>
-      <td>
-        <span class="badge-warnings ${warningsClass}">${att.violations || 0}</span>
-      </td>
-      <td>${escapeHtml(att.timeTakenFormatted || '-')}</td>
-      <td>
-        <div class="actions-cell">
-          <button class="btn-secondary btn-sm btn-view-log" type="button" data-id="${att.id}">
-            <ion-icon name="eye-outline"></ion-icon> View
+    const card = document.createElement("div");
+    card.className = "log-card";
+    card.innerHTML = `
+      <div class="log-card-top">
+        <div class="log-cand-info">
+          <div class="log-cand-name">${escapeHtml(att.candidateName || 'Anonymous')}</div>
+          <div class="log-cand-meta">${escapeHtml(att.subjectTitle || att.subjectId || 'General')} &bull; Day ${att.day || '-'} &bull; ${dateFormatted}</div>
+        </div>
+        <div class="log-score-info">
+          <div class="log-score-num">${att.score} / ${att.totalQuestions}</div>
+          <div class="log-score-pct">${att.scorePercent}%</div>
+        </div>
+      </div>
+      <div class="log-card-bottom">
+        <div class="log-status-pills">
+          ${statusPill}
+          <span class="warnings-pill ${warningsClass}">${warningsText}</span>
+        </div>
+        <div class="log-actions">
+          <button class="btn-small-view btn-view-log" type="button" data-id="${att.id}">
+            View
           </button>
-          <button class="btn-danger btn-sm btn-delete-log" type="button" data-id="${att.id}" data-name="${escapeHtml(att.candidateName || '')}">
-            <ion-icon name="trash-outline"></ion-icon> Delete
+          <button class="btn-small-del btn-delete-log" type="button" data-id="${att.id}" data-name="${escapeHtml(att.candidateName || '')}" aria-label="Delete log" title="Delete record">
+            <ion-icon name="trash-outline"></ion-icon>
           </button>
         </div>
-      </td>
+      </div>
     `;
 
-    tr.querySelector(".btn-view-log").addEventListener("click", () => openDetailsModal(att));
-    tr.querySelector(".btn-delete-log").addEventListener("click", () => deleteAttempt(att.id, att.candidateName));
+    card.querySelector(".btn-view-log").addEventListener("click", () => openDetailsModal(att));
+    card.querySelector(".btn-delete-log").addEventListener("click", () => deleteAttempt(att.id, att.candidateName));
 
-    DOM.attemptsTbody.appendChild(tr);
+    DOM.logsList.appendChild(card);
   });
 }
 
@@ -294,7 +297,7 @@ function openDetailsModal(att) {
   let violationBoxHtml = "";
   if (isTerminated) {
     violationBoxHtml = `
-      <div class="violation-alert-box">
+      <div class="modal-alert-box">
         <ion-icon name="alert-circle-outline"></ion-icon>
         <div>
           <strong>Test Terminated:</strong> ${escapeHtml(att.forcedReason || "Exceeded maximum allowed focus warnings (3 strikes).")}
@@ -309,7 +312,7 @@ function openDetailsModal(att) {
       let optsHtml = "";
       if (Array.isArray(ans.options)) {
         optsHtml = ans.options.map((opt, optIdx) => {
-          let optClass = "detail-opt-line";
+          let optClass = "modal-opt-line";
           let tag = "";
           if (optIdx === ans.chosenIndex && !ans.isCorrect) {
             optClass += " wrong";
@@ -323,10 +326,10 @@ function openDetailsModal(att) {
       }
 
       return `
-        <div class="detail-q-item">
-          <div class="detail-q-title">Q${idx + 1} - ${escapeHtml(ans.questionText || '')}</div>
-          <div class="detail-opts">${optsHtml}</div>
-          ${ans.explanation ? `<div class="detail-q-exp"><strong>Explanation:</strong> ${escapeHtml(ans.explanation)}</div>` : ''}
+        <div class="modal-q-card">
+          <div class="modal-q-title">Q${idx + 1} - ${escapeHtml(ans.questionText || '')}</div>
+          <div class="modal-opts">${optsHtml}</div>
+          ${ans.explanation ? `<div class="modal-q-exp"><strong>Explanation:</strong> ${escapeHtml(ans.explanation)}</div>` : ''}
         </div>
       `;
     }).join("");
@@ -336,35 +339,35 @@ function openDetailsModal(att) {
 
   DOM.modalDetailsBody.innerHTML = `
     ${violationBoxHtml}
-    <div class="detail-meta-grid">
-      <div class="meta-field">
+    <div class="modal-detail-meta">
+      <div class="meta-item">
         <label>Candidate</label>
         <span>${escapeHtml(att.candidateName || 'Anonymous')}</span>
       </div>
-      <div class="meta-field">
+      <div class="meta-item">
         <label>Subject</label>
         <span>${escapeHtml(att.subjectTitle || att.subjectId)}</span>
       </div>
-      <div class="meta-field">
+      <div class="meta-item">
         <label>Score</label>
         <span>${att.score} / ${att.totalQuestions} (${att.scorePercent}%)</span>
       </div>
-      <div class="meta-field">
+      <div class="meta-item">
         <label>Time Taken</label>
         <span>${escapeHtml(att.timeTakenFormatted || '-')}</span>
       </div>
-      <div class="meta-field">
+      <div class="meta-item">
         <label>Focus Warnings</label>
         <span>${att.violations || 0} of 3</span>
       </div>
-      <div class="meta-field">
+      <div class="meta-item">
         <label>Date & Time</label>
         <span>${dateStr}</span>
       </div>
     </div>
 
-    <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem;">Question Responses & Answers</h4>
-    <div class="detail-q-list">
+    <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.65rem; color: var(--text-sub);">Question Breakdown</div>
+    <div class="modal-q-list">
       ${questionsHtml}
     </div>
   `;
