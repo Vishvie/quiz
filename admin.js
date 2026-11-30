@@ -43,28 +43,52 @@ const AdminState = {
 
 // DOM References
 const DOM = {
-  metricTotal: document.getElementById("metricTotal"),
-  metricCandidates: document.getElementById("metricCandidates"),
-  metricCompleted: document.getElementById("metricCompleted"),
-  metricTerminated: document.getElementById("metricTerminated"),
+  metricTotal: null,
+  metricCandidates: null,
+  metricCompleted: null,
+  metricTerminated: null,
 
-  searchInput: document.getElementById("searchInput"),
-  filterStatus: document.getElementById("filterStatus"),
-  filterSubject: document.getElementById("filterSubject"),
-  filterDay: document.getElementById("filterDay"),
-  btnRefresh: document.getElementById("btnRefresh"),
-  btnExportCsv: document.getElementById("btnExportCsv"),
+  searchInput: null,
+  filterStatus: null,
+  filterSubject: null,
+  filterDay: null,
+  btnRefresh: null,
+  btnExportCsv: null,
 
-  logsList: document.getElementById("logsList"),
-  logsCountText: document.getElementById("logsCountText"),
-  emptyState: document.getElementById("emptyState"),
+  logsList: null,
+  logsCountText: null,
+  emptyState: null,
 
   // Details Modal
-  modalDetails: document.getElementById("modalDetails"),
-  btnCloseModal: document.getElementById("btnCloseModal"),
-  modalCandName: document.getElementById("modalCandName"),
-  modalDetailsBody: document.getElementById("modalDetailsBody")
+  modalDetails: null,
+  btnCloseModal: null,
+  modalCandName: null,
+  modalDetailsBody: null
 };
+
+function initDOM() {
+  DOM.metricTotal = document.getElementById("metricTotal");
+  DOM.metricCandidates = document.getElementById("metricCandidates");
+  DOM.metricCompleted = document.getElementById("metricCompleted");
+  DOM.metricTerminated = document.getElementById("metricTerminated");
+
+  DOM.searchInput = document.getElementById("searchInput");
+  DOM.filterStatus = document.getElementById("filterStatus");
+  DOM.filterSubject = document.getElementById("filterSubject");
+  DOM.filterDay = document.getElementById("filterDay");
+  DOM.btnRefresh = document.getElementById("btnRefresh");
+  DOM.btnExportCsv = document.getElementById("btnExportCsv");
+
+  DOM.logsList = document.getElementById("logsList");
+  DOM.logsCountText = document.getElementById("logsCountText");
+  DOM.emptyState = document.getElementById("emptyState");
+
+  // Details Modal
+  DOM.modalDetails = document.getElementById("modalDetails");
+  DOM.btnCloseModal = document.getElementById("btnCloseModal");
+  DOM.modalCandName = document.getElementById("modalCandName");
+  DOM.modalDetailsBody = document.getElementById("modalDetailsBody");
+}
 
 function getApiUrl(endpoint) {
   if (window.location.port !== "8000") {
@@ -220,22 +244,27 @@ function updateMetrics() {
   const terminated = all.filter(isAttemptTerminated).length;
   const completed = total - terminated;
 
-  DOM.metricTotal.textContent = total;
-  DOM.metricCandidates.textContent = candidates;
-  DOM.metricCompleted.textContent = completed;
-  DOM.metricTerminated.textContent = terminated;
+  if (DOM.metricTotal) DOM.metricTotal.textContent = total;
+  if (DOM.metricCandidates) DOM.metricCandidates.textContent = candidates;
+  if (DOM.metricCompleted) DOM.metricCompleted.textContent = completed;
+  if (DOM.metricTerminated) DOM.metricTerminated.textContent = terminated;
 }
 
 // Mobile Log Cards Rendering
 function renderLogsList() {
+  if (!DOM.logsList) {
+    DOM.logsList = document.getElementById("logsList");
+  }
+  if (!DOM.logsList) return;
+
   DOM.logsList.innerHTML = "";
 
   if (!AdminState.filteredAttempts.length) {
-    DOM.emptyState.style.display = "block";
+    if (DOM.emptyState) DOM.emptyState.style.display = "block";
     return;
   }
 
-  DOM.emptyState.style.display = "none";
+  if (DOM.emptyState) DOM.emptyState.style.display = "none";
 
   AdminState.filteredAttempts.forEach(att => {
     const isTerminated = isAttemptTerminated(att);
@@ -278,11 +307,19 @@ function renderLogsList() {
       </div>
     `;
 
-    card.querySelector(".btn-view-log").addEventListener("click", () => openDetailsModal(att));
-    card.querySelector(".btn-delete-log").addEventListener("click", () => deleteAttempt(att.id, att.candidateName));
+    const viewBtn = card.querySelector(".btn-view-log");
+    if (viewBtn) viewBtn.addEventListener("click", () => openDetailsModal(att));
+
+    const delBtn = card.querySelector(".btn-delete-log");
+    if (delBtn) delBtn.addEventListener("click", () => deleteAttempt(att.id, att.candidateName));
 
     DOM.logsList.appendChild(card);
   });
+}
+
+// Backward-compatible fallback for renderTable
+function renderTable() {
+  renderLogsList();
 }
 
 // Log Details Modal
@@ -427,40 +464,65 @@ function escapeHtml(str) {
 
 // Event Listeners
 function setupEvents() {
-  DOM.searchInput.addEventListener("input", (e) => {
-    AdminState.searchQuery = e.target.value;
-    applyFilters();
-  });
+  if (DOM.searchInput) {
+    DOM.searchInput.addEventListener("input", (e) => {
+      AdminState.searchQuery = e.target.value;
+      applyFilters();
+    });
+  }
 
-  DOM.filterStatus.addEventListener("change", (e) => {
-    AdminState.statusFilter = e.target.value;
-    applyFilters();
-  });
+  if (DOM.filterStatus) {
+    DOM.filterStatus.addEventListener("change", (e) => {
+      AdminState.statusFilter = e.target.value;
+      applyFilters();
+    });
+  }
 
-  DOM.filterSubject.addEventListener("change", (e) => {
-    AdminState.subjectFilter = e.target.value;
-    applyFilters();
-  });
+  if (DOM.filterSubject) {
+    DOM.filterSubject.addEventListener("change", (e) => {
+      AdminState.subjectFilter = e.target.value;
+      applyFilters();
+    });
+  }
 
-  DOM.filterDay.addEventListener("change", (e) => {
-    AdminState.dayFilter = e.target.value;
-    applyFilters();
-  });
+  if (DOM.filterDay) {
+    DOM.filterDay.addEventListener("change", (e) => {
+      AdminState.dayFilter = e.target.value;
+      applyFilters();
+    });
+  }
 
-  DOM.btnRefresh.addEventListener("click", () => {
-    fetchAttempts();
-  });
+  if (DOM.btnRefresh) {
+    DOM.btnRefresh.addEventListener("click", () => {
+      fetchAttempts();
+    });
+  }
 
-  DOM.btnExportCsv.addEventListener("click", exportFilteredCsv);
-  DOM.btnCloseModal.addEventListener("click", closeModal);
-  DOM.modalDetails.addEventListener("click", (e) => {
-    if (e.target === DOM.modalDetails) closeModal();
-  });
+  if (DOM.btnExportCsv) {
+    DOM.btnExportCsv.addEventListener("click", exportFilteredCsv);
+  }
+
+  if (DOM.btnCloseModal) {
+    DOM.btnCloseModal.addEventListener("click", closeModal);
+  }
+
+  if (DOM.modalDetails) {
+    DOM.modalDetails.addEventListener("click", (e) => {
+      if (e.target === DOM.modalDetails) closeModal();
+    });
+  }
 }
 
 // Init
-document.addEventListener("DOMContentLoaded", () => {
+function initAdmin() {
+  initDOM();
   setupEvents();
   fetchAttempts();
   setupRealtimeListener();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAdmin);
+} else {
+  initAdmin();
+}
