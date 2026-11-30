@@ -93,7 +93,9 @@ const AppState = {
   currentAttemptData: null,
   currentScreen: "subjects",
   previousScreen: "subjects",
-  selectedDay: null
+  selectedDay: null,
+  isFinishing: false,
+  hasFinished: false
 };
 
 function getApiUrl(endpoint) {
@@ -434,6 +436,8 @@ function selectSubject(subjectId) {
   AppState.userAnswers = [];
   AppState.isExamActive = true;
   AppState.proctorLocked = false;
+  AppState.isFinishing = false;
+  AppState.hasFinished = false;
 
   requestFullscreen();
   startTimer();
@@ -557,8 +561,11 @@ function handleNext() {
 }
 
 function finishExam(forcedReason = null) {
-  stopTimer();
+  if (AppState.hasFinished) return;
+  AppState.hasFinished = true;
+  AppState.isFinishing = true;
   AppState.isExamActive = false;
+  stopTimer();
   exitFullscreen();
 
   const total = AppState.questions.length;
@@ -629,7 +636,7 @@ function setupProctoring() {
 }
 
 function triggerViolation(reason) {
-  if (!AppState.isExamActive) return;
+  if (!AppState.isExamActive || AppState.isFinishing || AppState.hasFinished) return;
 
   AppState.violations++;
   AppState.proctorLocked = true;
@@ -640,11 +647,13 @@ function triggerViolation(reason) {
   DOM.proctorOverlay.style.display = "flex";
 
   if (AppState.violations >= AppState.maxViolations) {
+    AppState.isExamActive = false;
+    AppState.isFinishing = true;
     DOM.proctorReason.textContent = "3 warnings reached. Auto-submitting now.";
     setTimeout(() => {
       DOM.proctorOverlay.style.display = "none";
       finishExam("Auto-submitted: 3 focus violations");
-    }, 1600);
+    }, 1200);
   }
 }
 

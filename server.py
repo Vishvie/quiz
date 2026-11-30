@@ -68,6 +68,28 @@ class QuizServerHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
             return
 
+        if self.path == "/api/attempts/delete":
+            content_length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(content_length)
+            try:
+                payload = json.loads(body.decode("utf-8"))
+                att_id = payload.get("id")
+                attempts = load_attempts()
+                if att_id:
+                    attempts = [a for a in attempts if a.get("id") != att_id]
+                    save_attempts(attempts)
+                resp = json.dumps({"status": "deleted", "id": att_id, "remaining": len(attempts)}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(resp)))
+                self.end_headers()
+                self.wfile.write(resp)
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+            return
+
         if self.path == "/api/attempts/clear":
             save_attempts([])
             resp = json.dumps({"status": "cleared"}).encode("utf-8")
