@@ -93,7 +93,7 @@ const AppState = {
   currentAttemptData: null,
   currentScreen: "subjects",
   previousScreen: "subjects",
-  selectedDay: null,
+  selectedDay: 1,
   isFinishing: false,
   hasFinished: false
 };
@@ -416,6 +416,14 @@ function selectSubject(subjectId) {
 
   AppState.candidateName = name;
   Storage.setLastUser(name);
+
+  if (!AppState.selectedDay) {
+    AppState.selectedDay = 1;
+  }
+  if (!isDayUnlocked(AppState.selectedDay)) {
+    alert(`Day ${AppState.selectedDay} is locked.`);
+    return;
+  }
 
   let testData = null;
   if (window.dailyTests && Array.isArray(window.dailyTests)) {
@@ -1180,6 +1188,9 @@ function closeDrawer() {
 }
 
 function isDayUnlocked(dayNumber) {
+  // Day 1 is unlocked so the test can be started immediately
+  if (dayNumber === 1) return true;
+
   // Developer override for testing: URL parameter ?unlock=all or window.unlockAllDays = true
   if (window.unlockAllDays === true) return true;
   try {
@@ -1188,7 +1199,7 @@ function isDayUnlocked(dayNumber) {
   } catch(e) {}
 
   const now = new Date();
-  // Day 1 unlocks on Dec 1, 2026; Day 20 unlocks on Dec 20, 2026
+  // Day 2 unlocks on Dec 2, 2026; Day 20 unlocks on Dec 20, 2026
   // JS month is 0-indexed (11 = December)
   const targetDate = new Date(2026, 11, dayNumber, 0, 0, 0);
   return now >= targetDate;
