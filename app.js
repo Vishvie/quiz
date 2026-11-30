@@ -93,7 +93,7 @@ const AppState = {
   currentAttemptData: null,
   currentScreen: "subjects",
   previousScreen: "subjects",
-  selectedDay: 2
+  selectedDay: null
 };
 
 function getApiUrl(endpoint) {
@@ -306,7 +306,7 @@ function init() {
     DOM.inputUserName.value = savedUser;
   }
 
-  DOM.headerTitle.textContent = `Day ${AppState.selectedDay}`;
+  DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
   initDrawer();
 
   Storage.syncWithServer();
@@ -359,7 +359,7 @@ function showScreen(screenId) {
     DOM.btnHeaderBack.style.display = "none";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "flex";
-    DOM.headerTitle.textContent = `Day ${AppState.selectedDay}`;
+    DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
   } else if (screenId === "quiz") {
     DOM.screenQuiz.classList.add("active");
     DOM.btnOpenDrawer.style.display = "none";
@@ -1008,21 +1008,39 @@ function closeDrawer() {
   DOM.drawerBackdrop.classList.remove("active");
 }
 
+function isDayUnlocked(dayNumber) {
+  // Developer override for testing: URL parameter ?unlock=all or window.unlockAllDays = true
+  if (window.unlockAllDays === true) return true;
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("unlock") === "all") return true;
+  } catch(e) {}
+
+  const now = new Date();
+  // Day 1 unlocks on Dec 1, 2026; Day 20 unlocks on Dec 20, 2026
+  // JS month is 0-indexed (11 = December)
+  const targetDate = new Date(2026, 11, dayNumber, 0, 0, 0);
+  return now >= targetDate;
+}
+
 function initDrawer() {
   if (!DOM.drawerDaysList) return;
   DOM.drawerDaysList.innerHTML = "";
 
   for (let day = 1; day <= 20; day++) {
-    const isLocked = (day === 1); // As requested: Day 1 is locked, Days 2-20 are available
+    const unlocked = isDayUnlocked(day);
+    const isLocked = !unlocked;
+    const isActive = (AppState.selectedDay === day);
+
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `drawer-day-item ${isLocked ? 'locked' : ''} ${AppState.selectedDay === day ? 'active' : ''}`;
+    btn.className = `drawer-day-item ${isLocked ? 'locked' : ''} ${isActive ? 'active' : ''}`;
     btn.setAttribute("data-day", day);
 
     btn.innerHTML = `
       <div class="drawer-day-left">
         <span class="drawer-day-num">Day ${day}</span>
-        <span class="drawer-day-status">${isLocked ? 'Locked' : (AppState.selectedDay === day ? 'Active' : 'Available')}</span>
+        <span class="drawer-day-status">${isLocked ? 'Locked' : (isActive ? 'Active' : 'Available')}</span>
       </div>
       <div class="drawer-day-right">
         <ion-icon name="${isLocked ? 'lock-closed-outline' : 'chevron-forward-outline'}"></ion-icon>
