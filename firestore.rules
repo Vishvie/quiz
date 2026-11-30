@@ -1,0 +1,174 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: attempts
+    // Document ID: Client/timestamped ID (e.g. att-1796044347050)
+    // Fields:
+    //   - candidateName: string (required, 1-100 chars) - Name of the quiz candidate
+    //   - subjectId: string (required, 1-50 chars) - Quiz subject identifier (e.g. math, physics)
+    //   - score: number (required, 0-1000) - Candidate's score
+    //   - totalQuestions: number (required, 1-1000) - Total number of questions in the quiz
+    //   - timestamp: string or timestamp (required, <= 50 chars) - Submission ISO timestamp
+    //   - date: string (required, 8-15 chars, format YYYY-MM-DD) - Date of quiz attempt
+    //   - id: string (optional, 1-100 chars) - Attempt ID
+    //   - subjectTitle: string (optional, 1-100 chars) - Subject title
+    //   - scorePercent: number (optional, 0-100) - Percentage score
+    //   - correctCount: number (optional, 0-1000) - Number of correct answers
+    //   - wrongCount: number (optional, 0-1000) - Number of wrong answers
+    //   - timeTakenFormatted: string (optional, 1-20 chars) - Time taken (MM:SS)
+    //   - timeTakenSeconds: number (optional, 0-86400) - Time taken in seconds
+    //   - violations: number (optional, 0-1000) - Focus/tab switch violation count
+    //   - forcedReason: string (optional, 0-200 chars) - Submission forced reason
+    //   - answers: list (optional, <= 100 items) - Detailed answers list
+    //
+    // Collection: daily_questions
+    // Document ID: Date key (e.g. YYYY-MM-DD)
+    // Fields:
+    //   - date: string (required, 8-15 chars) - Date string matching document key
+    //   - updatedAt: string or timestamp (optional, <= 50 chars) - Update timestamp
+    //   - tests: list (required, <= 50 items) - List of test subject question blocks
+    //
+    // ===============================================================
+
+    // Default Deny: All collections are denied by default unless explicitly permitted
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.admin == true ||
+         (request.auth.token.email != null && request.auth.token.email.matches(".*@admin\\.com$")));
+    }
+
+    // Authorization for question management:
+    // Allows writes in test mode or requires authenticated / admin users in production.
+    function isAuthorizedDailyQuestionsWriter() {
+      let testMode = true; // Set to false in production to enforce admin auth
+      return testMode || isAdmin() || isAuthenticated();
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (data[field] is number &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAttempt(data) {
+      return hasRequiredFields(['candidateName', 'subjectId', 'score', 'totalQuestions', 'timestamp', 'date']) &&
+        hasOnlyAllowedFields([
+          'id', 'candidateName', 'subjectId', 'subjectTitle',
+          'score', 'totalQuestions', 'scorePercent', 'correctCount', 'wrongCount',
+          'timestamp', 'date', 'timeTakenFormatted', 'timeTakenSeconds',
+          'violations', 'forcedReason', 'answers'
+        ]) &&
+        // Required field type & range validations
+        data.candidateName is string &&
+        data.candidateName.size() >= 1 &&
+        data.candidateName.size() <= 100 &&
+        data.subjectId is string &&
+        data.subjectId.size() >= 1 &&
+        data.subjectId.size() <= 50 &&
+        data.score is number &&
+        data.score >= 0 &&
+        data.score <= 1000 &&
+        data.totalQuestions is number &&
+        data.totalQuestions > 0 &&
+        data.totalQuestions <= 1000 &&
+        ((data.timestamp is string && data.timestamp.size() <= 50) || data.timestamp is timestamp) &&
+        data.date is string &&
+        data.date.size() >= 8 &&
+        data.date.size() <= 15 &&
+        // Optional field validations
+        isValidOptionalString(data, 'id', 1, 100) &&
+        isValidOptionalString(data, 'subjectTitle', 1, 100) &&
+        isValidOptionalNumber(data, 'scorePercent', 0, 100) &&
+        isValidOptionalNumber(data, 'correctCount', 0, 1000) &&
+        isValidOptionalNumber(data, 'wrongCount', 0, 1000) &&
+        isValidOptionalString(data, 'timeTakenFormatted', 1, 20) &&
+        isValidOptionalNumber(data, 'timeTakenSeconds', 0, 86400) &&
+        isValidOptionalNumber(data, 'violations', 0, 1000) &&
+        isValidOptionalString(data, 'forcedReason', 0, 200) &&
+        (!('answers' in data) || (data.answers is list && data.answers.size() <= 100));
+    }
+
+    function isValidDailyQuestion(data) {
+      return hasRequiredFields(['date', 'tests']) &&
+        hasOnlyAllowedFields(['date', 'updatedAt', 'tests']) &&
+        data.date is string &&
+        data.date.size() >= 8 &&
+        data.date.size() <= 15 &&
+        data.tests is list &&
+        data.tests.size() <= 50 &&
+        (!('updatedAt' in data) ||
+         (data.updatedAt is string && data.updatedAt.size() <= 50) ||
+         data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Attempts Collection
+    // Any client can read attempts (for leaderboard & history review).
+    // Any client can create an attempt with strict schema & range validation.
+    // Existing attempts can never be modified or deleted.
+    match /attempts/{attemptId} {
+      allow read: if true;
+      allow create: if isValidAttempt(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 2. Daily Questions Collection
+    // Any client can read the daily questions.
+    // Writes are restricted to admin/authenticated users or open test mode,
+    // with strict payload validation and immutable date keys.
+    match /daily_questions/{questionId} {
+      allow read: if true;
+      allow create: if isAuthorizedDailyQuestionsWriter() &&
+                       isValidDailyQuestion(request.resource.data);
+      allow update: if isAuthorizedDailyQuestionsWriter() &&
+                       isValidDailyQuestion(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['date']);
+      allow delete: if isAdmin();
+    }
+  }
+}

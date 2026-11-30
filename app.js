@@ -104,13 +104,27 @@ function getApiUrl(endpoint) {
   return endpoint;
 }
 
-// Storage with Shared Backend Synchronization
+// Storage with Cloud Firestore Synchronization & Offline Fallback
 const Storage = {
   ATTEMPTS_KEY: "minimal_quiz_attempts",
   LAST_USER_KEY: "minimal_quiz_last_user",
   cachedAttempts: [],
+  isSubscribed: false,
 
   async syncWithServer() {
+    // 1. Try Cloud Firestore first
+    if (window.QuizFirebase && window.QuizFirebase.isReady) {
+      try {
+        const cloudAttempts = await window.QuizFirebase.fetchAllAttempts();
+        if (Array.isArray(cloudAttempts) && cloudAttempts.length) {
+          this.cachedAttempts = cloudAttempts;
+          localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(cloudAttempts));
+          return cloudAttempts;
+        }
+      } catch(e) {}
+    }
+
+    // 2. Try Local Python Server
     try {
       const res = await fetch(getApiUrl("/api/attempts"));
       if (res.ok) {
@@ -122,6 +136,8 @@ const Storage = {
         }
       }
     } catch(e) {}
+
+    // 3. Fallback to LocalStorage
     this.cachedAttempts = this.getLocalAttempts();
     return this.cachedAttempts;
   },
@@ -139,11 +155,23 @@ const Storage = {
   },
 
   async saveAttempt(attempt) {
+    if (!attempt.date) {
+      attempt.date = (attempt.timestamp || new Date().toISOString()).slice(0, 10);
+    }
+
     const list = this.getAttempts();
     list.unshift(attempt);
     this.cachedAttempts = list;
     localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(list));
 
+    // Save to Cloud Firestore
+    if (window.QuizFirebase && window.QuizFirebase.isReady) {
+      try {
+        await window.QuizFirebase.saveAttempt(attempt);
+      } catch(e) {}
+    }
+
+    // Also send to local Python server if available
     try {
       await fetch(getApiUrl("/api/attempts"), {
         method: "POST",
@@ -151,6 +179,22 @@ const Storage = {
         body: JSON.stringify(attempt)
       });
     } catch(e) {}
+  },
+
+  initRealtimeSync() {
+    if (this.isSubscribed || !window.QuizFirebase) return;
+    this.isSubscribed = true;
+    window.QuizFirebase.subscribeToAttempts((cloudAttempts) => {
+      if (Array.isArray(cloudAttempts)) {
+        this.cachedAttempts = cloudAttempts;
+        localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(cloudAttempts));
+        if (AppState.currentScreen === "leaderboard") {
+          renderLeaderboard();
+        } else if (AppState.currentScreen === "history") {
+          renderHistoryList();
+        }
+      }
+    });
   },
 
   async clearAttempts() {
@@ -246,6 +290,27 @@ function init() {
   }
 
   Storage.syncWithServer();
+
+  function onFirebaseReady() {
+    Storage.syncWithServer();
+    Storage.initRealtimeSync();
+
+    // Check if new daily questions exist in Firestore
+    if (window.QuizFirebase && window.QuizFirebase.getDailyQuestions) {
+      window.QuizFirebase.getDailyQuestions().then(daily => {
+        if (daily && Array.isArray(daily) && daily.length) {
+          window.dailyTests = daily;
+        }
+      }).catch(() => {});
+    }
+  }
+
+  if (window.QuizFirebase && window.QuizFirebase.isReady) {
+    onFirebaseReady();
+  } else {
+    window.addEventListener("firebase-initialized", onFirebaseReady);
+  }
+
   setupEventListeners();
   setupProctoring();
 }
@@ -321,7 +386,14 @@ function selectSubject(subjectId) {
   AppState.candidateName = name;
   Storage.setLastUser(name);
 
-  const testData = DEFAULT_TESTS.find(t => t.id === subjectId);
+  let testData = null;
+  if (window.dailyTests && Array.isArray(window.dailyTests)) {
+    testData = window.dailyTests.find(t => t.id === subjectId);
+  }
+  if (!testData || !testData.questions || !testData.questions.length) {
+    testData = DEFAULT_TESTS.find(t => t.id === subjectId);
+  }
+
   if (!testData || !testData.questions.length) {
     alert("Subject test data not found.");
     return;
