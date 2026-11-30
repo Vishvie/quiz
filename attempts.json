@@ -1,0 +1,370 @@
+[
+  {
+    "id": "att-1796044347050",
+    "candidateName": "Veenith",
+    "subjectId": "math",
+    "subjectTitle": "Mathematics",
+    "timestamp": "2026-11-30T13:12:27.050Z",
+    "score": 9,
+    "totalQuestions": 25,
+    "scorePercent": 36,
+    "correctCount": 9,
+    "wrongCount": 16,
+    "timeTakenFormatted": "01:02",
+    "timeTakenSeconds": 62,
+    "violations": 0,
+    "forcedReason": "",
+    "answers": [
+      {
+        "questionId": 1,
+        "questionText": "What is the derivative of f(x) = 3x^2 + 5x - 7 with respect to x?",
+        "options": [
+          "6x + 5",
+          "3x + 5",
+          "6x^2 + 5",
+          "6x - 7"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 0,
+        "isCorrect": false,
+        "explanation": "d/dx(3x^2) = 6x, d/dx(5x) = 5, and the derivative of a constant (-7) is 0. So f'(x) = 6x + 5."
+      },
+      {
+        "questionId": 2,
+        "questionText": "What is the value of log10(1000)?",
+        "options": [
+          "2",
+          "3",
+          "10",
+          "100"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "explanation": "10^3 = 1000, so log10(1000) = 3."
+      },
+      {
+        "questionId": 3,
+        "questionText": "If a right-angled triangle has legs of length 6 and 8, what is the length of the hypotenuse?",
+        "options": [
+          "9",
+          "10",
+          "12",
+          "14"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "explanation": "6^2 + 8^2 = 36 + 64 = 100. The square root of 100 is 10."
+      },
+      {
+        "questionId": 4,
+        "questionText": "What is the sum of the interior angles of a hexagon (6-sided polygon)?",
+        "options": [
+          "540 degrees",
+          "720 degrees",
+          "900 degrees",
+          "1080 degrees"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "explanation": "(6 - 2) * 180 = 4 * 180 = 720 degrees."
+      },
+      {
+        "questionId": 5,
+        "questionText": "What is the value of sin(90 degrees)?",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "-1"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 2,
+        "isCorrect": true,
+        "explanation": "sin(90 degrees) = sin(pi/2) = 1."
+      },
+      {
+        "questionId": 6,
+        "questionText": "What is the solution to the equation 2x + 7 = 19?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 2,
+        "isCorrect": true,
+        "explanation": "2x = 19 - 7 = 12. x = 12 / 2 = 6."
+      },
+      {
+        "questionId": 7,
+        "questionText": "What is the value of the factorial 5!?",
+        "options": [
+          "24",
+          "60",
+          "120",
+          "720"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 2,
+        "isCorrect": true,
+        "explanation": "5! = 5 * 4 * 3 * 2 * 1 = 120."
+      },
+      {
+        "questionId": 8,
+        "questionText": "What is the area of a circle with a radius of 7 units? (Use pi = 22/7)",
+        "options": [
+          "44",
+          "88",
+          "154",
+          "308"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "Area = (22/7) * 7 * 7 = 22 * 7 = 154."
+      },
+      {
+        "questionId": 9,
+        "questionText": "If you roll a standard fair 6-sided die, what is the probability of rolling an even number?",
+        "options": [
+          "1/6",
+          "1/3",
+          "1/2",
+          "2/3"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 2,
+        "isCorrect": true,
+        "explanation": "There are 3 favorable outcomes (2, 4, 6) out of 6 possible outcomes, so 3/6 = 1/2."
+      },
+      {
+        "questionId": 10,
+        "questionText": "What is the slope of a line passing through (2, 3) and (6, 11)?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "explanation": "m = (11 - 3) / (6 - 2) = 8 / 4 = 2."
+      },
+      {
+        "questionId": 11,
+        "questionText": "What are the roots of the quadratic equation x^2 - 5x + 6 = 0?",
+        "options": [
+          "x = 2 and x = 3",
+          "x = -2 and x = -3",
+          "x = 1 and x = 6",
+          "x = -1 and x = 5"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 0,
+        "isCorrect": false,
+        "explanation": "(x - 2)(x - 3) = 0, so x = 2 and x = 3."
+      },
+      {
+        "questionId": 12,
+        "questionText": "What is the integral of 2x dx?",
+        "options": [
+          "x + C",
+          "x^2 + C",
+          "2x^2 + C",
+          "x^2 / 2 + C"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "explanation": "Integral of 2x dx = 2 * (x^2 / 2) + C = x^2 + C."
+      },
+      {
+        "questionId": 13,
+        "questionText": "What is 15% of 240?",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "42"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 2,
+        "isCorrect": true,
+        "explanation": "10% is 24, 5% is 12. 24 + 12 = 36. (0.15 * 240 = 36)."
+      },
+      {
+        "questionId": 14,
+        "questionText": "What is the perimeter of a rectangle with length 12 cm and width 5 cm?",
+        "options": [
+          "17 cm",
+          "34 cm",
+          "60 cm",
+          "70 cm"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "explanation": "2 * (12 + 5) = 2 * 17 = 34 cm."
+      },
+      {
+        "questionId": 15,
+        "questionText": "In a geometric progression, if the first term is 3 and the common ratio is 2, what is the 4th term?",
+        "options": [
+          "12",
+          "18",
+          "24",
+          "48"
+        ],
+        "chosenIndex": 0,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "a_4 = 3 * 2^(4-1) = 3 * 2^3 = 3 * 8 = 24."
+      },
+      {
+        "questionId": 16,
+        "questionText": "What is the value of cos(0 degrees)?",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "undefined"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "cos(0) = 1."
+      },
+      {
+        "questionId": 17,
+        "questionText": "What is the median of the data set: 3, 7, 2, 9, 5?",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "7"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "explanation": "In sorted order (2, 3, 5, 7, 9), the middle number is 5."
+      },
+      {
+        "questionId": 18,
+        "questionText": "Simplify: (x^3)^4",
+        "options": [
+          "x^7",
+          "x^12",
+          "x^64",
+          "4x^3"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 1,
+        "isCorrect": true,
+        "explanation": "(x^3)^4 = x^(3*4) = x^12."
+      },
+      {
+        "questionId": 19,
+        "questionText": "What is the volume of a cube with side length 4 cm?",
+        "options": [
+          "16 cm^3",
+          "48 cm^3",
+          "64 cm^3",
+          "96 cm^3"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "4^3 = 4 * 4 * 4 = 64 cm^3."
+      },
+      {
+        "questionId": 20,
+        "questionText": "If 3x - y = 10 and y = 2, what is the value of x?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "chosenIndex": 0,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "3x - 2 = 10 => 3x = 12 => x = 4."
+      },
+      {
+        "questionId": 21,
+        "questionText": "What is the value of 2^0 + 3^0 + 4^0?",
+        "options": [
+          "0",
+          "1",
+          "3",
+          "9"
+        ],
+        "chosenIndex": 1,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "1 + 1 + 1 = 3."
+      },
+      {
+        "questionId": 22,
+        "questionText": "Two parallel lines have slopes m1 and m2. What is their relationship?",
+        "options": [
+          "m1 = -m2",
+          "m1 * m2 = -1",
+          "m1 = m2",
+          "m1 + m2 = 0"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "Parallel lines have identical slopes: m1 = m2."
+      },
+      {
+        "questionId": 23,
+        "questionText": "What is the matrix determinant of [[2, 3], [1, 4]]?",
+        "options": [
+          "5",
+          "8",
+          "11",
+          "14"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 0,
+        "isCorrect": false,
+        "explanation": "det = (2 * 4) - (3 * 1) = 8 - 3 = 5."
+      },
+      {
+        "questionId": 24,
+        "questionText": "What is the value of tan(45 degrees)?",
+        "options": [
+          "0",
+          "1/sqrt(3)",
+          "1",
+          "sqrt(3)"
+        ],
+        "chosenIndex": 3,
+        "correctIndex": 2,
+        "isCorrect": false,
+        "explanation": "At 45 degrees, sin and cos are equal, so tan(45 degrees) = 1."
+      },
+      {
+        "questionId": 25,
+        "questionText": "What is the mean of the numbers: 10, 20, 30, 40, 50?",
+        "options": [
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "chosenIndex": 2,
+        "correctIndex": 1,
+        "isCorrect": false,
+        "explanation": "(10 + 20 + 30 + 40 + 50) / 5 = 150 / 5 = 30."
+      }
+    ]
+  }
+]

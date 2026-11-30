@@ -1,0 +1,91 @@
+import http.server
+import json
+import os
+import socketserver
+
+PORT = 8000
+DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attempts.json")
+
+def load_attempts():
+    if not os.path.exists(DATA_FILE):
+        return []
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return []
+
+def save_attempts(attempts):
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(attempts, f, indent=2)
+    except Exception as e:
+        print("Error saving attempts:", e)
+
+class QuizServerHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Enable CORS so any device/origin can connect without issues
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.end_headers()
+
+    def do_GET(self):
+        if self.path == "/api/attempts":
+            attempts = load_attempts()
+            data = json.dumps(attempts).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        if self.path == "/api/attempts":
+            content_length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(content_length)
+            try:
+                new_attempt = json.loads(body.decode("utf-8"))
+                attempts = load_attempts()
+                attempts.insert(0, new_attempt)
+                save_attempts(attempts)
+                
+                resp = json.dumps({"status": "ok", "total": len(attempts)}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(resp)))
+                self.end_headers()
+                self.wfile.write(resp)
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+            return
+
+        if self.path == "/api/attempts/clear":
+            save_attempts([])
+            resp = json.dumps({"status": "cleared"}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+            return
+
+        super().do_POST()
+
+if __name__ == "__main__":
+    # Bind to 0.0.0.0 so all devices on Wi-Fi / LAN can connect
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer(("0.0.0.0", PORT), QuizServerHandler) as httpd:
+        print(f"Quiz Server running on port {PORT} (0.0.0.0) with shared database {DATA_FILE}")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass

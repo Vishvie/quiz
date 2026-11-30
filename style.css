@@ -1,0 +1,916 @@
+/* ==========================================================================
+   Minimalist White Mobile Stylesheet
+   Pure white, typography-focused, zero clutter, zero gray cards/containers.
+   Exclusively using local Poppins font.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins-Medium.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins-Medium.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --border: #e8e8ed;
+  --border-strong: #d1d1d6;
+
+  --text-main: #111111;
+  --text-sub: #666668;
+  --text-muted: #8e8e93;
+
+  --blue: #0071e3;
+  --green: #34c759;
+  --green-text: #15803d;
+  --red: #ff3b30;
+  --red-text: #b91c1c;
+
+  --font: 'Poppins', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Header with Chevron Back Button & Icon Navigation
+   ========================================================================== */
+.app-header {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.btn-icon-nav {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.45rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.btn-icon-nav:active {
+  opacity: 0.5;
+}
+
+.header-center-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.header-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.header-right-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ==========================================================================
+   Screens & Layout
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.view-screen {
+  display: none;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.view-screen.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Screen 1: Subject Selection (Clean Pure White)
+   ========================================================================== */
+.user-field-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.user-field-wrap label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  margin-bottom: 0.45rem;
+}
+
+.user-field-wrap input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  font-size: 1rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.user-field-wrap input:focus {
+  border-color: var(--blue);
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+  color: var(--text-main);
+}
+
+.subjects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.subject-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.subject-item:active {
+  background: #fafafa;
+  transform: scale(0.99);
+}
+
+.subject-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.subject-name {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.subject-meta {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+.chevron {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Screen 2: Quiz (Pure White, No Gray Box Cards)
+   ========================================================================== */
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.q-counter {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.q-subject-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.25s ease;
+}
+
+.q-box {
+  margin-bottom: 1.5rem;
+}
+
+.q-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+/* Clean Option Rows with Ionicons Ticks */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.option-row:active:not(.locked) {
+  background: #fafafa;
+}
+
+.option-row.locked {
+  cursor: default;
+}
+
+.opt-text {
+  flex: 1;
+}
+
+.opt-icon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+  display: none;
+}
+
+/* Option Selected Feedback States */
+.option-row.state-correct {
+  background: #ffffff !important;
+  border: 1.5px solid var(--green) !important;
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+.option-row.state-correct .opt-icon {
+  display: inline-flex;
+  color: var(--green);
+}
+
+.option-row.state-wrong {
+  background: #ffffff !important;
+  border: 1.5px solid var(--red) !important;
+  color: var(--red-text);
+  font-weight: 500;
+}
+
+.option-row.state-wrong .opt-icon {
+  display: inline-flex;
+  color: var(--red);
+}
+
+.option-row.state-reveal {
+  border: 1.5px dashed var(--green) !important;
+  background: #ffffff !important;
+}
+
+.option-row.state-reveal .opt-icon {
+  display: inline-flex;
+  color: var(--green);
+}
+
+/* Inline Dropdown Hint */
+.hint-dropdown-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.hint-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+
+.hint-inline-btn ion-icon {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.hint-inline-btn.open ion-icon {
+  transform: rotate(180deg);
+}
+
+.hint-inline-text {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.45;
+  background: transparent;
+  padding-left: 0.25rem;
+  animation: fadeInHint 0.2s ease;
+}
+
+@keyframes fadeInHint {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Clean Plain Explanation */
+.feedback-plain {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  background: transparent;
+}
+
+.feedback-verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.feedback-plain.correct .feedback-verdict {
+  color: var(--green);
+}
+
+.feedback-plain.wrong .feedback-verdict {
+  color: var(--red);
+}
+
+.feedback-explanation {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+/* Bottom Controls */
+.quiz-controls {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.btn-action {
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-action:active:not(:disabled) {
+  background: #005bb5;
+}
+
+.btn-action:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary:active {
+  background: #fafafa;
+}
+
+.btn-subtle {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.btn-with-chevron ion-icon {
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   Screen 3: Results
+   ========================================================================== */
+.result-box {
+  text-align: center;
+  padding: 1.75rem 0;
+}
+
+.result-score {
+  font-size: 2.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.result-percent {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--blue);
+  margin-top: 0.35rem;
+}
+
+.result-subject {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  margin-top: 0.5rem;
+}
+
+.result-user {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stats-summary {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0;
+  margin-bottom: 1.75rem;
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0.25rem;
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+.stat-line strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.text-green { color: var(--green) !important; }
+.text-red { color: var(--red) !important; }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   Screen 4: Attempted Tests Full Screen
+   ========================================================================== */
+.history-list-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.history-subject {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.history-meta {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.history-score-col {
+  text-align: right;
+}
+
+.history-score {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.history-percent {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.btn-small {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.btn-small:active {
+  background: #fafafa;
+}
+
+.btn-clear {
+  color: var(--red);
+}
+
+/* ==========================================================================
+   Screen 5: Leaderboard Full Screen
+   ========================================================================== */
+.leaderboard-screen-head {
+  margin-bottom: 1rem;
+}
+
+.leaderboard-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.leaderboard-sub-note {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
+.leaderboard-users-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-user-item {
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.user-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-left-info {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.user-rank-num {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 20px;
+}
+
+.user-name-date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.user-name-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.user-latest-date {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.user-right-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-best-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-align: right;
+}
+
+.user-expand-icon {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.leaderboard-user-item.open .user-expand-icon {
+  transform: rotate(90deg);
+}
+
+/* Expanded Subject-wise Marks by Date */
+.user-subjects-breakdown {
+  display: none;
+  padding: 0.25rem 0 0.9rem 1.6rem;
+}
+
+.leaderboard-user-item.open .user-subjects-breakdown {
+  display: block;
+}
+
+.subject-group {
+  margin-bottom: 0.75rem;
+}
+
+.subject-group:last-child {
+  margin-bottom: 0;
+}
+
+.subject-group-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.attempt-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+  font-size: 0.8rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.attempt-date-row:last-child {
+  border-bottom: none;
+}
+
+.attempt-date-text {
+  color: var(--text-sub);
+}
+
+.attempt-marks-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.attempt-marks-val {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.leaderboard-btn-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.leaderboard-table-wrap {
+  overflow-x: auto;
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.simple-table th {
+  padding: 0.65rem 0.5rem;
+  background: #ffffff;
+  color: var(--text-sub);
+  font-weight: 500;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.simple-table td {
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Screen 6: Review Answers Full Screen
+   ========================================================================== */
+.review-screen-head {
+  margin-bottom: 1.25rem;
+}
+
+.review-screen-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  margin-top: 0.2rem;
+}
+
+.review-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.review-item {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.review-item-q {
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.review-opt-line {
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.review-opt-line ion-icon {
+  font-size: 1.1rem;
+}
+
+.review-opt-line.chosen-wrong {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.review-opt-line.correct {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.review-exp {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Proctor Fullscreen Warning Dialog
+   ========================================================================== */
+.proctor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.98);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.proctor-dialog {
+  max-width: 320px;
+  text-align: center;
+}
+
+.proctor-dialog h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--red);
+}
+
+.proctor-dialog p {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.warning-count {
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+}
