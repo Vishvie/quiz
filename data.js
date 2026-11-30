@@ -1002,329 +1002,329 @@ const DEFAULT_TESTS = [
     "questionCount": 25,
     "questions": [
       {
-        "id": 1,
-        "question": "What is known as the powerhouse of the eukaryotic cell?",
-        "options": [
-          "Nucleus",
-          "Ribosome",
-          "Mitochondria",
-          "Golgi apparatus"
-        ],
-        "correctIndex": 2,
-        "hint": "Produces adenosine triphosphate (ATP).",
-        "explanation": "Mitochondria generate most of the cell's chemical energy supply in the form of ATP."
+              "id": 1,
+              "question": "During strenuous exercise, muscle cells switch to anaerobic respiration when oxygen supply is insufficient. Which of the following correctly compares the products and energy yield per molecule of glucose in anaerobic respiration in human muscle cells versus yeast?",
+              "options": [
+                      "Muscle cells: Lactic acid + 2 ATP; Yeast: Ethanol + CO2 + 2 ATP",
+                      "Muscle cells: Ethanol + CO2 + 2 ATP; Yeast: Lactic acid + 2 ATP",
+                      "Muscle cells: Lactic acid + 38 ATP; Yeast: Ethanol + CO2 + 2 ATP",
+                      "Muscle cells: Pyruvate + CO2 + 2 ATP; Yeast: Lactic acid + CO2 + 36 ATP"
+              ],
+              "correctIndex": 0,
+              "hint": "Both pathways start with glycolysis of 6-carbon glucose into 3-carbon pyruvate in the cytoplasm, yielding only 2 ATP net without mitochondrial oxidation.",
+              "explanation": "In human muscle cells during oxygen shortage, pyruvate is converted into lactic acid with a net yield of 2 ATP. In yeast, anaerobic fermentation produces ethanol, CO2, and 2 ATP."
       },
       {
-        "id": 2,
-        "question": "What molecule carries genetic instructions in all living organisms?",
-        "options": [
-          "RNA",
-          "DNA",
-          "ATP",
-          "Hemoglobin"
-        ],
-        "correctIndex": 1,
-        "hint": "Double-helix structure discovered by Watson and Crick.",
-        "explanation": "DNA (Deoxyribonucleic acid) stores hereditary genetic information."
+              "id": 2,
+              "question": "A person undergoes surgical removal of the gall bladder. Which dietary adjustment and physiological consequence is most directly associated with this procedure?",
+              "options": [
+                      "Inability to digest proteins; must avoid pulses and eggs",
+                      "Difficulty emulsifying large fat globules efficiently; advised to limit high-fat meals initially",
+                      "Loss of hydrochloric acid secretion in the stomach; risk of starch malabsorption",
+                      "Stoppage of bile synthesis by the liver; glucose cannot be absorbed in the ileum"
+              ],
+              "correctIndex": 1,
+              "hint": "The liver still makes bile, but without the gall bladder there is no concentrated reservoir to release a strong surge of bile salts when fatty chyme enters the duodenum.",
+              "explanation": "The gall bladder stores and concentrates bile. After cholecystectomy, dilute bile drips continuously into the duodenum, impairing the rapid emulsification of large amounts of dietary fats."
       },
       {
-        "id": 3,
-        "question": "Which organelle in plant cells is responsible for photosynthesis?",
-        "options": [
-          "Chloroplast",
-          "Vacuole",
-          "Mitochondrion",
-          "Endoplasmic Reticulum"
-        ],
-        "correctIndex": 0,
-        "hint": "Contains the green pigment chlorophyll.",
-        "explanation": "Chloroplasts conduct photosynthesis to capture sunlight and produce glucose."
+              "id": 3,
+              "question": "In a terrestrial plant, guard cells take up water and become turgid, while adjacent epidermal cells are less turgid. Which sequence of events opens the stomatal pore?",
+              "options": [
+                      "K⁺ ions move out of guard cells -> water exits -> guard cells straighten",
+                      "Solutes accumulate in guard cells -> water enters by osmosis -> outer thin walls bulge outward",
+                      "Guard cells lose water to subsidiary cells -> inner thick walls pull apart",
+                      "CO2 concentration rises inside guard cells -> turgor pressure drops"
+              ],
+              "correctIndex": 1,
+              "hint": "Guard cells have thicker inner walls and thinner outer walls; swelling curves them outward and opens the pore.",
+              "explanation": "Solute accumulation inside guard cells draws in water by osmosis. The thinner outer elastic walls expand and stretch outward, pulling the rigid inner walls apart and opening the stomatal aperture."
       },
       {
-        "id": 4,
-        "question": "What is the normal human body temperature in Celsius?",
-        "options": [
-          "35.5 \u00b0C",
-          "37.0 \u00b0C",
-          "38.5 \u00b0C",
-          "39.0 \u00b0C"
-        ],
-        "correctIndex": 1,
-        "hint": "Equivalent to 98.6 \u00b0F.",
-        "explanation": "Average normal human body temperature is around 37 \u00b0C (98.6 \u00b0F)."
+              "id": 4,
+              "question": "Why do aquatic organisms breathe at a much faster rate than terrestrial organisms?",
+              "options": [
+                      "Water has a higher temperature than air, increasing metabolic demand",
+                      "The amount of dissolved oxygen in water is fairly low compared to the amount of oxygen in air",
+                      "Gills have a smaller surface area than lungs and cannot hold oxygen",
+                      "Aquatic organisms excrete carbon dioxide through their skin instead of gills"
+              ],
+              "correctIndex": 1,
+              "hint": "Compare oxygen availability in air (~21%) versus dissolved oxygen in water.",
+              "explanation": "The concentration of dissolved oxygen in water is significantly lower than oxygen in the atmosphere (~21%). Aquatic animals must pass water over their gills at a much faster rate to obtain sufficient oxygen."
       },
       {
-        "id": 5,
-        "question": "Which blood cells are primarily responsible for fighting infections?",
-        "options": [
-          "Red blood cells",
-          "White blood cells",
-          "Platelets",
-          "Plasma"
-        ],
-        "correctIndex": 1,
-        "hint": "Also known as leukocytes.",
-        "explanation": "White blood cells (leukocytes) form the immune system defense against pathogens."
+              "id": 5,
+              "question": "During vigorous breathing, the diaphragm and external intercostal muscles act together during inhalation. Which set of changes occurs?",
+              "options": [
+                      "Diaphragm domes upward; ribs move downward and inward; thoracic volume decreases",
+                      "Diaphragm flattens downward; ribs move upward and outward; thoracic volume increases",
+                      "Diaphragm flattens downward; intrapulmonary pressure rises above atmospheric pressure",
+                      "Diaphragm relaxes upward; ribs move outward; air is forced out"
+              ],
+              "correctIndex": 1,
+              "hint": "Increasing thoracic volume lowers pressure inside the lungs below outside atmospheric pressure so air rushes in.",
+              "explanation": "Contraction of the diaphragm causes it to flatten downward, while external intercostal muscles elevate the ribs upward and outward. This expansion increases thoracic volume, creating negative pressure that draws air into the lungs."
       },
       {
-        "id": 6,
-        "question": "Which blood type is known as the universal donor for red blood cells?",
-        "options": [
-          "A positive",
-          "B negative",
-          "AB positive",
-          "O negative"
-        ],
-        "correctIndex": 3,
-        "hint": "Lacks A, B, and Rh antigens on its surface.",
-        "explanation": "Type O-negative blood can be transfused to individuals of any ABO/Rh blood group."
+              "id": 6,
+              "question": "Which of the following pathways correctly traces deoxygenated blood from the body tissues back to the lungs in the human circulatory system?",
+              "options": [
+                      "Vena cava -> Right atrium -> Right ventricle -> Pulmonary artery -> Lungs",
+                      "Pulmonary vein -> Left atrium -> Left ventricle -> Aorta -> Lungs",
+                      "Vena cava -> Left atrium -> Left ventricle -> Pulmonary vein -> Lungs",
+                      "Aorta -> Right atrium -> Right ventricle -> Pulmonary artery -> Lungs"
+              ],
+              "correctIndex": 0,
+              "hint": "Remember that the pulmonary artery is the only artery in humans that carries deoxygenated blood.",
+              "explanation": "Deoxygenated blood from systemic capillaries returns through the vena cava into the right atrium, passes into the right ventricle, and is pumped through the pulmonary artery to the lungs for gas exchange."
       },
       {
-        "id": 7,
-        "question": "What is the basic functional and structural unit of the nervous system?",
-        "options": [
-          "Nephron",
-          "Neuron",
-          "Axon",
-          "Synapse"
-        ],
-        "correctIndex": 1,
-        "hint": "Transmits electrical nerve impulses throughout the body.",
-        "explanation": "A neuron (nerve cell) is the fundamental unit of the nervous system."
+              "id": 7,
+              "question": "Why is double circulation advantageous in birds and mammals compared to amphibians and most reptiles?",
+              "options": [
+                      "It allows mixing of oxygenated and deoxygenated blood to regulate body temperature",
+                      "It ensures complete separation of oxygenated and deoxygenated blood, supporting high energy demands for constant body temperature",
+                      "It reduces blood pressure in systemic arteries to prevent capillary rupture",
+                      "It eliminates the need for haemoglobin in red blood cells"
+              ],
+              "correctIndex": 1,
+              "hint": "Birds and mammals are warm-blooded (homeothermic) and need efficient oxygen delivery to sustain high metabolic rates.",
+              "explanation": "Birds and mammals are warm-blooded (endothermic) and maintain constant body temperature through high metabolic rates. Complete anatomical separation of oxygenated and deoxygenated blood in a 4-chambered heart prevents mixing and maximises oxygen delivery."
       },
       {
-        "id": 8,
-        "question": "How many pairs of chromosomes do normal human body cells contain?",
-        "options": [
-          "21 pairs",
-          "22 pairs",
-          "23 pairs",
-          "46 pairs"
-        ],
-        "correctIndex": 2,
-        "hint": "Totaling 46 individual chromosomes.",
-        "explanation": "Humans have 23 pairs of chromosomes (46 total in somatic cells)."
+              "id": 8,
+              "question": "Translocation of food (sucrose) in phloem differs from water transport in xylem because phloem transport:",
+              "options": [
+                      "Occurs strictly upward from roots to leaves using transpiration pull",
+                      "Is a purely passive physical process that requires zero energy (ATP)",
+                      "Can occur bidirectionally (upward and downward) and requires energy (ATP) for loading and unloading",
+                      "Takes place through dead lignified vessels and tracheids"
+              ],
+              "correctIndex": 2,
+              "hint": "For example, sugars move from leaves to roots/storage organs, and in spring from storage organs to growing buds.",
+              "explanation": "Phloem translocation is an active physiological process that transports photosynthates bidirectionally to where they are needed (sinks), utilizing ATP to generate osmotic pressure gradients in living sieve tubes."
       },
       {
-        "id": 9,
-        "question": "Which protein in red blood cells is responsible for transporting oxygen?",
-        "options": [
-          "Myoglobin",
-          "Insulin",
-          "Hemoglobin",
-          "Keratin"
-        ],
-        "correctIndex": 2,
-        "hint": "Contains iron and gives blood its red color.",
-        "explanation": "Hemoglobin binds oxygen in the lungs and releases it in peripheral tissues."
+              "id": 9,
+              "question": "In a human nephron, glucose and amino acids are present in the glomerular filtrate inside Bowman's capsule, yet a healthy person's urine contains virtually none of them. Which process accounts for this?",
+              "options": [
+                      "Ultrafiltration in the glomerulus",
+                      "Selective reabsorption along the renal tubule",
+                      "Tubular secretion into the collecting duct",
+                      "Osmoregulation in the urinary bladder"
+              ],
+              "correctIndex": 1,
+              "hint": "Useful substances like glucose, amino acids, salts, and major water volume are reabsorbed back into surrounding blood capillaries as filtrate flows through the tubule.",
+              "explanation": "Glomerular ultrafiltration is non-selective based on molecular size. Essential solutes such as glucose, amino acids, and vital electrolytes are subsequently 100% selectively reabsorbed into the peritubular capillaries along the convoluted tubules."
       },
       {
-        "id": 10,
-        "question": "What is the process of cell division that results in four genetically diverse haploid daughter cells?",
-        "options": [
-          "Mitosis",
-          "Meiosis",
-          "Binary fission",
-          "Budding"
-        ],
-        "correctIndex": 1,
-        "hint": "Produces gametes (sperm and egg cells).",
-        "explanation": "Meiosis produces gametes with half the chromosome number (haploid)."
+              "id": 10,
+              "question": "A person accidentally touches a hot iron and pulls their hand back before consciously feeling the pain. Which statement about this reflex arc is true?",
+              "options": [
+                      "The impulse travels to the cerebrum first, which sends a motor command down the spinal cord",
+                      "The reflex arc is completed via the spinal cord to achieve a rapid response without waiting for conscious brain processing",
+                      "Sensory neurons directly convert into motor neurons at the neuromuscular junction",
+                      "Involuntary actions like heartbeat and vomiting are controlled solely by reflex arcs in the spinal cord"
+              ],
+              "correctIndex": 1,
+              "hint": "Spinal reflexes bypass slow conscious cortical processing for quick protection; information still reaches the brain afterward so you feel pain.",
+              "explanation": "A reflex arc completes its neural circuit in the spinal cord, activating motor neurons to withdraw the hand instantly to prevent tissue damage before signals are consciously integrated by the cerebrum."
       },
       {
-        "id": 11,
-        "question": "Which organ in the human body produces the hormone insulin?",
-        "options": [
-          "Liver",
-          "Pancreas",
-          "Gallbladder",
-          "Kidney"
-        ],
-        "correctIndex": 1,
-        "hint": "Secreted by the Islets of Langerhans beta cells.",
-        "explanation": "The pancreas regulates blood glucose levels by releasing insulin."
+              "id": 11,
+              "question": "Which part of the human brain is primarily responsible for maintaining posture and balance during walking or riding a bicycle, and which part controls involuntary actions like blood pressure and salivation?",
+              "options": [
+                      "Cerebrum; Hypothalamus",
+                      "Cerebellum; Medulla (hindbrain)",
+                      "Pons; Cerebrum",
+                      "Medulla; Cerebellum"
+              ],
+              "correctIndex": 1,
+              "hint": "Both the cerebellum and medulla belong to the hindbrain; precision of voluntary movements and balance belong to the cerebellum.",
+              "explanation": "The cerebellum (hindbrain) coordinates motor precision, equilibrium, and posture. The medulla oblongata (hindbrain) regulates autonomic involuntary reflexes including blood pressure, peristalsis, and salivation."
       },
       {
-        "id": 12,
-        "question": "What type of organism can produce its own food through photosynthesis or chemosynthesis?",
-        "options": [
-          "Autotroph",
-          "Heterotroph",
-          "Decomposer",
-          "Parasite"
-        ],
-        "correctIndex": 0,
-        "hint": "'Auto' means self, 'troph' means nourishment.",
-        "explanation": "Autotrophs (producers) make their own organic compounds from inorganic sources."
+              "id": 12,
+              "question": "A potted plant kept near a window bends towards the sunlight. Which phytohormone mechanism explains this phototropic curvature?",
+              "options": [
+                      "Auxin accumulates on the shaded side, stimulating faster cell elongation there than on the illuminated side",
+                      "Auxin accumulates on the illuminated side, inhibiting cell division and bending the stem towards light",
+                      "Gibberellins inhibit growth on the shaded side while cytokinins promote bending",
+                      "Abscisic acid causes wilting on the sunny side so the shoot leans towards light"
+              ],
+              "correctIndex": 0,
+              "hint": "Faster elongation on the shady side pushes the growing shoot tip to curve toward the light source.",
+              "explanation": "Auxin synthesised at shoot tips migrates toward the shaded side of the stem. Higher auxin concentration stimulates greater cell elongation on the shaded side, curving the shoot toward unilateral light."
       },
       {
-        "id": 13,
-        "question": "Which vitamin is synthesized in human skin upon exposure to sunlight (UVB rays)?",
-        "options": [
-          "Vitamin A",
-          "Vitamin C",
-          "Vitamin D",
-          "Vitamin K"
-        ],
-        "correctIndex": 2,
-        "hint": "Essential for calcium absorption and bone health.",
-        "explanation": "Vitamin D is synthesized when skin is exposed to sunlight."
+              "id": 13,
+              "question": "A patient exhibits elevated blood glucose levels after meals, excessive thirst, and frequent urination, while another patient shows enlargement of the neck region due to insufficient iodine intake. Identify the glands and hormones involved respectively:",
+              "options": [
+                      "Pancreas (insulin); Thyroid gland (thyroxine)",
+                      "Adrenal gland (adrenaline); Pituitary gland (growth hormone)",
+                      "Thyroid gland (insulin); Pancreas (thyroxine)",
+                      "Pancreas (glucagon); Parathyroid gland (adrenaline)"
+              ],
+              "correctIndex": 0,
+              "hint": "Insulin lowers blood glucose; iodine is essential for the thyroid gland to synthesize thyroxine.",
+              "explanation": "Insulin from pancreatic beta cells facilitates glucose uptake by tissues; deficiency causes diabetes mellitus. Iodine is an essential constituent of thyroxine from the thyroid gland; iodine deficiency leads to goitre."
       },
       {
-        "id": 14,
-        "question": "What is the largest organ of the human body?",
-        "options": [
-          "Liver",
-          "Skin",
-          "Small intestine",
-          "Brain"
-        ],
-        "correctIndex": 1,
-        "hint": "The integumentary system that covers the external body surface.",
-        "explanation": "Skin is the body's largest organ by mass and surface area."
+              "id": 14,
+              "question": "Why is sexual reproduction considered evolutionarily more advantageous than asexual reproduction, despite being slower and requiring more energy?",
+              "options": [
+                      "It produces genetically identical offspring that are adapted to every environment",
+                      "It generates variations through combining DNA from two parents, increasing chances of survival when environments change",
+                      "It prevents any mutations from occurring in gametes",
+                      "It eliminates the need for fertilization or gamete formation"
+              ],
+              "correctIndex": 1,
+              "hint": "DNA copying is never 100% error-free, and sexual mixing creates diverse traits; if a sudden environmental shift wipes out one variant, another may survive.",
+              "explanation": "Combining genetic information from two individuals during sexual reproduction introduces new combinations of alleles. Genetic diversity equips populations with phenotypic resilience against changing ecological niches and pathogens."
       },
       {
-        "id": 15,
-        "question": "In genetics, what term describes having two identical alleles for a particular trait (e.g., BB or bb)?",
-        "options": [
-          "Heterozygous",
-          "Homozygous",
-          "Hemizygous",
-          "Dominant"
-        ],
-        "correctIndex": 1,
-        "hint": "'Homo' means identical or same.",
-        "explanation": "Homozygous organisms have two identical alleles of a gene."
+              "id": 15,
+              "question": "Planaria (flatworm) cut into several pieces can regenerate a complete organism from each piece, whereas humans cannot regenerate a severed limb. What does this illustrate?",
+              "options": [
+                      "Regeneration is identical to normal reproduction in all multicellular animals",
+                      "In complex multicellular organisms, specialized cells form tissues and organs, so regeneration is restricted rather than serving as a normal mode of reproduction",
+                      "Planaria lack specialized cells and exist only as single-celled organisms",
+                      "Humans have no stem cells anywhere in the body"
+              ],
+              "correctIndex": 1,
+              "hint": "Regeneration is carried out by specialized cells, and most organisms do not rely on being cut up to reproduce.",
+              "explanation": "Simple organisms like Planaria possess totipotent/pluripotent reserve stem cells (neoblasts) distributed throughout the parenchyma. Highly differentiated organ systems in mammals prevent whole-limb morphogenesis upon injury."
       },
       {
-        "id": 16,
-        "question": "Which chamber of the human heart pumps oxygenated blood into the aorta to supply the entire body?",
-        "options": [
-          "Right atrium",
-          "Right ventricle",
-          "Left atrium",
-          "Left ventricle"
-        ],
-        "correctIndex": 3,
-        "hint": "Has the thickest muscular wall of all four heart chambers.",
-        "explanation": "The left ventricle pumps oxygen-rich blood into systemic circulation through the aorta."
+              "id": 16,
+              "question": "In a flowering plant, after pollination and fertilization occur, which sequence correctly matches the post-fertilization fates of floral parts?",
+              "options": [
+                      "Ovary -> Seed; Ovule -> Fruit; Zygote -> Endosperm",
+                      "Ovary -> Fruit; Ovule -> Seed; Zygote -> Embryo",
+                      "Petals and sepals -> Seed; Ovary wall -> Cotyledon",
+                      "Stigma -> Fruit; Style -> Seed coat"
+              ],
+              "correctIndex": 1,
+              "hint": "Meanwhile, petals, sepals, stamens, style, and stigma usually shrivel and fall off after fertilization.",
+              "explanation": "Post-fertilization: The fertilized ovule matures into a seed containing the embryo (from the diploid zygote), while the surrounding ovary ripens into the fruit pericarp."
       },
       {
-        "id": 17,
-        "question": "What is the functional filtering unit of the kidney?",
-        "options": [
-          "Neuron",
-          "Alveolus",
-          "Nephron",
-          "Hepatocyte"
-        ],
-        "correctIndex": 2,
-        "hint": "Each kidney contains roughly one million of these units.",
-        "explanation": "The nephron filters blood and produces urine in the kidney."
+              "id": 17,
+              "question": "In human reproduction, where does fertilization of the ovum by a sperm normally take place, and where does the developing embryo implant and grow?",
+              "options": [
+                      "Fertilization in uterus; implantation in fallopian tube (oviduct)",
+                      "Fertilization in fallopian tube (oviduct); implantation in lining of uterus",
+                      "Fertilization in ovary; implantation in cervix",
+                      "Fertilization in vagina; implantation in uterus"
+              ],
+              "correctIndex": 1,
+              "hint": "The placenta forms in the uterine wall to exchange nutrients, oxygen, and waste between maternal and embryonic blood.",
+              "explanation": "Fertilization occurs in the fallopian tube (oviduct). The blastocyst descends and implants into the vascularized endometrium of the uterus, where embryonic and fetal development occurs."
       },
       {
-        "id": 18,
-        "question": "What is the primary green photosynthetic pigment found in plants?",
-        "options": [
-          "Carotenoid",
-          "Anthocyanin",
-          "Chlorophyll",
-          "Xanthophyll"
-        ],
-        "correctIndex": 2,
-        "hint": "Absorbs red and blue light, reflecting green wavelengths.",
-        "explanation": "Chlorophyll is the primary pigment driving plant photosynthesis."
+              "id": 18,
+              "question": "Which contraceptive method prevents pregnancy AND also helps reduce the risk of sexually transmitted infections (STIs)?",
+              "options": [
+                      "Copper-T (IUCD)",
+                      "Oral contraceptive pills",
+                      "Condom (barrier method)",
+                      "Surgical tubectomy / vasectomy"
+              ],
+              "correctIndex": 2,
+              "hint": "Hormonal pills and Copper-T do not block pathogens that transmit STIs, and surgical methods do not protect against STIs either.",
+              "explanation": "Condoms act as physical barrier contraceptives that prevent mucosal contact and exchange of genital secretions, offering dual protection against both pregnancy and sexually transmitted infections."
       },
       {
-        "id": 19,
-        "question": "Which enzyme in human saliva begins the digestion of dietary starch?",
-        "options": [
-          "Pepsin",
-          "Amylase",
-          "Lipase",
-          "Trypsin"
-        ],
-        "correctIndex": 1,
-        "hint": "Also known as ptyalin.",
-        "explanation": "Salivary amylase breaks down complex starches into maltose and simpler sugars."
+              "id": 19,
+              "question": "In a monohybrid cross between a pure tall pea plant (TT) and a pure dwarf pea plant (tt), all F1 plants are tall (Tt). When F1 plants are self-pollinated, what is the phenotypic ratio and genotypic ratio in the F2 generation respectively?",
+              "options": [
+                      "Phenotypic: 3 : 1; Genotypic: 1 : 2 : 1",
+                      "Phenotypic: 1 : 2 : 1; Genotypic: 3 : 1",
+                      "Phenotypic: 9 : 3 : 3 : 1; Genotypic: 1 : 2 : 1",
+                      "Phenotypic: 1 : 1; Genotypic: 1 : 1"
+              ],
+              "correctIndex": 0,
+              "hint": "In F2, the genotypes are 1 TT : 2 Tt : 1 tt, giving 3 tall (TT and Tt) to 1 dwarf (tt).",
+              "explanation": "Self-fertilizing heterozygous F1 (Tt) gives genotypic ratio 1 TT : 2 Tt : 1 tt. Because allele T is completely dominant over t, TT and Tt both display the tall phenotype, producing a 3 tall : 1 dwarf phenotypic ratio."
       },
       {
-        "id": 20,
-        "question": "Which group of organisms lacks a membrane-bound nucleus?",
-        "options": [
-          "Eukaryotes",
-          "Prokaryotes",
-          "Fungi",
-          "Protists"
-        ],
-        "correctIndex": 1,
-        "hint": "Bacteria and Archaea belong to this group.",
-        "explanation": "Prokaryotes have circular DNA not enclosed by a nuclear envelope."
+              "id": 20,
+              "question": "In a dihybrid cross between pea plants with round yellow seeds (RRYY) and wrinkled green seeds (rryy), what fraction of the F2 progeny will show the new recombinant combination of traits (round green OR wrinkled yellow)?",
+              "options": [
+                      "9 / 16",
+                      "6 / 16",
+                      "10 / 16",
+                      "1 / 16"
+              ],
+              "correctIndex": 1,
+              "hint": "Out of 16 combinations, 9 are round yellow and 1 is wrinkled green (parental types), leaving 3 round green + 3 wrinkled yellow = 6 recombinant types.",
+              "explanation": "The dihybrid F2 phenotypic ratio is 9 (round yellow) : 3 (round green) : 3 (wrinkled yellow) : 1 (wrinkled green). The recombinant (non-parental) types are round green (3/16) and wrinkled yellow (3/16), totalling 6 / 16."
       },
       {
-        "id": 21,
-        "question": "What are the tiny air sacs in the lungs where gas exchange occurs called?",
-        "options": [
-          "Bronchi",
-          "Bronchioles",
-          "Alveoli",
-          "Trachea"
-        ],
-        "correctIndex": 2,
-        "hint": "Surrounded by rich capillary networks.",
-        "explanation": "Alveoli provide high surface area for oxygen and CO2 diffusion in the lungs."
+              "id": 21,
+              "question": "How is the biological sex of a human child determined at fertilization?",
+              "options": [
+                      "By the mother's egg, which can carry either an X or a Y chromosome",
+                      "By the father's sperm, which carries either an X or a Y chromosome, fusing with an X-bearing egg from the mother",
+                      "By temperature during embryonic development inside the uterus",
+                      "By the mother's diet and hormone levels during the first trimester"
+              ],
+              "correctIndex": 1,
+              "hint": "All normal human ova contain an X chromosome (XX in females), whereas sperms carry either X or Y (XY in males).",
+              "explanation": "Human females produce eggs containing solely X chromosomes (homogametic). Males produce 50% X-bearing and 50% Y-bearing sperms (heterogametic). Conception with an X sperm produces a female (XX); with a Y sperm produces a male (XY)."
       },
       {
-        "id": 22,
-        "question": "In DNA base pairing, Adenine (A) always pairs with which base?",
-        "options": [
-          "Cytosine (C)",
-          "Guanine (G)",
-          "Thymine (T)",
-          "Uracil (U)"
-        ],
-        "correctIndex": 2,
-        "hint": "A pairs with T in DNA, forming two hydrogen bonds.",
-        "explanation": "Adenine pairs with Thymine (A-T) via two hydrogen bonds."
+              "id": 22,
+              "question": "In a terrestrial food chain consisting of Grass -> Grasshopper -> Frog -> Snake -> Hawk, if 10,000 J of energy is available at the producer (grass) level, how much energy is transferred to the snake according to the 10% law?",
+              "options": [
+                      "100 J",
+                      "10 J",
+                      "1 J",
+                      "1,000 J"
+              ],
+              "correctIndex": 1,
+              "hint": "Grass (10,000 J) -> Grasshopper (1,000 J) -> Frog (100 J) -> Snake (10 J).",
+              "explanation": "Applying Lindeman's 10% ecological efficiency: Grass (10,000 J) -> Grasshopper (1,000 J) -> Frog (100 J) -> Snake (10 J) -> Hawk (1 J)."
       },
       {
-        "id": 23,
-        "question": "What is the biological term for the maintenance of a stable internal physiological environment?",
-        "options": [
-          "Homeostasis",
-          "Metabolism",
-          "Osmosis",
-          "Anabolism"
-        ],
-        "correctIndex": 0,
-        "hint": "Regulates temperature, pH, fluid balance, and blood pressure.",
-        "explanation": "Homeostasis is the state of steady internal conditions maintained by living organisms."
+              "id": 23,
+              "question": "Why do food chains generally consist of only three to four trophic levels?",
+              "options": [
+                      "Decomposers stop working after four steps in an ecosystem",
+                      "Because only about 10% of energy passes to the next trophic level, so very little usable energy remains after three or four steps to support higher levels",
+                      "Herbivores cannot survive in ecosystems with more than four species",
+                      "Sunlight is absorbed completely by secondary consumers"
+              ],
+              "correctIndex": 1,
+              "hint": "Most energy is lost as heat/metabolic activity at each step, limiting chain length.",
+              "explanation": "With roughly 90% of energy lost as heat and metabolic maintenance at each trophic transfer, available biomass and energy diminish drastically. Beyond four or five levels, remaining energy is insufficient to support viable carnivore populations."
       },
       {
-        "id": 24,
-        "question": "What plant tissue conducts water and dissolved mineral nutrients upward from the roots?",
-        "options": [
-          "Phloem",
-          "Xylem",
-          "Cortex",
-          "Epidermis"
-        ],
-        "correctIndex": 1,
-        "hint": "Phloem transports sugars; xylem transports water.",
-        "explanation": "Xylem vessels conduct water and minerals upward throughout the plant."
+              "id": 24,
+              "question": "Which phenomenon explains why top-level carnivores (such as humans or birds of prey) often accumulate the highest concentration of non-biodegradable pesticides like DDT in their tissues?",
+              "options": [
+                      "Eutrophication",
+                      "Biomagnification",
+                      "Decomposition",
+                      "Ozone depletion"
+              ],
+              "correctIndex": 1,
+              "hint": "Persistent chemicals are not metabolized or excreted easily and become progressively more concentrated at higher trophic levels.",
+              "explanation": "Biomagnification is the progressive accumulation and magnification of persistent lipophilic toxins (e.g. DDT) across trophic levels as biomass is consumed, resulting in peak concentrations in apex predators."
       },
       {
-        "id": 25,
-        "question": "Which kingdom includes organisms such as mushrooms, molds, and yeasts?",
-        "options": [
-          "Plantae",
-          "Protista",
-          "Fungi",
-          "Animalia"
-        ],
-        "correctIndex": 2,
-        "hint": "Heterotrophic organisms with cell walls made of chitin.",
-        "explanation": "Fungi are eukaryotic non-photosynthetic organisms with chitinous cell walls."
+              "id": 25,
+              "question": "Consider the following two statements:\nAssertion (A): Ozone (O3) in the upper atmosphere shields Earth's surface from harmful ultraviolet (UV) radiation, while ozone at ground level is a pollutant.\nReason (R): UV radiation can cause skin cancer in humans, and synthetic chemicals like chlorofluorocarbons (CFCs) have been linked to depletion of stratospheric ozone.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 1,
+              "hint": "Both statements are factually correct, but R explains the harm of UV rays and why CFCs deplete ozone rather than why ozone at ground level is a pollutant.",
+              "explanation": "Both statements are scientifically correct. However, Reason R describes the hazards of UV radiation and CFC depletion, but does not explain why tropospheric ozone acts as a toxic oxidizing smog pollutant. Therefore, both are true but R does not explain A."
       }
     ]
   }
