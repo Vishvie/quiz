@@ -670,329 +670,329 @@ const DEFAULT_TESTS = [
     "questionCount": 25,
     "questions": [
       {
-        "id": 1,
-        "question": "What is the atomic number of Carbon?",
-        "options": [
-          "4",
-          "6",
-          "12",
-          "14"
-        ],
-        "correctIndex": 1,
-        "hint": "It has 6 protons in its nucleus.",
-        "explanation": "Carbon's atomic number is 6; its most common isotope has an atomic mass of 12."
+              "id": 1,
+              "question": "In the balanced chemical equation: a Fe2O3 + b CO -> c Fe + d CO2, what is the value of (a + b) / (c + d)?",
+              "options": [
+                      "4 / 5",
+                      "5 / 4",
+                      "3 / 5",
+                      "2 / 3"
+              ],
+              "correctIndex": 0,
+              "hint": "Balance oxygen atoms first using CO taking one oxygen per molecule to become CO2, giving a = 1, b = 3, c = 2, d = 3.",
+              "explanation": "The balanced chemical equation is Fe2O3 + 3 CO -> 2 Fe + 3 CO2. Here a = 1, b = 3, c = 2, d = 3. Therefore, (a + b) / (c + d) = (1 + 3) / (2 + 3) = 4 / 5."
       },
       {
-        "id": 2,
-        "question": "What is the pH value of pure distilled water at 25 \u00b0C?",
-        "options": [
-          "0",
-          "5",
-          "7",
-          "14"
-        ],
-        "correctIndex": 2,
-        "hint": "Neutral pH is right in the center of the 0-14 scale.",
-        "explanation": "Pure water is neutral with a pH of 7."
+              "id": 2,
+              "question": "When copper(II) nitrate crystals are strongly heated in a dry boiling tube, a brown gas X and a colourless gas Y are evolved along with a black residue Z. Which of the following correctly identifies X, Y, and Z?",
+              "options": [
+                      "NO, O2, Cu2O",
+                      "NO2, O2, CuO",
+                      "N2O, NO2, CuO",
+                      "NO2, N2, Cu2O"
+              ],
+              "correctIndex": 1,
+              "hint": "Thermal decomposition of Cu(NO3)2 produces black copper(II) oxide, reddish-brown nitrogen dioxide, and oxygen gas.",
+              "explanation": "Thermal decomposition reaction: 2 Cu(NO3)2(s) -> 2 CuO(s, black residue Z) + 4 NO2(g, brown gas X) + O2(g, colourless gas Y)."
       },
       {
-        "id": 3,
-        "question": "Which gas is released when a metal reacts with an acid?",
-        "options": [
-          "Oxygen",
-          "Carbon dioxide",
-          "Hydrogen",
-          "Nitrogen"
-        ],
-        "correctIndex": 2,
-        "hint": "Produces a squeaky 'pop' sound when exposed to a lit splint.",
-        "explanation": "Metal + Acid -> Salt + Hydrogen gas (H2)."
+              "id": 3,
+              "question": "Consider the reaction: MnO2 + 4 HCl -> MnCl2 + 2 H2O + Cl2. Identify the correct statement regarding this redox reaction:",
+              "options": [
+                      "HCl is reduced to Cl2 and acts as the oxidising agent",
+                      "MnO2 is reduced to MnCl2 and acts as the oxidising agent",
+                      "MnO2 is oxidised to MnCl2 and acts as the reducing agent",
+                      "HCl is oxidised to H2O and acts as the reducing agent"
+              ],
+              "correctIndex": 1,
+              "hint": "MnO2 loses oxygen to form MnCl2 (reduction), while HCl loses hydrogen to form Cl2 (oxidation).",
+              "explanation": "MnO2 loses oxygen to form MnCl2 (it is reduced, so it acts as the oxidising agent). HCl loses hydrogen to form Cl2 (it is oxidised, so it acts as the reducing agent)."
       },
       {
-        "id": 4,
-        "question": "What is the chemical formula of Table Salt?",
-        "options": [
-          "KCl",
-          "NaCl",
-          "Na2CO3",
-          "NaHCO3"
-        ],
-        "correctIndex": 1,
-        "hint": "Composed of Sodium and Chlorine ions.",
-        "explanation": "Common table salt is Sodium Chloride (NaCl)."
+              "id": 4,
+              "question": "Four test tubes P, Q, R, and S contain aqueous solutions of Al2(SO4)3, ZnSO4, FeSO4, and CuSO4 respectively. Clean iron filings are added to each test tube. In which test tube(s) will a chemical reaction be observed?",
+              "options": [
+                      "P and Q only",
+                      "R and S only",
+                      "S only",
+                      "Q, R, and S"
+              ],
+              "correctIndex": 2,
+              "hint": "Check the reactivity series: Al > Zn > Fe > Cu. Iron can only displace metals placed below it.",
+              "explanation": "According to the metal reactivity series, Al > Zn > Fe > Cu. Iron is more reactive than copper only, so it displaces copper from CuSO4 solution (tube S). It cannot displace Al from Al2(SO4)3 or Zn from ZnSO4."
       },
       {
-        "id": 5,
-        "question": "Which element is the most abundant gas in the Earth's atmosphere?",
-        "options": [
-          "Oxygen",
-          "Nitrogen",
-          "Argon",
-          "Carbon dioxide"
-        ],
-        "correctIndex": 1,
-        "hint": "Makes up roughly 78% of the air we breathe.",
-        "explanation": "Nitrogen accounts for about 78% of atmospheric volume."
+              "id": 5,
+              "question": "Barium chloride solution is mixed with sodium sulphate solution in a sealed conical flask. Which combination of observations is completely accurate?",
+              "options": [
+                      "Yellow precipitate of BaSO4; total mass decreases slightly",
+                      "White precipitate of BaSO4; total mass remains unchanged",
+                      "White precipitate of NaCl; endothermic reaction",
+                      "Curdy white precipitate of BaSO3; gas evolved"
+              ],
+              "correctIndex": 1,
+              "hint": "This is a double displacement precipitation reaction obeying the law of conservation of mass.",
+              "explanation": "BaCl2(aq) + Na2SO4(aq) -> BaSO4(white ppt) + 2 NaCl(aq). In a closed container, matter is neither created nor destroyed, so total mass remains unchanged."
       },
       {
-        "id": 6,
-        "question": "What type of chemical bond involves the sharing of electron pairs between atoms?",
-        "options": [
-          "Ionic bond",
-          "Covalent bond",
-          "Hydrogen bond",
-          "Metallic bond"
-        ],
-        "correctIndex": 1,
-        "hint": "Co-valent = shared valence electrons.",
-        "explanation": "Covalent bonding consists of the mutual sharing of one or more pairs of electrons."
+              "id": 6,
+              "question": "Three aqueous solutions X, Y, and Z have pH values of 2, 6, and 13 respectively. Which of the following statements is correct?",
+              "options": [
+                      "Hydrogen ion concentration in X is 4 times that in Y",
+                      "Hydrogen ion concentration in X is 10⁴ times that in Y",
+                      "Hydroxide ion concentration in Z is less than that in Y",
+                      "Y turns phenolphthalein pink while Z remains colourless"
+              ],
+              "correctIndex": 1,
+              "hint": "Each decrease of 1 unit on the pH scale corresponds to a 10-fold increase in [H+] concentration.",
+              "explanation": "pH = -log[H+]. Solution X has [H+] = 10⁻² M and solution Y has [H+] = 10⁻⁶ M. The ratio [H+]_X / [H+]_Y = 10⁻² / 10⁻⁶ = 10⁴ (10,000 times)."
       },
       {
-        "id": 7,
-        "question": "What is Avogadro's constant approximately?",
-        "options": [
-          "6.022 * 10^21",
-          "6.022 * 10^23",
-          "3.0 * 10^8",
-          "1.602 * 10^-19"
-        ],
-        "correctIndex": 1,
-        "hint": "The number of particles in one mole of substance.",
-        "explanation": "Avogadro's number is 6.022 * 10^23 mol^-1."
+              "id": 7,
+              "question": "A white salt X on heating loses water of crystallisation and becomes a white powder Y. When Y is mixed with water, it sets into a hard solid mass Z within 15–30 minutes. If X is heated above 473 K, it forms dead-burnt plaster. What is the ratio of water molecules per formula unit in X to that in Y?",
+              "options": [
+                      "2 : 1",
+                      "4 : 1",
+                      "3 : 1",
+                      "1 : 2"
+              ],
+              "correctIndex": 1,
+              "hint": "X is gypsum (CaSO4·2H2O) and Y is Plaster of Paris (CaSO4·(1/2)H2O). Compare 2 to 1/2.",
+              "explanation": "X is gypsum (CaSO4·2H2O, 2 water molecules) and Y is Plaster of Paris (CaSO4·(1/2)H2O, 0.5 water molecule). The ratio of water molecules is 2 / (1/2) = 4 : 1."
       },
       {
-        "id": 8,
-        "question": "What is the chemical symbol for Gold?",
-        "options": [
-          "Ag",
-          "Au",
-          "Fe",
-          "Pb"
-        ],
-        "correctIndex": 1,
-        "hint": "Derived from the Latin word 'Aurum'.",
-        "explanation": "Gold's symbol is Au. (Ag is silver, Fe is iron, Pb is lead)."
+              "id": 8,
+              "question": "During the chlor-alkali process, brine is electrolysed. Which of the following correctly matches the products formed at the anode, at the cathode, and near the cathode?",
+              "options": [
+                      "Anode: H2, Cathode: Cl2, Near cathode: NaOH",
+                      "Anode: Cl2, Cathode: H2, Near cathode: NaOH",
+                      "Anode: O2, Cathode: H2, Near cathode: NaClO",
+                      "Anode: Cl2, Cathode: Na, Near cathode: H2O"
+              ],
+              "correctIndex": 1,
+              "hint": "Negatively charged Cl- ions migrate to the positive anode, while H+ ions get discharged at the negative cathode.",
+              "explanation": "At the positive anode, chloride ions are oxidised: 2 Cl- -> Cl2 + 2 e-. At the negative cathode, hydrogen ions are reduced: 2 H+ + 2 e- -> H2. Sodium hydroxide (NaOH) remains in the solution near the cathode."
       },
       {
-        "id": 9,
-        "question": "An acid turns blue litmus paper to which color?",
-        "options": [
-          "Green",
-          "Yellow",
-          "Red",
-          "Colorless"
-        ],
-        "correctIndex": 2,
-        "hint": "Acids turn litmus red; bases turn litmus blue.",
-        "explanation": "Acids change blue litmus to red."
+              "id": 9,
+              "question": "Which of the following salts will produce an aqueous solution with a pH strictly less than 7 at 298 K?",
+              "options": [
+                      "Na2CO3",
+                      "CH3COONa",
+                      "NH4Cl",
+                      "K2SO4"
+              ],
+              "correctIndex": 2,
+              "hint": "Identify the parent acid and base of each salt; a salt of a strong acid (HCl) and weak base (NH4OH) is acidic.",
+              "explanation": "NH4Cl is formed from a strong acid (HCl) and a weak base (NH4OH). In aqueous solution, NH4+ undergoes cationic hydrolysis to yield excess H+ ions, giving pH < 7."
       },
       {
-        "id": 10,
-        "question": "What is the common name for NaHCO3?",
-        "options": [
-          "Washing soda",
-          "Baking soda",
-          "Bleaching powder",
-          "Caustic soda"
-        ],
-        "correctIndex": 1,
-        "hint": "Sodium bicarbonate, widely used in baking pastries.",
-        "explanation": "NaHCO3 is Sodium Bicarbonate, commonly called baking soda."
+              "id": 10,
+              "question": "Dry HCl gas is passed over dry blue litmus paper, and then over moist blue litmus paper. What happens in each case and why?",
+              "options": [
+                      "Turns red in both cases because HCl is an acid",
+                      "No change in dry litmus; turns red in moist litmus because H+ ions are produced only in aqueous medium",
+                      "Turns red in dry litmus; bleached in moist litmus",
+                      "No change in either case without heating"
+              ],
+              "correctIndex": 1,
+              "hint": "Separation of H+ ions from HCl molecules cannot occur in the absence of water to form hydronium (H3O+) ions.",
+              "explanation": "Dry HCl gas does not produce H+ ions without water and therefore shows no acidic reaction with dry litmus. In the presence of moisture, HCl dissociates into H3O+ and Cl-, turning moist blue litmus paper red."
       },
       {
-        "id": 11,
-        "question": "Which subatomic particle carries a negative electrical charge?",
-        "options": [
-          "Proton",
-          "Neutron",
-          "Electron",
-          "Positron"
-        ],
-        "correctIndex": 2,
-        "hint": "Orbits outside the atomic nucleus.",
-        "explanation": "Electrons carry a charge of -1 e."
+              "id": 11,
+              "question": "An element M forms an oxide M2O3 which dissolves in both dilute HCl and concentrated NaOH to form salt and water. Element M does not react with cold or hot water, but reacts with steam. Identify M and the gas evolved when M reacts with NaOH:",
+              "options": [
+                      "Zn and O2",
+                      "Al and H2",
+                      "Fe and H2",
+                      "Mg and H2"
+              ],
+              "correctIndex": 1,
+              "hint": "Al2O3 is an amphoteric oxide, and aluminium reacts with hot concentrated NaOH to form sodium aluminate and hydrogen gas.",
+              "explanation": "Aluminium forms amphoteric oxide Al2O3. Aluminium does not react with liquid water but reacts with steam: 2 Al + 3 H2O(g) -> Al2O3 + 3 H2. Aluminium dissolves in hot NaOH: 2 Al + 2 NaOH + 6 H2O -> 2 Na[Al(OH)4] + 3 H2(g)."
       },
       {
-        "id": 12,
-        "question": "What state of matter has a definite volume but no fixed shape?",
-        "options": [
-          "Solid",
-          "Liquid",
-          "Gas",
-          "Plasma"
-        ],
-        "correctIndex": 1,
-        "hint": "Conforms to the shape of any container holding it.",
-        "explanation": "Liquids have fixed volume but assume the shape of their container."
+              "id": 12,
+              "question": "Consider the following metallurgical steps: Calcination of carbonate ore, Roasting of sulphide ore, Electrolytic refining of impure copper. Which statement is true regarding these processes?",
+              "options": [
+                      "Calcination requires excess air, whereas roasting is done in limited air",
+                      "Both calcination and roasting release SO2 gas",
+                      "In electrolytic refining of copper, pure copper is made the cathode and insoluble impurities settle below the anode as anode mud",
+                      "In electrolytic refining of copper, impure copper is made the cathode"
+              ],
+              "correctIndex": 2,
+              "hint": "Impure metal acts as the anode (where oxidation/dissolution occurs) and pure metal acts as the cathode (where deposition occurs).",
+              "explanation": "In electrolytic refining of copper, the cathode is a thin sheet of pure copper where Cu²⁺ ions deposit as pure copper. The anode is made of impure copper, and insoluble impurities settle below the anode as anode mud."
       },
       {
-        "id": 13,
-        "question": "What is the oxidation number of oxygen in most of its compounds (like H2O)?",
-        "options": [
-          "-1",
-          "-2",
-          "+1",
-          "+2"
-        ],
-        "correctIndex": 1,
-        "hint": "Except in peroxides, oxygen almost always gains 2 electrons.",
-        "explanation": "Oxygen usually exhibits an oxidation state of -2."
+              "id": 13,
+              "question": "Which of the following pairs of reactants will NOT evolve hydrogen gas under standard school laboratory conditions?",
+              "options": [
+                      "Magnesium ribbon + very dilute HNO3",
+                      "Manganese granules + very dilute HNO3",
+                      "Zinc granules + dilute HNO3",
+                      "Iron filings + dilute H2SO4"
+              ],
+              "correctIndex": 2,
+              "hint": "Nitric acid is a strong oxidising agent that oxidises evolved H2 to H2O, except with Mg and Mn using very dilute HNO3.",
+              "explanation": "HNO3 is a strong oxidising agent. When zinc reacts with dilute HNO3, it oxidises the hydrogen formed to water and itself gets reduced to nitrous oxides. Only Mg and Mn react with very dilute (~1%) HNO3 to evolve H2 gas."
       },
       {
-        "id": 14,
-        "question": "Which metal is in a liquid state at room temperature?",
-        "options": [
-          "Mercury",
-          "Gallium",
-          "Sodium",
-          "Lead"
-        ],
-        "correctIndex": 0,
-        "hint": "Historically used in medical glass thermometers.",
-        "explanation": "Mercury (Hg) is the only metal that is liquid at standard room temperature."
+              "id": 14,
+              "question": "Which of the following properties is generally NOT shown by ionic compounds?",
+              "options": [
+                      "High melting and boiling points due to strong electrostatic forces",
+                      "Electrical conductivity in the solid state due to free ions",
+                      "Solubility in polar solvents like water",
+                      "Brittleness when mechanical pressure is applied"
+              ],
+              "correctIndex": 1,
+              "hint": "In the solid state, ions are held tightly in a rigid crystal lattice and cannot move freely.",
+              "explanation": "In the solid state, ions are tightly bound in a three-dimensional crystal lattice by strong electrostatic forces and cannot move. Therefore, ionic compounds do not conduct electricity in the solid state."
       },
       {
-        "id": 15,
-        "question": "What is the process called when a solid turns directly into a gas without becoming a liquid?",
-        "options": [
-          "Evaporation",
-          "Sublimation",
-          "Condensation",
-          "Deposition"
-        ],
-        "correctIndex": 1,
-        "hint": "Dry ice (solid CO2) demonstrates this clearly.",
-        "explanation": "Sublimation is the direct transition from solid to gas phase."
+              "id": 15,
+              "question": "In the thermit reaction used to join cracked railway tracks, iron(III) oxide reacts with aluminium powder. What happens in this reaction?",
+              "options": [
+                      "Fe2O3 is oxidised and the reaction is endothermic",
+                      "Al is oxidised to Al2O3 and molten iron is obtained due to high exothermicity",
+                      "Al2O3 is reduced by iron to give molten aluminium",
+                      "Fe2O3 reacts with Al to form FeO and O2"
+              ],
+              "correctIndex": 1,
+              "hint": "Fe2O3(s) + 2 Al(s) -> 2 Fe(l) + Al2O3(s) + Heat.",
+              "explanation": "Thermit reaction: Fe2O3(s) + 2 Al(s) -> 2 Fe(l) + Al2O3(s) + Heat. Aluminium reduces iron(III) oxide to iron while being oxidised to Al2O3. The heat evolved is so large that iron is produced in the molten state."
       },
       {
-        "id": 16,
-        "question": "What is the most electronegative element on the periodic table?",
-        "options": [
-          "Oxygen",
-          "Chlorine",
-          "Fluorine",
-          "Nitrogen"
-        ],
-        "correctIndex": 2,
-        "hint": "Top right halogen with Pauling value 3.98.",
-        "explanation": "Fluorine is the most electronegative chemical element."
+              "id": 16,
+              "question": "How many structural isomers are possible for pentane (C5H12), and what is the total number of single covalent bonds present in one molecule of pentane?",
+              "options": [
+                      "3 isomers; 16 single covalent bonds",
+                      "3 isomers; 17 single covalent bonds",
+                      "4 isomers; 16 single covalent bonds",
+                      "2 isomers; 15 single covalent bonds"
+              ],
+              "correctIndex": 0,
+              "hint": "The isomers are n-pentane, isopentane, and neopentane; count 4 C–C bonds + 12 C–H bonds = 16.",
+              "explanation": "Pentane (C5H12) has 3 structural isomers: n-pentane, isopentane (2-methylbutane), and neopentane (2,2-dimethylpropane). Each molecule has 4 C–C single bonds and 12 C–H single bonds, making 16 single covalent bonds."
       },
       {
-        "id": 17,
-        "question": "What gas do plants absorb during photosynthesis?",
-        "options": [
-          "Oxygen",
-          "Nitrogen",
-          "Carbon dioxide",
-          "Carbon monoxide"
-        ],
-        "correctIndex": 2,
-        "hint": "Formula CO2.",
-        "explanation": "Plants take in CO2 and release O2 during photosynthesis."
+              "id": 17,
+              "question": "An organic compound A (C2H6O) on heating with excess concentrated H2SO4 at 443 K gives an unsaturated hydrocarbon B. Compound B on addition of one mole of H2 in the presence of nickel catalyst gives C. What is the product when C undergoes complete combustion?",
+              "options": [
+                      "2 CO2 + 2 H2O",
+                      "2 CO2 + 3 H2O",
+                      "CO2 + 2 H2O",
+                      "2 CO + 3 H2O"
+              ],
+              "correctIndex": 1,
+              "hint": "A is ethanol (C2H5OH), B is ethene (C2H4), and C is ethane (C2H6). Balance C2H6 + (7/2) O2.",
+              "explanation": "A is ethanol (C2H5OH). Concentrated H2SO4 at 443 K dehydrates it to ethene (B, C2H4). Hydrogenation of ethene gives ethane (C, C2H6). Complete combustion of ethane: C2H6 + (7/2) O2 -> 2 CO2 + 3 H2O."
       },
       {
-        "id": 18,
-        "question": "Which law states that at constant temperature, pressure is inversely proportional to volume for a gas?",
-        "options": [
-          "Charles's Law",
-          "Boyle's Law",
-          "Gay-Lussac's Law",
-          "Dalton's Law"
-        ],
-        "correctIndex": 1,
-        "hint": "P1 * V1 = P2 * V2.",
-        "explanation": "Boyle's Law relates pressure and volume at constant temperature."
+              "id": 18,
+              "question": "An organic compound X with molecular formula C2H4O2 reacts with sodium bicarbonate to produce brisk effervescence of a gas that turns lime water milky. When X is warmed with ethanol in the presence of a few drops of concentrated H2SO4, a sweet-smelling liquid Y is formed. What is the IUPAC name of Y?",
+              "options": [
+                      "Methyl ethanoate",
+                      "Ethyl methanoate",
+                      "Ethyl ethanoate",
+                      "Propyl methanoate"
+              ],
+              "correctIndex": 2,
+              "hint": "X is ethanoic acid (CH3COOH); esterification with ethanol (C2H5OH) yields CH3COOC2H5.",
+              "explanation": "X is ethanoic acid (CH3COOH). When warmed with ethanol (C2H5OH) and an acid catalyst, it undergoes esterification to produce ethyl ethanoate (CH3COOC2H5), a sweet-smelling ester."
       },
       {
-        "id": 19,
-        "question": "What is the main component of Natural Gas?",
-        "options": [
-          "Ethane",
-          "Propane",
-          "Methane",
-          "Butane"
-        ],
-        "correctIndex": 2,
-        "hint": "CH4 - the simplest hydrocarbon.",
-        "explanation": "Methane (CH4) makes up the vast majority of natural gas."
+              "id": 19,
+              "question": "Which of the following statements about soaps and detergents is INCORRECT?",
+              "options": [
+                      "In a soap micelle, the hydrophobic hydrocarbon tails point towards the centre and the ionic heads face outward into water",
+                      "Soaps form insoluble scum with Ca²⁺ and Mg²⁺ ions present in hard water",
+                      "Detergents are generally sodium salts of sulphonic acids or ammonium salts with chlorides or bromides",
+                      "Soaps work more effectively in hard water than synthetic detergents"
+              ],
+              "correctIndex": 3,
+              "hint": "Detergents remain effective in hard water because their charged ends do not form insoluble precipitates with calcium and magnesium ions.",
+              "explanation": "Statement (D) is incorrect: Soaps precipitate as insoluble scum in hard water due to calcium and magnesium ions. Synthetic detergents form soluble calcium and magnesium salts and are far more effective in hard water."
       },
       {
-        "id": 20,
-        "question": "What is the product of a neutralization reaction between an acid and a base?",
-        "options": [
-          "Salt and Hydrogen",
-          "Salt and Water",
-          "Acid and Carbonate",
-          "Oxide and Water"
-        ],
-        "correctIndex": 1,
-        "hint": "HCl + NaOH -> NaCl + H2O.",
-        "explanation": "Acid + Base -> Salt + Water."
+              "id": 20,
+              "question": "Consider the homologous series of alkynes. Which of the following pairs represents the third and fourth members of this series respectively?",
+              "options": [
+                      "C3H4 and C4H6",
+                      "C4H6 and C5H8",
+                      "C3H6 and C4H8",
+                      "C5H8 and C6H10"
+              ],
+              "correctIndex": 1,
+              "hint": "The first alkyne is ethyne (C2H2, n = 2), the second is propyne (C3H4, n = 3), so the third and fourth have n = 4 and n = 5.",
+              "explanation": "Alkyne general formula is CnH2n-2: 1st member is ethyne (C2H2, n=2); 2nd member is propyne (C3H4, n=3); 3rd member is butyne (C4H6, n=4); 4th member is pentyne (C5H8, n=5)."
       },
       {
-        "id": 21,
-        "question": "Which group in the periodic table is known as the Noble Gases?",
-        "options": [
-          "Group 1",
-          "Group 2",
-          "Group 17",
-          "Group 18"
-        ],
-        "correctIndex": 3,
-        "hint": "Inert elements with completely filled valence electron shells.",
-        "explanation": "Group 18 elements (Helium, Neon, Argon, etc.) are the noble gases."
+              "id": 21,
+              "question": "Alkaline KMnO4 or acidified K2Cr2O7 converts ethanol into ethanoic acid. In this reaction, what role do KMnO4 and K2Cr2O7 play?",
+              "options": [
+                      "Dehydrating agents",
+                      "Reducing agents",
+                      "Oxidising agents",
+                      "Catalysts for addition reactions"
+              ],
+              "correctIndex": 2,
+              "hint": "They add an oxygen atom to CH3CH2OH and remove two hydrogen atoms to form CH3COOH.",
+              "explanation": "Alkaline KMnO4 or acidified K2Cr2O7 act as oxidising agents because they supply nascent oxygen to oxidise ethanol into ethanoic acid: CH3CH2OH + 2[O] -> CH3COOH + H2O."
       },
       {
-        "id": 22,
-        "question": "What is the chemical formula for Ozone?",
-        "options": [
-          "O",
-          "O2",
-          "O3",
-          "O4"
-        ],
-        "correctIndex": 2,
-        "hint": "Contains three oxygen atoms.",
-        "explanation": "Ozone is an allotrope of oxygen with formula O3."
+              "id": 22,
+              "question": "Consider the following two statements:\nAssertion (A): White silver chloride turns grey in sunlight.\nReason (R): Decomposition of silver chloride in the presence of sunlight takes place to form silver metal and chlorine gas.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 0,
+              "hint": "Photolytic decomposition: 2 AgCl(s) -> 2 Ag(s) + Cl2(g); finely divided silver appears grey.",
+              "explanation": "2 AgCl(s) decomposes in sunlight to 2 Ag(s) + Cl2(g). The grey colour is due to the formation of silver metal. Both statements are true and R is the correct explanation of A."
       },
       {
-        "id": 23,
-        "question": "What substance speeds up a chemical reaction without being consumed?",
-        "options": [
-          "Inhibitor",
-          "Catalyst",
-          "Solvent",
-          "Precipitate"
-        ],
-        "correctIndex": 1,
-        "hint": "Enzymes in our body act as biological examples.",
-        "explanation": "A catalyst lowers the activation energy and increases the reaction rate without being depleted."
+              "id": 23,
+              "question": "Consider the following two statements:\nAssertion (A): To dilute concentrated sulphuric acid, water should be added slowly to the acid with constant stirring.\nReason (R): Dilution of concentrated sulphuric acid is a highly exothermic process.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 3,
+              "hint": "Acid must ALWAYS be added slowly to water—never water to concentrated acid—to prevent splashing from localized boiling.",
+              "explanation": "Dilution of concentrated H2SO4 is highly exothermic (R is true). Adding water to acid generates sudden, violent local heat that can cause boiling and splashing. Hence, acid must always be added to water (A is false)."
       },
       {
-        "id": 24,
-        "question": "What is the molar mass of water (H2O)? (H=1, O=16)",
-        "options": [
-          "17 g/mol",
-          "18 g/mol",
-          "20 g/mol",
-          "32 g/mol"
-        ],
-        "correctIndex": 1,
-        "hint": "2 * 1 + 16 = ?",
-        "explanation": "2*(1.01) + 16 = 18.02 g/mol."
+              "id": 24,
+              "question": "Consider the following two statements:\nAssertion (A): Zinc oxide can be reduced to zinc metal by heating with carbon, whereas aluminium oxide cannot be reduced by carbon.\nReason (R): Aluminium has a greater affinity for oxygen than for carbon.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 0,
+              "hint": "Metals high up in the reactivity series (Na, Mg, Al) bind oxygen too strongly for carbon to reduce their oxides.",
+              "explanation": "Carbon can reduce zinc oxide because zinc has less affinity for oxygen than carbon. Aluminium has much greater affinity for oxygen than carbon, so Al2O3 cannot be reduced by carbon and must be reduced electrolytically. Both A and R are true and R is the correct explanation."
       },
       {
-        "id": 25,
-        "question": "What is an isotope?",
-        "options": [
-          "Atoms of different elements with equal mass",
-          "Atoms of the same element with different numbers of neutrons",
-          "Atoms that have gained electrons",
-          "Molecules with the same formula but different structure"
-        ],
-        "correctIndex": 1,
-        "hint": "Same protons (atomic number), different mass number.",
-        "explanation": "Isotopes are variants of a particular chemical element which differ in neutron number."
+              "id": 25,
+              "question": "Consider the following two statements:\nAssertion (A): Carbon forms a vast number of compounds mainly due to tetravalency and catenation.\nReason (R): Carbon forms ionic bonds (C⁴⁺ and C⁴⁻) easily because of its small atomic size.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 2,
+              "hint": "Carbon does NOT form C⁴⁺ or C⁴⁻ ions due to high energy requirements and nuclear instability; it forms covalent bonds instead.",
+              "explanation": "Carbon forms covalent bonds because forming C⁴⁺ requires an enormous amount of energy, and forming C⁴⁻ would make it difficult for 6 protons to hold 10 electrons. Thus, A is true and R is false."
       }
     ]
   },
