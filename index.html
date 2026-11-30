@@ -15,9 +15,14 @@
 
     <!-- Minimal Header with Navigation & Icons -->
     <header class="app-header">
-      <button id="btnHeaderBack" class="btn-icon-nav" style="visibility: hidden;" aria-label="Go back">
-        <ion-icon name="chevron-back-outline"></ion-icon>
-      </button>
+      <div class="header-left-nav">
+        <button id="btnOpenDrawer" class="btn-icon-nav" aria-label="Open menu" title="Days menu">
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+        <button id="btnHeaderBack" class="btn-icon-nav" style="display: none;" aria-label="Go back">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+      </div>
 
       <div id="headerTitle" class="header-center-title"></div>
 
@@ -34,6 +39,23 @@
         </button>
       </div>
     </header>
+
+    <!-- Side Drawer for Day 1 to Day 20 -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="appDrawer" class="app-drawer" aria-label="Daily challenge drawer">
+      <div class="drawer-head">
+        <div class="drawer-title-group">
+          <span class="drawer-subtitle">20 Days challenge</span>
+          <h3 class="drawer-title">Daily tests</h3>
+        </div>
+        <button id="btnCloseDrawer" class="btn-icon-nav" aria-label="Close drawer">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div id="drawerDaysList" class="drawer-days-list">
+        <!-- Dynamically injected Day 1 to Day 20 -->
+      </div>
+    </aside>
 
     <!-- Main Screens -->
     <main class="app-main">

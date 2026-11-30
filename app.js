@@ -92,7 +92,8 @@ const AppState = {
   userAnswers: [],
   currentAttemptData: null,
   currentScreen: "subjects",
-  previousScreen: "subjects"
+  previousScreen: "subjects",
+  selectedDay: 2
 };
 
 function getApiUrl(endpoint) {
@@ -103,6 +104,15 @@ function getApiUrl(endpoint) {
   }
   return endpoint;
 }
+
+// Reset previous test records as requested
+try {
+  if (localStorage.getItem("quiz_local_reset_v2") !== "done") {
+    localStorage.removeItem("minimal_quiz_attempts");
+    localStorage.removeItem("minimal_quiz_last_user");
+    localStorage.setItem("quiz_local_reset_v2", "done");
+  }
+} catch(e) {}
 
 // Storage with Cloud Firestore Synchronization & Offline Fallback
 const Storage = {
@@ -232,6 +242,13 @@ const DOM = {
   btnOpenHistory: document.getElementById("btnOpenHistory"),
   btnOpenLeaderboard: document.getElementById("btnOpenLeaderboard"),
 
+  // Drawer
+  btnOpenDrawer: document.getElementById("btnOpenDrawer"),
+  btnCloseDrawer: document.getElementById("btnCloseDrawer"),
+  appDrawer: document.getElementById("appDrawer"),
+  drawerBackdrop: document.getElementById("drawerBackdrop"),
+  drawerDaysList: document.getElementById("drawerDaysList"),
+
   // Screen 1: Subjects
   inputUserName: document.getElementById("inputUserName"),
   subjectButtons: document.querySelectorAll(".subject-item"),
@@ -289,6 +306,9 @@ function init() {
     DOM.inputUserName.value = savedUser;
   }
 
+  DOM.headerTitle.textContent = `Day ${AppState.selectedDay}`;
+  initDrawer();
+
   Storage.syncWithServer();
 
   function onFirebaseReady() {
@@ -335,37 +355,43 @@ function showScreen(screenId) {
 
   if (screenId === "subjects") {
     DOM.screenSubjects.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "hidden";
+    DOM.btnOpenDrawer.style.display = "flex";
+    DOM.btnHeaderBack.style.display = "none";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "flex";
-    DOM.headerTitle.textContent = "";
+    DOM.headerTitle.textContent = `Day ${AppState.selectedDay}`;
   } else if (screenId === "quiz") {
     DOM.screenQuiz.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "visible";
+    DOM.btnOpenDrawer.style.display = "none";
+    DOM.btnHeaderBack.style.display = "flex";
     DOM.quizStatus.style.display = "block";
     DOM.headerRightIcons.style.display = "none";
     DOM.headerTitle.textContent = "";
   } else if (screenId === "result") {
     DOM.screenResult.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "hidden";
+    DOM.btnOpenDrawer.style.display = "none";
+    DOM.btnHeaderBack.style.display = "none";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "flex";
     DOM.headerTitle.textContent = "";
   } else if (screenId === "history") {
     DOM.screenHistory.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "visible";
+    DOM.btnOpenDrawer.style.display = "none";
+    DOM.btnHeaderBack.style.display = "flex";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "none";
     DOM.headerTitle.textContent = "";
   } else if (screenId === "leaderboard") {
     DOM.screenLeaderboard.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "visible";
+    DOM.btnOpenDrawer.style.display = "none";
+    DOM.btnHeaderBack.style.display = "flex";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "none";
     DOM.headerTitle.textContent = "";
   } else if (screenId === "review") {
     DOM.screenReview.classList.add("active");
-    DOM.btnHeaderBack.style.visibility = "visible";
+    DOM.btnOpenDrawer.style.display = "none";
+    DOM.btnHeaderBack.style.display = "flex";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "none";
     DOM.headerTitle.textContent = "";
@@ -541,12 +567,15 @@ function finishExam(forcedReason = null) {
   const pct = Math.round((correct / total) * 100);
   const timeFormatted = DOM.timerText.textContent;
 
+  const now = new Date();
   const attempt = {
     id: "att-" + Date.now(),
     candidateName: AppState.candidateName,
     subjectId: AppState.currentSubject.id,
     subjectTitle: AppState.currentSubject.title,
-    timestamp: new Date().toISOString(),
+    day: AppState.selectedDay,
+    date: now.toISOString().slice(0, 10),
+    timestamp: now.toISOString(),
     score: correct,
     totalQuestions: total,
     scorePercent: pct,
@@ -919,6 +948,17 @@ function setupEventListeners() {
     });
   });
 
+  // Drawer Toggles
+  if (DOM.btnOpenDrawer) {
+    DOM.btnOpenDrawer.addEventListener("click", openDrawer);
+  }
+  if (DOM.btnCloseDrawer) {
+    DOM.btnCloseDrawer.addEventListener("click", closeDrawer);
+  }
+  if (DOM.drawerBackdrop) {
+    DOM.drawerBackdrop.addEventListener("click", closeDrawer);
+  }
+
   // Header Back Button Behavior
   DOM.btnHeaderBack.addEventListener("click", () => {
     if (AppState.currentScreen === "quiz") {
@@ -955,6 +995,57 @@ function setupEventListeners() {
   DOM.btnHome.addEventListener("click", () => showScreen("subjects"));
 
   DOM.btnResumeExam.addEventListener("click", resumeExam);
+}
+
+// Side Drawer (Day 1 to Day 20)
+function openDrawer() {
+  DOM.appDrawer.classList.add("open");
+  DOM.drawerBackdrop.classList.add("active");
+}
+
+function closeDrawer() {
+  DOM.appDrawer.classList.remove("open");
+  DOM.drawerBackdrop.classList.remove("active");
+}
+
+function initDrawer() {
+  if (!DOM.drawerDaysList) return;
+  DOM.drawerDaysList.innerHTML = "";
+
+  for (let day = 1; day <= 20; day++) {
+    const isLocked = (day === 1); // As requested: Day 1 is locked, Days 2-20 are available
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `drawer-day-item ${isLocked ? 'locked' : ''} ${AppState.selectedDay === day ? 'active' : ''}`;
+    btn.setAttribute("data-day", day);
+
+    btn.innerHTML = `
+      <div class="drawer-day-left">
+        <span class="drawer-day-num">Day ${day}</span>
+        <span class="drawer-day-status">${isLocked ? 'Locked' : (AppState.selectedDay === day ? 'Active' : 'Available')}</span>
+      </div>
+      <div class="drawer-day-right">
+        <ion-icon name="${isLocked ? 'lock-closed-outline' : 'chevron-forward-outline'}"></ion-icon>
+      </div>
+    `;
+
+    btn.addEventListener("click", () => {
+      if (isLocked) {
+        alert(`Day ${day} is locked.`);
+        return;
+      }
+      selectDay(day);
+      closeDrawer();
+    });
+
+    DOM.drawerDaysList.appendChild(btn);
+  }
+}
+
+function selectDay(day) {
+  AppState.selectedDay = day;
+  DOM.headerTitle.textContent = `Day ${day}`;
+  initDrawer();
 }
 
 function escapeHtml(str) {
