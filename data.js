@@ -338,329 +338,329 @@ const DEFAULT_TESTS = [
     "questionCount": 25,
     "questions": [
       {
-        "id": 1,
-        "question": "What is the SI unit of electric force?",
-        "options": [
-          "Joule",
-          "Newton",
-          "Pascal",
-          "Watt"
-        ],
-        "correctIndex": 1,
-        "hint": "The standard SI unit for any force is named after Isaac Newton.",
-        "explanation": "Force in the SI system is measured in Newtons (N)."
+              "id": 1,
+              "question": "A concave mirror of focal length 15 cm forms a real image three times the size of the object. If the object is moved closer to the mirror so that a virtual image three times the size of the object is formed, by what distance was the object shifted?",
+              "options": [
+                      "10 cm",
+                      "15 cm",
+                      "20 cm",
+                      "30 cm"
+              ],
+              "correctIndex": 0,
+              "hint": "For a real image, m = -3 = -v / u => v = 3u; use the mirror formula to find u1 = -20 cm. For a virtual image, m = +3 => v = -3u, giving u2 = -10 cm.",
+              "explanation": "For real image, m = -3 => v = 3u. 1/v + 1/u = 1/f => 4/(3u) = -1/15 => u1 = -20 cm. For virtual image, m = +3 => v = -3u. 1/v + 1/u = 1/f => 2/(3u) = -1/15 => u2 = -10 cm. Shift distance = |u1 - u2| = |-20 - (-10)| = 10 cm."
       },
       {
-        "id": 2,
-        "question": "What is the acceleration due to gravity near the Earth's surface approximately?",
-        "options": [
-          "8.9 m/s^2",
-          "9.8 m/s^2",
-          "10.8 m/s^2",
-          "12.0 m/s^2"
-        ],
-        "correctIndex": 1,
-        "hint": "Often rounded to 9.8 or 10 in quick calculations.",
-        "explanation": "Standard acceleration due to Earth's gravity is approximately 9.8 m/s^2."
+              "id": 2,
+              "question": "A convex lens of focal length 20 cm and a concave lens of focal length 10 cm are placed coaxially in contact with each other. What is the power and nature of the combined lens system?",
+              "options": [
+                      "+5 D, converging",
+                      "-5 D, diverging",
+                      "+15 D, converging",
+                      "-15 D, diverging"
+              ],
+              "correctIndex": 1,
+              "hint": "Convert focal lengths to metres (f1 = +0.20 m, f2 = -0.10 m) and add individual powers P = P1 + P2.",
+              "explanation": "P1 = 1 / (+0.20) = +5 D; P2 = 1 / (-0.10) = -10 D. Combined power P = P1 + P2 = 5 - 10 = -5 D. The negative sign signifies a diverging system."
       },
       {
-        "id": 3,
-        "question": "According to Newton's First Law of Motion, an object at rest will remain at rest unless acted upon by:",
-        "options": [
-          "Internal energy",
-          "An unbalanced external force",
-          "Gravity alone",
-          "Frictional velocity"
-        ],
-        "correctIndex": 1,
-        "hint": "Also known as the law of inertia.",
-        "explanation": "An object maintains its state of rest or constant motion unless an net external force acts upon it."
+              "id": 3,
+              "question": "The absolute refractive indices of glass and water are 3 / 2 and 4 / 3 respectively. If the speed of light in glass is 2 × 10⁸ m/s, what is the speed of light in water?",
+              "options": [
+                      "2.25 × 10⁸ m/s",
+                      "2.50 × 10⁸ m/s",
+                      "1.78 × 10⁸ m/s",
+                      "3.00 × 10⁸ m/s"
+              ],
+              "correctIndex": 0,
+              "hint": "Use n_glass = c / v_glass to confirm c = 3 × 10⁸ m/s, then compute v_water = c / n_water.",
+              "explanation": "Speed of light in vacuum c = n_glass * v_glass = 1.5 * 2 * 10⁸ = 3 * 10⁸ m/s. Speed in water v_water = c / n_water = (3 * 10⁸) / (4/3) = 2.25 * 10⁸ m/s."
       },
       {
-        "id": 4,
-        "question": "What is the formula for kinetic energy of an object with mass m and velocity v?",
-        "options": [
-          "m * v",
-          "m * v^2",
-          "0.5 * m * v^2",
-          "m * g * h"
-        ],
-        "correctIndex": 2,
-        "hint": "It depends on half the mass and the square of velocity.",
-        "explanation": "Kinetic Energy KE = (1/2) * m * v^2."
+              "id": 4,
+              "question": "A ray of light travels from medium A into medium B and bends away from the normal, while another ray travelling from medium B into medium C bends towards the normal. Which of the following orders their refractive indices n_A, n_B, n_C correctly?",
+              "options": [
+                      "n_A > n_B and n_C > n_B",
+                      "n_B > n_A and n_B > n_C",
+                      "n_A < n_B < n_C",
+                      "n_A > n_B > n_C"
+              ],
+              "correctIndex": 0,
+              "hint": "Light bends away from the normal when entering an optically rarer medium (lower n) and towards the normal when entering an optically denser medium (higher n).",
+              "explanation": "A ray bending away from the normal signifies that the second medium has a lower optical density (n_A > n_B). Bending towards the normal signifies entering an optically denser medium (n_C > n_B)."
       },
       {
-        "id": 5,
-        "question": "Which type of electromagnetic radiation has the highest frequency and shortest wavelength?",
-        "options": [
-          "Radio waves",
-          "Infrared",
-          "X-rays",
-          "Gamma rays"
-        ],
-        "correctIndex": 3,
-        "hint": "These rays are emitted during nuclear reactions.",
-        "explanation": "Gamma rays possess the highest frequency and energy in the electromagnetic spectrum."
+              "id": 5,
+              "question": "A student places a candle flame at a distance of 30 cm in front of a convex mirror of radius of curvature 40 cm. What are the position and magnification of the image formed?",
+              "options": [
+                      "+12 cm behind the mirror; m = +0.4",
+                      "-12 cm in front of the mirror; m = -0.4",
+                      "+60 cm behind the mirror; m = +2.0",
+                      "+15 cm behind the mirror; m = +0.5"
+              ],
+              "correctIndex": 0,
+              "hint": "Here f = +40 / 2 = +20 cm and u = -30 cm. Substitute into 1/v + 1/u = 1/f and compute m = -v/u.",
+              "explanation": "1/v = 1/f - 1/u = 1/20 - 1/(-30) = 1/20 + 1/30 = 5/60 = 1/12 => v = +12 cm (virtual, behind the mirror). Magnification m = -v / u = -12 / (-30) = +0.4 (erect and diminished)."
       },
       {
-        "id": 6,
-        "question": "What is the SI unit of electrical resistance?",
-        "options": [
-          "Volt",
-          "Ampere",
-          "Ohm",
-          "Farad"
-        ],
-        "correctIndex": 2,
-        "hint": "Symbolized by the Greek letter Omega (\u03a9).",
-        "explanation": "Resistance is measured in Ohms (\u03a9)."
+              "id": 6,
+              "question": "A converging lens forms a real, inverted image of an object on a screen placed 60 cm away from the lens. When the object is shifted 10 cm closer to the lens, the screen has to be moved 30 cm further away from the lens to get a sharp image again. What is the focal length of the lens?",
+              "options": [
+                      "15 cm",
+                      "20 cm",
+                      "24 cm",
+                      "30 cm"
+              ],
+              "correctIndex": 1,
+              "hint": "Set up two lens equations: 1/60 - 1/u1 = 1/f and 1/90 - 1/(u1 + 10) = 1/f (remember u1 is negative, so moving closer makes u2 = u1 + 10).",
+              "explanation": "Using the lens formula 1/v - 1/u = 1/f for both positions and solving the simultaneous equations yields a focal length of f = 20 cm."
       },
       {
-        "id": 7,
-        "question": "According to Ohm's Law, what is the relationship between Voltage (V), Current (I), and Resistance (R)?",
-        "options": [
-          "V = I / R",
-          "V = I * R",
-          "I = V * R",
-          "R = V * I"
-        ],
-        "correctIndex": 1,
-        "hint": "Voltage equals current multiplied by resistance.",
-        "explanation": "V = I * R is Ohm's Law."
+              "id": 7,
+              "question": "Which of the following statements about spherical mirrors and lenses is strictly INCORRECT?",
+              "options": [
+                      "A convex mirror always produces a diminished, virtual, and erect image for any real object position",
+                      "A concave lens always produces a diminished, virtual, and erect image for any real object position",
+                      "A concave mirror can produce a magnified virtual image when the object lies between its pole and principal focus",
+                      "A convex lens always produces a real and inverted image regardless of where the object is placed"
+              ],
+              "correctIndex": 3,
+              "hint": "When an object is placed between the optical centre O and focus F1 of a convex lens, it forms a virtual, erect, and magnified image.",
+              "explanation": "A convex lens produces a virtual, erect, and magnified image when an object is placed within its focal length (between the optical centre O and principal focus F1). Thus, statement (D) is incorrect."
       },
       {
-        "id": 8,
-        "question": "What phenomenon occurs when light bends as it passes from one medium to another of different optical density?",
-        "options": [
-          "Reflection",
-          "Refraction",
-          "Diffraction",
-          "Polarization"
-        ],
-        "correctIndex": 1,
-        "hint": "Why a straw looks bent in a glass of water.",
-        "explanation": "Refraction is the bending of light caused by a change in speed when entering a new medium."
+              "id": 8,
+              "question": "A person cannot see objects distinctly beyond 1.2 m from the eye. What type of lens and what power are required to restore normal distant vision?",
+              "options": [
+                      "Concave lens of power -0.83 D",
+                      "Convex lens of power +0.83 D",
+                      "Concave lens of power -1.20 D",
+                      "Convex lens of power +1.20 D"
+              ],
+              "correctIndex": 0,
+              "hint": "The eye is myopic with far point 1.2 m. The corrective lens must form a virtual image of an object at infinity (u = -infinity) at v = -1.2 m.",
+              "explanation": "For myopia, corrective focal length f = -1.2 m. Power P = 1 / f = 1 / (-1.2) = -0.83 D. A diverging (concave) lens is required."
       },
       {
-        "id": 9,
-        "question": "What does a barometer measure?",
-        "options": [
-          "Humidity",
-          "Atmospheric pressure",
-          "Wind velocity",
-          "Temperature"
-        ],
-        "correctIndex": 1,
-        "hint": "Used by meteorologists to forecast weather shifts.",
-        "explanation": "A barometer measures atmospheric (air) pressure."
+              "id": 9,
+              "question": "The near point of a hypermetropic eye is 75 cm. What is the power of the corrective lens required to enable this person to read a book held clearly at 25 cm?",
+              "options": [
+                      "+1.33 D",
+                      "+2.67 D",
+                      "-2.67 D",
+                      "+4.00 D"
+              ],
+              "correctIndex": 1,
+              "hint": "Use the lens formula with u = -25 cm and v = -75 cm to find focal length f = +37.5 cm = +0.375 m, then calculate P = 1/f.",
+              "explanation": "1/f = 1/v - 1/u = -1/75 - (-1/25) = 2/75 cm⁻¹ => f = +37.5 cm = +0.375 m. Power P = 100 / 37.5 = +2.67 D (convex lens)."
       },
       {
-        "id": 10,
-        "question": "What is the speed of light in a vacuum approximately?",
-        "options": [
-          "300,000 m/s",
-          "3 * 10^8 m/s",
-          "3 * 10^6 m/s",
-          "3 * 10^10 m/s"
-        ],
-        "correctIndex": 1,
-        "hint": "Roughly 300,000 kilometers per second.",
-        "explanation": "c = 3.0 * 10^8 m/s (approx 299,792,458 m/s)."
+              "id": 10,
+              "question": "When white light passes through a glass prism, violet light bends the most and red light bends the least. Which physical reason directly accounts for this dispersion?",
+              "options": [
+                      "Glass absorbs red light more strongly than violet light",
+                      "Different wavelengths of light travel at different speeds in glass, giving glass a slightly higher refractive index for violet than for red",
+                      "Violet light has a longer wavelength than red light in vacuum",
+                      "Total internal reflection occurs inside the prism only for violet light"
+              ],
+              "correctIndex": 1,
+              "hint": "In a dispersive medium like glass, shorter wavelengths (violet) slow down more than longer wavelengths (red), resulting in greater refraction.",
+              "explanation": "Refractive index depends on wavelength: n = c / v. In glass, violet light travels slowest and experiences the greatest refractive index (n_violet > n_red), causing it to refract and deviate the most."
       },
       {
-        "id": 11,
-        "question": "What is the work done on an object if a force of 10 N moves it by 5 meters in the direction of the force?",
-        "options": [
-          "2 Joules",
-          "15 Joules",
-          "50 Joules",
-          "100 Joules"
-        ],
-        "correctIndex": 2,
-        "hint": "Work = Force * Distance.",
-        "explanation": "Work = 10 N * 5 m = 50 Joules."
+              "id": 11,
+              "question": "Which pair of atmospheric optical phenomena are BOTH primarily caused by atmospheric refraction rather than scattering of light?",
+              "options": [
+                      "Blue colour of clear sky and reddening of the Sun at sunrise",
+                      "Twinkling of stars and advanced sunrise by about 2 minutes",
+                      "Tyndall effect in a canopy and blue appearance of deep ocean water",
+                      "Formation of a rainbow and white appearance of clouds"
+              ],
+              "correctIndex": 1,
+              "hint": "Sky colour and sunset hues come from Rayleigh scattering by fine particles, whereas starlight bending across varying atmospheric density layers is refraction.",
+              "explanation": "The twinkling of stars is due to continuously fluctuating atmospheric refraction of starlight. The advanced sunrise (and delayed sunset) of ~2 minutes is caused by gradual atmospheric refraction bending sunlight over the geometric horizon."
       },
       {
-        "id": 12,
-        "question": "Which thermodynamic principle states that energy cannot be created or destroyed, only transformed?",
-        "options": [
-          "Zeroth Law",
-          "First Law of Thermodynamics",
-          "Second Law of Thermodynamics",
-          "Third Law of Thermodynamics"
-        ],
-        "correctIndex": 1,
-        "hint": "The Law of Conservation of Energy.",
-        "explanation": "The First Law of Thermodynamics is the principle of conservation of energy."
+              "id": 12,
+              "question": "A cylindrical metallic wire of length L and uniform cross-sectional area A has resistance R = 16 Ω. The wire is stretched uniformly so that its length becomes 2L without changing its volume. What is the new resistance of the wire?",
+              "options": [
+                      "32 Ω",
+                      "64 Ω",
+                      "8 Ω",
+                      "4 Ω"
+              ],
+              "correctIndex": 1,
+              "hint": "Since volume A * L remains constant, doubling the length halves the cross-sectional area (A' = A / 2), so R' = ρ * (2L) / (A / 2) = 4R.",
+              "explanation": "Volume remains constant: A * L = A' * (2L) => A' = A / 2. New resistance R' = ρ(2L) / (A / 2) = 4(ρ L / A) = 4R = 4 * 16 = 64 Ω."
       },
       {
-        "id": 13,
-        "question": "In a transverse wave, the particles of the medium vibrate:",
-        "options": [
-          "Parallel to wave direction",
-          "Perpendicular to wave direction",
-          "In circular loops",
-          "Randomly"
-        ],
-        "correctIndex": 1,
-        "hint": "Think of ocean surface ripples or light waves.",
-        "explanation": "Transverse wave particles vibrate at right angles (perpendicular) to the direction of propagation."
+              "id": 13,
+              "question": "Three resistors of 6 Ω each are available. Which combination of all three resistors will yield an equivalent resistance of 4 Ω?",
+              "options": [
+                      "All three connected in series",
+                      "All three connected in parallel",
+                      "Two connected in parallel, and this combination connected in series with the third",
+                      "Two connected in series, and this combination connected in parallel with the third"
+              ],
+              "correctIndex": 3,
+              "hint": "Two 6 Ω resistors in series give 12 Ω; placing 12 Ω in parallel with 6 Ω yields (12 × 6) / (12 + 6) = 4 Ω.",
+              "explanation": "Connect two 6 Ω resistors in series to get R_s = 6 + 6 = 12 Ω. Connect this 12 Ω combination in parallel with the third 6 Ω resistor: R_eq = (12 * 6) / (12 + 6) = 72 / 18 = 4 Ω."
       },
       {
-        "id": 14,
-        "question": "What is the SI unit of power?",
-        "options": [
-          "Joule",
-          "Coulomb",
-          "Watt",
-          "Newton"
-        ],
-        "correctIndex": 2,
-        "hint": "Equivalent to 1 Joule per second.",
-        "explanation": "Power is measured in Watts (W) = J/s."
+              "id": 14,
+              "question": "Two electric bulbs rated 100 W, 220 V and 60 W, 220 V are connected in series across a 220 V mains supply. Which bulb glows brighter and why?",
+              "options": [
+                      "The 100 W bulb glows brighter because its rated wattage is higher",
+                      "The 60 W bulb glows brighter because it has higher resistance and carries the same series current (P = I² R)",
+                      "Both bulbs glow with equal brightness because the same current flows through both",
+                      "Neither bulb glows because total voltage is divided equally"
+              ],
+              "correctIndex": 1,
+              "hint": "Using R = V² / P_rated, the 60 W bulb has higher resistance than the 100 W bulb; in series, current I is identical so power dissipated I²R is larger for the higher-resistance bulb.",
+              "explanation": "Resistance R = V² / P. Hence, R_60 > R_100. In a series circuit, both bulbs carry identical current I. Power dissipated is P = I²R, meaning the 60 W bulb dissipates more energy per second and glows brighter."
       },
       {
-        "id": 15,
-        "question": "What property of sound determines its pitch?",
-        "options": [
-          "Amplitude",
-          "Frequency",
-          "Speed",
-          "Wavelength"
-        ],
-        "correctIndex": 1,
-        "hint": "Higher vibrations per second mean a sharper, higher pitch.",
-        "explanation": "Pitch is directly proportional to wave frequency."
+              "id": 15,
+              "question": "An electric heater of resistance 20 Ω draws a current of 5 A for 2 minutes. How much thermal energy is produced in the heater?",
+              "options": [
+                      "1.0 kJ",
+                      "12 kJ",
+                      "60 kJ",
+                      "120 kJ"
+              ],
+              "correctIndex": 2,
+              "hint": "Convert time to seconds (t = 120 s) and apply Joule's law of heating H = I² R t.",
+              "explanation": "According to Joule's law of heating, H = I²Rt = (5 A)² * 20 Ω * (2 * 60 s) = 25 * 20 * 120 = 60,000 J = 60 kJ."
       },
       {
-        "id": 16,
-        "question": "What is the value of absolute zero in Celsius?",
-        "options": [
-          "-100 \u00b0C",
-          "-273.15 \u00b0C",
-          "-373.15 \u00b0C",
-          "0 \u00b0C"
-        ],
-        "correctIndex": 1,
-        "hint": "0 Kelvin corresponds to this Celsius temperature.",
-        "explanation": "Absolute zero is 0 K = -273.15 \u00b0C."
+              "id": 16,
+              "question": "A current of 0.5 A flows through the filament of an electric bulb for 20 minutes. How many electrons pass through a cross-section of the filament during this time? (Take e = 1.6 × 10⁻¹⁹ C)",
+              "options": [
+                      "3.75 × 10²¹",
+                      "6.25 × 10¹⁸",
+                      "3.75 × 10¹⁹",
+                      "1.875 × 10²¹"
+              ],
+              "correctIndex": 0,
+              "hint": "Compute total charge Q = I * t = 0.5 * (20 * 60) = 600 C, then divide by e = 1.6 × 10⁻¹⁹ C.",
+              "explanation": "Total charge Q = I * t = 0.5 A * 1200 s = 600 C. Number of electrons n = Q / e = 600 / (1.6 * 10⁻¹⁹) = 3.75 * 10²¹ electrons."
       },
       {
-        "id": 17,
-        "question": "Which lens type is thicker in the middle and converges parallel light rays to a focal point?",
-        "options": [
-          "Convex lens",
-          "Concave lens",
-          "Plano-concave lens",
-          "Cylindrical lens"
-        ],
-        "correctIndex": 0,
-        "hint": "Used in magnifying glasses.",
-        "explanation": "Convex (converging) lenses are thicker in the center and focus light rays inward."
+              "id": 17,
+              "question": "In a circuit, a 12 V battery with negligible internal resistance is connected across a parallel network of a 4 Ω resistor and a 12 Ω resistor, in series with a 3 Ω resistor. What is the current flowing specifically through the 4 Ω resistor?",
+              "options": [
+                      "2.0 A",
+                      "1.5 A",
+                      "0.5 A",
+                      "3.0 A"
+              ],
+              "correctIndex": 1,
+              "hint": "Parallel combination of 4 Ω and 12 Ω is 3 Ω; total circuit resistance is 3 + 3 = 6 Ω, so total current is 2 A, which splits inversely to resistance across the parallel branches.",
+              "explanation": "Parallel equivalent R_p = (4 * 12) / (4 + 12) = 3 Ω. Total circuit resistance R = 3 + 3 = 6 Ω. Total current I = 12 V / 6 Ω = 2 A. Potential drop across parallel network V_p = 2 A * 3 Ω = 6 V. Current through 4 Ω resistor = 6 V / 4 Ω = 1.5 A."
       },
       {
-        "id": 18,
-        "question": "What is the momentum of a 2 kg object moving at 5 m/s?",
-        "options": [
-          "2.5 kg*m/s",
-          "7 kg*m/s",
-          "10 kg*m/s",
-          "25 kg*m/s"
-        ],
-        "correctIndex": 2,
-        "hint": "Momentum p = mass * velocity.",
-        "explanation": "p = m * v = 2 kg * 5 m/s = 10 kg*m/s."
+              "id": 18,
+              "question": "A household uses five 40 W LED bulbs for 6 hours daily and one 1.5 kW electric geyser for 1 hour daily during the month of April (30 days). What is the total electrical energy consumed in commercial units (kWh)?",
+              "options": [
+                      "81 kWh",
+                      "54 kWh",
+                      "90 kWh",
+                      "45 kWh"
+              ],
+              "correctIndex": 0,
+              "hint": "Daily bulb energy = 5 * 0.04 kW * 6 h = 1.2 kWh; daily geyser energy = 1.5 kWh; multiply (1.2 + 1.5) by 30 days.",
+              "explanation": "Daily energy: Bulbs = 5 * 0.04 kW * 6 h = 1.2 kWh. Geyser = 1.5 kW * 1 h = 1.5 kWh. Total daily = 2.7 kWh. Total energy for April (30 days) = 2.7 kWh * 30 = 81 kWh (units)."
       },
       {
-        "id": 19,
-        "question": "A hydraulic press operates on which physics principle?",
-        "options": [
-          "Bernoulli's Principle",
-          "Archimedes' Principle",
-          "Pascal's Principle",
-          "Hooke's Law"
-        ],
-        "correctIndex": 2,
-        "hint": "Pressure applied to an enclosed fluid is transmitted undiminished.",
-        "explanation": "Pascal's principle states that pressure applied to an enclosed fluid is transmitted equally in all directions."
+              "id": 19,
+              "question": "A horizontal straight conductor carries a steady electric current from East to West. According to the right-hand thumb rule, what is the direction of the magnetic field at a point directly below the wire?",
+              "options": [
+                      "Towards North",
+                      "Towards South",
+                      "Vertically upward",
+                      "Vertically downward"
+              ],
+              "correctIndex": 1,
+              "hint": "Point your right thumb West (direction of current); your fingers curl downward on the North side and point towards South directly underneath the conductor.",
+              "explanation": "Align your right-hand thumb pointing West (current direction). The curled fingers encircle the wire, pointing downwards on the northern side, towards South directly beneath the wire, and upwards on the southern side."
       },
       {
-        "id": 20,
-        "question": "What force acts towards the center of curvature when an object moves in a circular path?",
-        "options": [
-          "Centrifugal force",
-          "Centripetal force",
-          "Frictional drag",
-          "Gravitational drift"
-        ],
-        "correctIndex": 1,
-        "hint": "'Center-seeking' force.",
-        "explanation": "Centripetal force pulls the object inward toward the center of rotation."
+              "id": 20,
+              "question": "An alpha particle (positively charged) projected towards West is deflected towards North by a uniform magnetic field. Using Fleming's left-hand rule, what is the direction of the magnetic field?",
+              "options": [
+                      "Towards South",
+                      "Towards East",
+                      "Vertically downward",
+                      "Vertically upward"
+              ],
+              "correctIndex": 3,
+              "hint": "Current direction matches the velocity of positive alpha particles (West), and force (thumb) points North; aligning middle finger West and thumb North forces the index finger (field) upward.",
+              "explanation": "Positive charge moving West implies conventional current is West. By Fleming's Left-Hand Rule: Point thumb (Force) North, middle finger (Current) West. The forefinger (Magnetic Field) points perpendicularly vertically upward."
       },
       {
-        "id": 21,
-        "question": "What does Archimedes' principle relate to?",
-        "options": [
-          "Thermal expansion",
-          "Buoyant force on submerged bodies",
-          "Electric induction",
-          "Capillary action"
-        ],
-        "correctIndex": 1,
-        "hint": "Explains why huge steel ships float in water.",
-        "explanation": "Archimedes' principle states buoyant force equals the weight of displaced fluid."
+              "id": 21,
+              "question": "Which of the following statements about the magnetic field inside a long, current-carrying solenoid is TRUE?",
+              "options": [
+                      "It is zero along the central axis and strongest near the turns",
+                      "It increases linearly from one end of the solenoid to the other",
+                      "It is uniform (same magnitude and direction) at all points well inside the solenoid",
+                      "It consists of concentric circles centred along the axis of the solenoid"
+              ],
+              "correctIndex": 2,
+              "hint": "Parallel, equidistant magnetic field lines inside a long solenoid indicate a uniform magnetic field.",
+              "explanation": "The magnetic field lines inside a long current-carrying solenoid are straight, parallel, and equidistant, demonstrating that the magnetic field is uniform in both strength and direction throughout the core."
       },
       {
-        "id": 22,
-        "question": "What is the rate of change of velocity called?",
-        "options": [
-          "Speed",
-          "Displacement",
-          "Acceleration",
-          "Momentum"
-        ],
-        "correctIndex": 2,
-        "hint": "Delta v divided by Delta t.",
-        "explanation": "Acceleration is defined as the change in velocity over time."
+              "id": 22,
+              "question": "In domestic electric circuits in India, why are appliances connected in parallel rather than in series, and what is the purpose of the green-insulated earth wire?",
+              "options": [
+                      "Parallel ensures equal current in every appliance; earth wire acts as a backup neutral line",
+                      "Parallel ensures each appliance receives full 220 V and operates independently; earth wire provides a low-resistance conducting path to prevent severe electric shock if live wire touches a metallic body",
+                      "Parallel reduces total current drawn from the mains; earth wire steps down voltage",
+                      "Parallel prevents short circuits; earth wire melts during overloading"
+              ],
+              "correctIndex": 1,
+              "hint": "Metallic appliances (like irons and toasters) are connected to earth so leakage current flows safely to ground instead of through a user.",
+              "explanation": "Parallel connection guarantees each load full rated voltage (220 V) and independent switching. The earth wire provides a safe, low-resistance return path to the ground for fault currents, tripping the fuse/MCB and preventing lethal electrical shocks."
       },
       {
-        "id": 23,
-        "question": "Two like magnetic poles (e.g. North and North) will:",
-        "options": [
-          "Attract each other",
-          "Repel each other",
-          "Neutralize each other",
-          "Rotate 90 degrees"
-        ],
-        "correctIndex": 1,
-        "hint": "Opposites attract; likes repel.",
-        "explanation": "Like magnetic poles exert repulsive forces against each other."
+              "id": 23,
+              "question": "Consider the following two statements:\nAssertion (A): A ray of light incident obliquely on a rectangular glass slab emerges parallel to the incident ray, though shifted sideways.\nReason (R): The extent of bending of the light ray at the opposite parallel faces (air–glass and glass–air interfaces) is equal in magnitude and opposite in direction.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 0,
+              "hint": "Equal and opposite angular deviations at the two parallel faces make angle of emergence e equal to angle of incidence i, causing lateral displacement without net angular deflection.",
+              "explanation": "At the first interface, light bends toward the normal; at the parallel second interface, it bends away by the identical amount. Thus, angle of incidence equals angle of emergence (i = e), rendering emergent and incident rays parallel with a lateral displacement."
       },
       {
-        "id": 24,
-        "question": "What is the SI unit of electric charge?",
-        "options": [
-          "Ampere",
-          "Volt",
-          "Coulomb",
-          "Ohm"
-        ],
-        "correctIndex": 2,
-        "hint": "Named after Charles-Augustin de Coulomb.",
-        "explanation": "Electric charge is measured in Coulombs (C)."
+              "id": 24,
+              "question": "Consider the following two statements:\nAssertion (A): Alloys such as nichrome are commonly used as heating elements in electrical heating devices rather than pure metals.\nReason (R): Alloys have higher electrical resistivity than their constituent pure metals and do not oxidise (burn) readily at high temperatures.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 0,
+              "hint": "High resistivity generates substantial heat (H = I²Rt), while resistance to high-temperature oxidation prevents the element from burning out.",
+              "explanation": "Alloys like nichrome have high electrical resistivity (producing significant Joule heating) and high melting points, and importantly, they do not oxidise or burn even at red-hot temperatures. Both statements are true and R is the correct explanation."
       },
       {
-        "id": 25,
-        "question": "What is the frequency of a wave with a period of 0.02 seconds?",
-        "options": [
-          "20 Hz",
-          "50 Hz",
-          "100 Hz",
-          "200 Hz"
-        ],
-        "correctIndex": 1,
-        "hint": "Frequency f = 1 / Period T.",
-        "explanation": "f = 1 / 0.02 = 50 Hz."
+              "id": 25,
+              "question": "Consider the following two statements:\nAssertion (A): Two magnetic field lines never intersect each other.\nReason (R): If two magnetic field lines were to intersect, a compass needle placed at the point of intersection would have to point in two different directions simultaneously, which is impossible.\nChoose the correct option:",
+              "options": [
+                      "Both A and R are true, and R is the correct explanation of A",
+                      "Both A and R are true, but R is not the correct explanation of A",
+                      "A is true, but R is false",
+                      "A is false, but R is true"
+              ],
+              "correctIndex": 0,
+              "hint": "The tangent at any point on a magnetic field line defines the unique direction of the net magnetic field at that point.",
+              "explanation": "The direction of a magnetic field at any point is unique (tangent to field line). If two lines crossed, a compass needle would be forced to point in two directions at the intersection point, which is physically impossible. Both A and R are true and R correctly explains A."
       }
     ]
   },
