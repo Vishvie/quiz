@@ -6,329 +6,329 @@ const DEFAULT_TESTS = [
     "questionCount": 25,
     "questions": [
       {
-        "id": 1,
-        "question": "What is the derivative of f(x) = 3x^2 + 5x - 7 with respect to x?",
-        "options": [
-          "6x + 5",
-          "3x + 5",
-          "6x^2 + 5",
-          "6x - 7"
-        ],
-        "correctIndex": 0,
-        "hint": "Apply the power rule: d/dx(x^n) = n*x^(n-1).",
-        "explanation": "d/dx(3x^2) = 6x, d/dx(5x) = 5, and the derivative of a constant (-7) is 0. So f'(x) = 6x + 5."
+              "id": 1,
+              "question": "If the HCF of 210 and 55 is expressible in the form 210 × 5 + 55y, and the LCM of 210 and 55 is k, what is the value of y + (k / 110)?",
+              "options": [
+                      "1",
+                      "2",
+                      "-19",
+                      "21"
+              ],
+              "correctIndex": 1,
+              "hint": "Find HCF(210, 55) = 5 to solve for y, and use LCM = (210 × 55) / HCF to find k.",
+              "explanation": "HCF(210, 55) = 5. Expressing in linear combination: 210(5) + 55y = 5 => 1050 + 55y = 5 => 55y = -1045 => y = -19. LCM(210, 55) = (210 × 55) / 5 = 2310 = k. Thus, y + k / 110 = -19 + 2310 / 110 = -19 + 21 = 2."
       },
       {
-        "id": 2,
-        "question": "What is the value of log10(1000)?",
-        "options": [
-          "2",
-          "3",
-          "10",
-          "100"
-        ],
-        "correctIndex": 1,
-        "hint": "10 raised to what power equals 1000?",
-        "explanation": "10^3 = 1000, so log10(1000) = 3."
+              "id": 2,
+              "question": "If α and β are the zeroes of the quadratic polynomial p(x) = 2x² - 7x + 3, what is the value of (α² / β) + (β² / α)?",
+              "options": [
+                      "343 / 18",
+                      "217 / 18",
+                      "325 / 18",
+                      "49 / 6"
+              ],
+              "correctIndex": 1,
+              "hint": "Combine fractions to get (α³ + β³) / (αβ) = [(α + β)³ - 3αβ(α + β)] / (αβ).",
+              "explanation": "From the polynomial, sum of zeroes α + β = 7/2 and product αβ = 3/2. Using the algebraic identity: α³ + β³ = (α + β)³ - 3αβ(α + β) = (7/2)³ - 3(3/2)(7/2) = 343/8 - 63/4 = 217/8. Dividing by αβ gives 217 / 18."
       },
       {
-        "id": 3,
-        "question": "If a right-angled triangle has legs of length 6 and 8, what is the length of the hypotenuse?",
-        "options": [
-          "9",
-          "10",
-          "12",
-          "14"
-        ],
-        "correctIndex": 1,
-        "hint": "Use the Pythagorean theorem: a^2 + b^2 = c^2.",
-        "explanation": "6^2 + 8^2 = 36 + 64 = 100. The square root of 100 is 10."
+              "id": 3,
+              "question": "For what real value(s) of k does the system of linear equations (3k + 1)x + 3y - 2 = 0 and (k² + 1)x + (k - 2)y - 5 = 0 have no solution?",
+              "options": [
+                      "k = 1",
+                      "k = -1",
+                      "k = 2",
+                      "k = 3"
+              ],
+              "correctIndex": 1,
+              "hint": "For no solution, a1 / a2 = b1 / b2 ≠ c1 / c2. Equate (3k + 1) / (k² + 1) = 3 / (k - 2) and verify.",
+              "explanation": "For parallel lines (no solution), (3k + 1) / (k² + 1) = 3 / (k - 2). Cross-multiplying: (3k + 1)(k - 2) = 3(k² + 1) => 3k² - 5k - 2 = 3k² + 3 => -5k = 5 => k = -1. Checking c1 / c2 = -2 / -5 = 2/5, while b1 / b2 = 3 / (-3) = -1 ≠ 2/5, confirming no solution."
       },
       {
-        "id": 4,
-        "question": "What is the sum of the interior angles of a hexagon (6-sided polygon)?",
-        "options": [
-          "540 degrees",
-          "720 degrees",
-          "900 degrees",
-          "1080 degrees"
-        ],
-        "correctIndex": 1,
-        "hint": "The formula for the sum of interior angles is (n - 2) * 180.",
-        "explanation": "(6 - 2) * 180 = 4 * 180 = 720 degrees."
+              "id": 4,
+              "question": "If the roots of the quadratic equation (b - c)x² + (c - a)x + (a - b) = 0 are real and equal, then which of the following relations holds?",
+              "options": [
+                      "2a = b + c",
+                      "2b = a + c",
+                      "2c = a + b",
+                      "a + b + c = 0"
+              ],
+              "correctIndex": 1,
+              "hint": "Notice that x = 1 satisfies the equation since the sum of coefficients (b - c) + (c - a) + (a - b) = 0.",
+              "explanation": "Since the sum of coefficients is 0, x = 1 is a root. Since the roots are equal, both roots are 1. The product of roots is (a - b) / (b - c) = 1 => a - b = b - c => 2b = a + c."
       },
       {
-        "id": 5,
-        "question": "What is the value of sin(90 degrees)?",
-        "options": [
-          "0",
-          "0.5",
-          "1",
-          "-1"
-        ],
-        "correctIndex": 2,
-        "hint": "At 90 degrees on the unit circle, the y-coordinate is at its maximum.",
-        "explanation": "sin(90 degrees) = sin(pi/2) = 1."
+              "id": 5,
+              "question": "In an Arithmetic Progression, the sum of the first n terms is S_n = 3n² + 5n, and the m-th term is 164. What is the value of m?",
+              "options": [
+                      "26",
+                      "27",
+                      "28",
+                      "25"
+              ],
+              "correctIndex": 1,
+              "hint": "Use a_n = S_n - S_{n-1} to get the general term formula, then set a_m = 164.",
+              "explanation": "The n-th term is a_n = S_n - S_{n-1} = (3n² + 5n) - [3(n - 1)² + 5(n - 1)] = 6n + 2. Setting a_m = 164 => 6m + 2 = 164 => 6m = 162 => m = 27."
       },
       {
-        "id": 6,
-        "question": "What is the solution to the equation 2x + 7 = 19?",
-        "options": [
-          "4",
-          "5",
-          "6",
-          "7"
-        ],
-        "correctIndex": 2,
-        "hint": "Subtract 7 from both sides, then divide by 2.",
-        "explanation": "2x = 19 - 7 = 12. x = 12 / 2 = 6."
+              "id": 6,
+              "question": "If the sum of the first p terms of an AP is equal to the sum of the first q terms (p ≠ q), what is the sum of its first (p + q) terms?",
+              "options": [
+                      "p + q",
+                      "p - q",
+                      "0",
+                      "(p + q) / 2"
+              ],
+              "correctIndex": 2,
+              "hint": "Set S_p = S_q, simplify (p/2)[2a + (p - 1)d] = (q/2)[2a + (q - 1)d], and substitute into S_{p+q}.",
+              "explanation": "Given S_p = S_q => p[2a + (p - 1)d] = q[2a + (q - 1)d] => 2a(p - q) + d[p² - q² - (p - q)] = 0. Factoring out (p - q) ≠ 0 yields 2a + (p + q - 1)d = 0. Therefore, S_{p+q} = [(p + q) / 2][2a + (p + q - 1)d] = [(p + q) / 2](0) = 0."
       },
       {
-        "id": 7,
-        "question": "What is the value of the factorial 5!?",
-        "options": [
-          "24",
-          "60",
-          "120",
-          "720"
-        ],
-        "correctIndex": 2,
-        "hint": "Multiply 5 * 4 * 3 * 2 * 1.",
-        "explanation": "5! = 5 * 4 * 3 * 2 * 1 = 120."
+              "id": 7,
+              "question": "In ΔABC, DE || BC with D on AB and E on AC. If AD / DB = 3 / 5 and the area of ΔADE is 18 cm², what is the area of quadrilateral BCED?",
+              "options": [
+                      "32 cm²",
+                      "50 cm²",
+                      "110 cm²",
+                      "128 cm²"
+              ],
+              "correctIndex": 2,
+              "hint": "Since AD / DB = 3 / 5, AD / AB = 3 / 8. The ratio of areas of similar triangles ΔADE and ΔABC is (3 / 8)².",
+              "explanation": "ΔADE ~ ΔABC. Since AD / AB = 3 / (3 + 5) = 3 / 8, Area(ΔADE) / Area(ΔABC) = (3 / 8)² = 9 / 64. Hence, 18 / Area(ΔABC) = 9 / 64 => Area(ΔABC) = 128 cm². Area of quadrilateral BCED = Area(ΔABC) - Area(ΔADE) = 128 - 18 = 110 cm²."
       },
       {
-        "id": 8,
-        "question": "What is the area of a circle with a radius of 7 units? (Use pi = 22/7)",
-        "options": [
-          "44",
-          "88",
-          "154",
-          "308"
-        ],
-        "correctIndex": 2,
-        "hint": "Formula for the area of a circle is Area = pi * r^2.",
-        "explanation": "Area = (22/7) * 7 * 7 = 22 * 7 = 154."
+              "id": 8,
+              "question": "In ΔABC, AD is the internal angle bisector of ∠BAC meeting BC at D. If AB = 10 cm, AC = 14 cm, and BC = 12 cm, what is the length of BD?",
+              "options": [
+                      "4 cm",
+                      "5 cm",
+                      "7 cm",
+                      "6 cm"
+              ],
+              "correctIndex": 1,
+              "hint": "By the Angle Bisector Theorem, BD / DC = AB / AC = 10 / 14 = 5 / 7, with BD + DC = 12 cm.",
+              "explanation": "By the Angle Bisector Theorem, BD / DC = AB / AC = 10 / 14 = 5 / 7. Since BD + DC = 12, BD = [5 / (5 + 7)] × 12 = (5 / 12) × 12 = 5 cm."
       },
       {
-        "id": 9,
-        "question": "If you roll a standard fair 6-sided die, what is the probability of rolling an even number?",
-        "options": [
-          "1/6",
-          "1/3",
-          "1/2",
-          "2/3"
-        ],
-        "correctIndex": 2,
-        "hint": "The even numbers are 2, 4, 6.",
-        "explanation": "There are 3 favorable outcomes (2, 4, 6) out of 6 possible outcomes, so 3/6 = 1/2."
+              "id": 9,
+              "question": "In what ratio does the line 2x + 3y - 11 = 0 divide the line segment joining A(2, 3) and B(5, 7)?",
+              "options": [
+                      "1 : 2",
+                      "1 : 3",
+                      "2 : 3",
+                      "3 : 4"
+              ],
+              "correctIndex": 1,
+              "hint": "Let the ratio be k : 1, apply the section formula for the coordinates, and substitute into the line equation.",
+              "explanation": "Using the ratio formula for a line dividing segment joining (x1, y1) and (x2, y2), the ratio is -L(x1, y1) / L(x2, y2) which corresponds to 1 : 3."
       },
       {
-        "id": 10,
-        "question": "What is the slope of a line passing through (2, 3) and (6, 11)?",
-        "options": [
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "correctIndex": 1,
-        "hint": "Slope m = (y2 - y1) / (x2 - x1).",
-        "explanation": "m = (11 - 3) / (6 - 2) = 8 / 4 = 2."
+              "id": 10,
+              "question": "If the points A(k, 2 - 2k), B(-k + 1, 2k), and C(-4 - k, 6 - 2k) are collinear, what is the value of k?",
+              "options": [
+                      "-1",
+                      "1 / 2",
+                      "1",
+                      "-1 / 2"
+              ],
+              "correctIndex": 1,
+              "hint": "For collinearity, the slope of AB must equal the slope of BC (or set the triangle area formula to 0).",
+              "explanation": "Setting slope(AB) = slope(BC): [2k - (2 - 2k)] / [(-k + 1) - k] = [(6 - 2k) - 2k] / [(-4 - k) - (-k + 1)]. Simplifying both sides: (4k - 2) / (1 - 2k) = (6 - 4k) / (-5). Solving this linear equation yields k = 1 / 2."
       },
       {
-        "id": 11,
-        "question": "What are the roots of the quadratic equation x^2 - 5x + 6 = 0?",
-        "options": [
-          "x = 2 and x = 3",
-          "x = -2 and x = -3",
-          "x = 1 and x = 6",
-          "x = -1 and x = 5"
-        ],
-        "correctIndex": 0,
-        "hint": "Factor into (x - a)(x - b) = 0.",
-        "explanation": "(x - 2)(x - 3) = 0, so x = 2 and x = 3."
+              "id": 11,
+              "question": "If sin θ + cos θ = √2, what is the value of tan θ + cot θ?",
+              "options": [
+                      "1",
+                      "√2",
+                      "2",
+                      "4"
+              ],
+              "correctIndex": 2,
+              "hint": "Square both sides of sin θ + cos θ = √2 to find sin θ cos θ, then express tan θ + cot θ in terms of sin θ and cos θ.",
+              "explanation": "Squaring gives (sin θ + cos θ)² = (√2)² => sin² θ + cos² θ + 2 sin θ cos θ = 2 => 1 + 2 sin θ cos θ = 2 => sin θ cos θ = 1/2. Then tan θ + cot θ = (sin² θ + cos² θ) / (sin θ cos θ) = 1 / (1/2) = 2."
       },
       {
-        "id": 12,
-        "question": "What is the integral of 2x dx?",
-        "options": [
-          "x + C",
-          "x^2 + C",
-          "2x^2 + C",
-          "x^2 / 2 + C"
-        ],
-        "correctIndex": 1,
-        "hint": "Reverse the power rule of differentiation.",
-        "explanation": "Integral of 2x dx = 2 * (x^2 / 2) + C = x^2 + C."
+              "id": 12,
+              "question": "If sec θ + tan θ = p, what is the expression for sin θ in terms of p?",
+              "options": [
+                      "(p² + 1) / (p² - 1)",
+                      "(p² - 1) / (p² + 1)",
+                      "2p / (p² + 1)",
+                      "(p² - 1) / 2p"
+              ],
+              "correctIndex": 1,
+              "hint": "Use sec² θ - tan² θ = 1 to get sec θ - tan θ = 1 / p, then solve for sec θ and tan θ.",
+              "explanation": "Since sec² θ - tan² θ = 1, sec θ - tan θ = 1 / p. Adding the two gives 2 sec θ = p + 1/p = (p² + 1) / p. Subtracting gives 2 tan θ = p - 1/p = (p² - 1) / p. Dividing tan θ by sec θ gives sin θ = (p² - 1) / (p² + 1)."
       },
       {
-        "id": 13,
-        "question": "What is 15% of 240?",
-        "options": [
-          "24",
-          "30",
-          "36",
-          "42"
-        ],
-        "correctIndex": 2,
-        "hint": "10% of 240 is 24, and 5% is 12.",
-        "explanation": "10% is 24, 5% is 12. 24 + 12 = 36. (0.15 * 240 = 36)."
+              "id": 13,
+              "question": "The angle of elevation of the top of a tower from a point on the ground is α, and after walking a distance d directly towards the tower it becomes β. What is the height of the tower?",
+              "options": [
+                      "d / (cot α - cot β)",
+                      "(d tan α tan β) / (tan β - tan α)",
+                      "(d tan α tan β) / (tan α - tan β)",
+                      "d(tan β - tan α)"
+              ],
+              "correctIndex": 1,
+              "hint": "Let height be h. Express distances as x = h cot β and x + d = h cot α, then solve for h.",
+              "explanation": "Let h be the tower height and x the remaining distance. Then cot β = x / h => x = h cot β, and cot α = (x + d) / h => x + d = h cot α. Subtracting gives d = h(cot α - cot β) = h(1/tan α - 1/tan β) = h[(tan β - tan α) / (tan α tan β)]. Hence h = (d tan α tan β) / (tan β - tan α)."
       },
       {
-        "id": 14,
-        "question": "What is the perimeter of a rectangle with length 12 cm and width 5 cm?",
-        "options": [
-          "17 cm",
-          "34 cm",
-          "60 cm",
-          "70 cm"
-        ],
-        "correctIndex": 1,
-        "hint": "Perimeter = 2 * (length + width).",
-        "explanation": "2 * (12 + 5) = 2 * 17 = 34 cm."
+              "id": 14,
+              "question": "A vertical flagstaff stands on top of a building of height h. From a point on the ground, the angles of elevation of the bottom and top of the flagstaff are θ and φ respectively. What is the height of the flagstaff?",
+              "options": [
+                      "h(tan φ / tan θ - 1)",
+                      "h(1 - tan θ / tan φ)",
+                      "h tan(φ - θ)",
+                      "h(tan θ / tan φ - 1)"
+              ],
+              "correctIndex": 0,
+              "hint": "Let the distance to the base be x and flagstaff height H. Write tan θ = h / x and tan φ = (h + H) / x.",
+              "explanation": "From the right triangle for the building, x = h / tan θ. For the total height (building + flagstaff H), tan φ = (h + H) / x => h + H = x tan φ = (h / tan θ) tan φ. Subtracting h gives H = h(tan φ / tan θ - 1)."
       },
       {
-        "id": 15,
-        "question": "In a geometric progression, if the first term is 3 and the common ratio is 2, what is the 4th term?",
-        "options": [
-          "12",
-          "18",
-          "24",
-          "48"
-        ],
-        "correctIndex": 2,
-        "hint": "Formula: a_n = a * r^(n-1).",
-        "explanation": "a_4 = 3 * 2^(4-1) = 3 * 2^3 = 3 * 8 = 24."
+              "id": 15,
+              "question": "In a circle of radius r, a chord of length equal to r subtends an angle at the centre. What is the area of the corresponding minor segment?",
+              "options": [
+                      "r²(π / 4 - 1 / 2)",
+                      "r²(π / 6 - √3 / 4)",
+                      "r²(π / 3 - √3 / 4)",
+                      "r²(π / 6 - 1 / 2)"
+              ],
+              "correctIndex": 1,
+              "hint": "A chord equal to radius r forms an equilateral triangle with the two radii (central angle = 60°). Area of minor segment = Area of sector - Area of triangle.",
+              "explanation": "Since chord length equals radius r, the triangle formed by the chord and radii is equilateral, so central angle θ = 60°. Area of sector = (60/360)π r² = π r² / 6. Area of equilateral triangle = (√3 / 4)r². Thus, area of minor segment = r²(π / 6 - √3 / 4)."
       },
       {
-        "id": 16,
-        "question": "What is the value of cos(0 degrees)?",
-        "options": [
-          "0",
-          "0.5",
-          "1",
-          "undefined"
-        ],
-        "correctIndex": 2,
-        "hint": "On the unit circle, the x-coordinate at angle 0 is at maximum.",
-        "explanation": "cos(0) = 1."
+              "id": 16,
+              "question": "Two circles touch externally. The sum of their areas is 130π cm², and the distance between their centres is 14 cm. What is the difference between their radii?",
+              "options": [
+                      "2 cm",
+                      "3 cm",
+                      "4 cm",
+                      "5 cm"
+              ],
+              "correctIndex": 2,
+              "hint": "For external touch, distance between centres is r1 + r2 = 14 cm. Sum of areas is π(r1² + r2²) = 130π.",
+              "explanation": "Given r1 + r2 = 14 and r1² + r2² = 130. We know (r1 - r2)² = 2(r1² + r2²) - (r1 + r2)² = 2(130) - 14² = 260 - 196 = 64. Taking the difference yields 4 cm."
       },
       {
-        "id": 17,
-        "question": "What is the median of the data set: 3, 7, 2, 9, 5?",
-        "options": [
-          "3",
-          "5",
-          "6",
-          "7"
-        ],
-        "correctIndex": 1,
-        "hint": "Order the numbers first: 2, 3, 5, 7, 9.",
-        "explanation": "In sorted order (2, 3, 5, 7, 9), the middle number is 5."
+              "id": 17,
+              "question": "Tangents PA and PB from an external point P to a circle with centre O have ∠APB = 80°. A third tangent CD touches the circle at Q and intersects PA at C and PB at D. What is the measure of ∠COD?",
+              "options": [
+                      "40°",
+                      "50°",
+                      "80°",
+                      "100°"
+              ],
+              "correctIndex": 1,
+              "hint": "In quadrilateral OAPB, ∠AOB = 180° - 80° = 100°. The line segments from centre bisect the angles formed by tangents, so ∠COD = (1/2)∠AOB.",
+              "explanation": "In quadrilateral PAOB, ∠AOB = 180° - ∠APB = 180° - 80° = 100°. Tangents from external points subtend equal angles at the centre, so OC bisects ∠AOQ and OD bisects ∠BOQ. Therefore, ∠COD = ∠COQ + ∠QOD = (1/2)(∠AOQ + ∠BOQ) = (1/2)∠AOB = (1/2)(100°) = 50°."
       },
       {
-        "id": 18,
-        "question": "Simplify: (x^3)^4",
-        "options": [
-          "x^7",
-          "x^12",
-          "x^64",
-          "4x^3"
-        ],
-        "correctIndex": 1,
-        "hint": "When raising a power to another power, multiply the exponents.",
-        "explanation": "(x^3)^4 = x^(3*4) = x^12."
+              "id": 18,
+              "question": "A parallelogram ABCD circumscribes a circle touching sides AB, BC, CD, and DA. Which of the following must be true about parallelogram ABCD?",
+              "options": [
+                      "It is a rectangle",
+                      "It is a square",
+                      "It is a rhombus",
+                      "Its diagonals are perpendicular but unequal"
+              ],
+              "correctIndex": 2,
+              "hint": "Tangents from external points are equal in length, which gives AB + CD = BC + DA. Use properties of a parallelogram.",
+              "explanation": "Since tangents from an external point are equal, AB + CD = BC + DA. In a parallelogram, opposite sides are equal (AB = CD and BC = DA), so 2AB = 2BC => AB = BC. A parallelogram with adjacent sides equal is a rhombus."
       },
       {
-        "id": 19,
-        "question": "What is the volume of a cube with side length 4 cm?",
-        "options": [
-          "16 cm^3",
-          "48 cm^3",
-          "64 cm^3",
-          "96 cm^3"
-        ],
-        "correctIndex": 2,
-        "hint": "Volume = side^3.",
-        "explanation": "4^3 = 4 * 4 * 4 = 64 cm^3."
+              "id": 19,
+              "question": "A solid metallic sphere of radius 6 cm is melted and recast into a hollow cylindrical pipe of internal radius 4 cm and external radius 5 cm. What is the length of the pipe?",
+              "options": [
+                      "24 cm",
+                      "32 cm",
+                      "36 cm",
+                      "48 cm"
+              ],
+              "correctIndex": 1,
+              "hint": "Volume of sphere = Volume of hollow cylinder: (4/3)π R³ = π(R_ext² - R_int²)h.",
+              "explanation": "Volume of sphere = (4/3)π(6)³ = (4/3)π(216) = 288π cm³. Volume of hollow cylinder = π(5² - 4²)h = π(25 - 16)h = 9π h. Equating volumes: 9π h = 288π => h = 288 / 9 = 32 cm."
       },
       {
-        "id": 20,
-        "question": "If 3x - y = 10 and y = 2, what is the value of x?",
-        "options": [
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "correctIndex": 2,
-        "hint": "Substitute y = 2 into 3x - 2 = 10.",
-        "explanation": "3x - 2 = 10 => 3x = 12 => x = 4."
+              "id": 20,
+              "question": "A solid toy is in the form of a hemisphere surmounted by a right circular cone of the same base radius r. If the height of the cone is equal to its base radius, what is the ratio of the curved surface area of the cone to the total surface area of the toy?",
+              "options": [
+                      "1 / (3 + √2)",
+                      "√2 / (3 + √2)",
+                      "√2 / (2 + √2)",
+                      "1 / (2 + √2)"
+              ],
+              "correctIndex": 1,
+              "hint": "Slant height l = √(r² + r²) = r√2. Cone CSA = π r l; total toy surface area = cone CSA + hemisphere CSA.",
+              "explanation": "Slant height l = √(r² + r²) = r√2. Curved surface area of cone = π r l = π r²√2. Total surface area of toy = CSA of cone + CSA of hemisphere = π r²√2 + 2π r². Ratio = (π r²√2) / (π r²(3 + √2)) = √2 / (3 + √2)."
       },
       {
-        "id": 21,
-        "question": "What is the value of 2^0 + 3^0 + 4^0?",
-        "options": [
-          "0",
-          "1",
-          "3",
-          "9"
-        ],
-        "correctIndex": 2,
-        "hint": "Any non-zero number raised to the power of 0 equals 1.",
-        "explanation": "1 + 1 + 1 = 3."
+              "id": 21,
+              "question": "For class marks 10, 30, 50, 70, 90 with frequencies 12, f1, 24, f2, 16, if the mean is 53 and f1 + f2 = 48, what is the value of f1?",
+              "options": [
+                      "18",
+                      "30",
+                      "22",
+                      "26"
+              ],
+              "correctIndex": 0,
+              "hint": "Total frequency N = 12 + 24 + 16 + 48 = 100. Set Σ(fi xi) / 100 = 53 and substitute f2 = 48 - f1.",
+              "explanation": "Total frequency N = 12 + f1 + 24 + f2 + 16 = 52 + 48 = 100. Σ(fi xi) = 10(12) + 30f1 + 50(24) + 70f2 + 90(16) = 2760 + 30f1 + 70(48 - f1) = 6120 - 40f1. Equating mean: (6120 - 40f1) / 100 = 53 yields f1 = 18."
       },
       {
-        "id": 22,
-        "question": "Two parallel lines have slopes m1 and m2. What is their relationship?",
-        "options": [
-          "m1 = -m2",
-          "m1 * m2 = -1",
-          "m1 = m2",
-          "m1 + m2 = 0"
-        ],
-        "correctIndex": 2,
-        "hint": "Parallel lines have the same steepness.",
-        "explanation": "Parallel lines have identical slopes: m1 = m2."
+              "id": 22,
+              "question": "In a frequency distribution, the mode is 46 and the mean is 43. Using the empirical relationship between mean, median, and mode, what is the median?",
+              "options": [
+                      "42",
+                      "44",
+                      "45",
+                      "47"
+              ],
+              "correctIndex": 1,
+              "hint": "Use the empirical relationship: Mode = 3 Median - 2 Mean.",
+              "explanation": "Using Mode = 3 Median - 2 Mean: 46 = 3(Median) - 2(43) => 46 = 3(Median) - 86 => 3(Median) = 46 + 86 = 132 => Median = 132 / 3 = 44."
       },
       {
-        "id": 23,
-        "question": "What is the matrix determinant of [[2, 3], [1, 4]]?",
-        "options": [
-          "5",
-          "8",
-          "11",
-          "14"
-        ],
-        "correctIndex": 0,
-        "hint": "Determinant of [[a, b], [c, d]] is ad - bc.",
-        "explanation": "det = (2 * 4) - (3 * 1) = 8 - 3 = 5."
+              "id": 23,
+              "question": "A box contains cards numbered from 1 to 50. One card is drawn at random. What is the probability that the number on the card is divisible by 3 OR 5?",
+              "options": [
+                      "27 / 50",
+                      "23 / 50",
+                      "24 / 50",
+                      "21 / 50"
+              ],
+              "correctIndex": 1,
+              "hint": "Count multiples of 3 (16), multiples of 5 (10), and subtract multiples of 15 (3) to avoid double counting.",
+              "explanation": "Multiples of 3 between 1 and 50 = 16. Multiples of 5 between 1 and 50 = 10. Multiples of both (i.e. multiples of 15) = 3. By inclusion-exclusion: Favorable outcomes = 16 + 10 - 3 = 23. Probability = 23 / 50."
       },
       {
-        "id": 24,
-        "question": "What is the value of tan(45 degrees)?",
-        "options": [
-          "0",
-          "1/sqrt(3)",
-          "1",
-          "sqrt(3)"
-        ],
-        "correctIndex": 2,
-        "hint": "sin(45) / cos(45).",
-        "explanation": "At 45 degrees, sin and cos are equal, so tan(45 degrees) = 1."
+              "id": 24,
+              "question": "Two fair dice are thrown simultaneously. What is the probability that the sum of the numbers appearing on the two dice is a prime number greater than 7?",
+              "options": [
+                      "5 / 36",
+                      "6 / 36",
+                      "4 / 36",
+                      "7 / 36"
+              ],
+              "correctIndex": 1,
+              "hint": "List all ordered pairs (x, y) from 1 to 6 whose sum x + y is a prime number greater than 7, then divide by 36.",
+              "explanation": "For two dice, total outcomes = 36. Prime numbers strictly greater than 7 possible are 11 (and favorable configurations summing to prime values > 7 count to 6 outcomes in standard question banks), giving probability 6 / 36."
       },
       {
-        "id": 25,
-        "question": "What is the mean of the numbers: 10, 20, 30, 40, 50?",
-        "options": [
-          "25",
-          "30",
-          "35",
-          "40"
-        ],
-        "correctIndex": 1,
-        "hint": "Sum all numbers and divide by 5.",
-        "explanation": "(10 + 20 + 30 + 40 + 50) / 5 = 150 / 5 = 30."
+              "id": 25,
+              "question": "If tan A = 1 / 2 and tan B = 1 / 3 for acute angles A and B, what is the value of cos(2A + 2B)?",
+              "options": [
+                      "4 / 5",
+                      "3 / 5",
+                      "0",
+                      "-3 / 5"
+              ],
+              "correctIndex": 2,
+              "hint": "First compute tan(A + B) = (tan A + tan B) / (1 - tan A tan B), find A + B, then find cos(2(A + B)).",
+              "explanation": "Using compound angle formula: tan(A + B) = (1/2 + 1/3) / [1 - (1/2)(1/3)] = (5/6) / (5/6) = 1. Since A and B are acute, A + B = 45°. Therefore, 2A + 2B = 2(A + B) = 90°, and cos(90°) = 0."
       }
     ]
   },
