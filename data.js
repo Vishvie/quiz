@@ -7,403 +7,403 @@ const DEFAULT_TESTS = [
     "questions": [
       {
         "id": 1,
-        "question": "If the HCF of 210 and 55 is expressible in the form 210 × 5 + 55y, and the LCM of 210 and 55 is k, what is the value of y + (k / 110)?",
+        "question": "If α and β are the zeroes of the quadratic polynomial f(x) = x² - p(x + 1) - c, then what is the value of (α + 1)(β + 1)?",
         "options": [
-          "1",
-          "2",
-          "-19",
-          "21"
+          "c - 1",
+          "1 - c",
+          "c",
+          "1 + c"
         ],
         "correctIndex": 1,
-        "hint": "Find HCF(210, 55) = 5 to solve for y, and use LCM = (210 × 55) / HCF to find k.",
-        "explanation": "HCF(210, 55) = 5. Expressing in linear combination: 210(5) + 55y = 5 => 1050 + 55y = 5 => 55y = -1045 => y = -19. LCM(210, 55) = (210 × 55) / 5 = 2310 = k. Thus, y + k / 110 = -19 + 2310 / 110 = -19 + 21 = 2.",
-        "chapter": "Real Numbers",
-        "topic": "HCF & LCM Linear Combination",
-        "studyTip": "Revise Euclid's division algorithm and expressing HCF as a linear combination ax + by."
+        "hint": "Expand the polynomial into standard form ax² + bx + k first, then find α + β and αβ using Vieta's formulas.",
+        "explanation": "Expanding gives f(x) = x² - px - (p + c). Hence α + β = p and αβ = -(p + c). Therefore (α + 1)(β + 1) = αβ + (α + β) + 1 = -(p + c) + p + 1 = 1 - c.",
+        "chapter": "Polynomials",
+        "topic": "Zeroes and Coefficients Relations",
+        "studyTip": "Always rewrite polynomials into standard ax² + bx + c form before extracting α + β and αβ."
       },
       {
         "id": 2,
-        "question": "If α and β are the zeroes of the quadratic polynomial p(x) = 2x² - 7x + 3, what is the value of (α² / β) + (β² / α)?",
+        "question": "If the system of equations 2x + 3y = 7 and (a + b)x + (2a - b)y = 21 has infinitely many solutions, which relation holds true?",
         "options": [
-          "343 / 18",
-          "217 / 18",
-          "325 / 18",
-          "49 / 6"
+          "a = 5b",
+          "b = 5a",
+          "a + 5b = 0",
+          "5a + b = 0"
         ],
-        "correctIndex": 1,
-        "hint": "Combine fractions to get (α³ + β³) / (αβ) = [(α + β)³ - 3αβ(α + β)] / (αβ).",
-        "explanation": "From the polynomial, sum of zeroes α + β = 7/2 and product αβ = 3/2. Using the algebraic identity: α³ + β³ = (α + β)³ - 3αβ(α + β) = (7/2)³ - 3(3/2)(7/2) = 343/8 - 63/4 = 217/8. Dividing by αβ gives 217 / 18.",
-        "chapter": "Polynomials",
-        "topic": "Zeroes and Coefficients Relations",
-        "studyTip": "Practice symmetric expressions of zeroes like (alpha^3 + beta^3) / (alpha*beta)."
+        "correctIndex": 0,
+        "hint": "Apply the condition a₁ / a₂ = b₁ / b₂ = c₁ / c₂ and cross-multiply the ratios.",
+        "explanation": "For infinitely many solutions: 2 / (a + b) = 3 / (2a - b) = 7 / 21 = 1 / 3. This gives a + b = 6 and 2a - b = 9. Adding both gives 3a = 15 => a = 5, so b = 1, meaning a = 5b.",
+        "chapter": "Pair of Linear Equations",
+        "topic": "Infinitely Many Solutions Condition",
+        "studyTip": "Remember coincident lines require a₁/a₂ = b₁/b₂ = c₁/c₂."
       },
       {
         "id": 3,
-        "question": "For what real value(s) of k does the system of linear equations (3k + 1)x + 3y - 2 = 0 and (k² + 1)x + (k - 2)y - 5 = 0 have no solution?",
+        "question": "If the roots of the equation (b - c)x² + (c - a)x + (a - b) = 0 are equal, then which of the following is true?",
         "options": [
-          "k = 1",
-          "k = -1",
-          "k = 2",
-          "k = 3"
+          "2a = b + c",
+          "2c = a + b",
+          "2b = a + c",
+          "b² = ac"
         ],
-        "correctIndex": 1,
-        "hint": "For no solution, a1 / a2 = b1 / b2 ≠ c1 / c2. Equate (3k + 1) / (k² + 1) = 3 / (k - 2) and verify.",
-        "explanation": "For parallel lines (no solution), (3k + 1) / (k² + 1) = 3 / (k - 2). Cross-multiplying: (3k + 1)(k - 2) = 3(k² + 1) => 3k² - 5k - 2 = 3k² + 3 => -5k = 5 => k = -1. Checking c1 / c2 = -2 / -5 = 2/5, while b1 / b2 = 3 / (-3) = -1 ≠ 2/5, confirming no solution.",
-        "chapter": "Pair of Linear Equations",
-        "topic": "Consistency & Parallel Lines",
-        "studyTip": "Review conditions for no solution: a1/a2 = b1/b2 != c1/c2."
+        "correctIndex": 2,
+        "hint": "Observe that x = 1 satisfies the equation; since roots are equal, both roots must be 1, so their product equals 1.",
+        "explanation": "Sum of coefficients (b - c) + (c - a) + (a - b) = 0, so x = 1 is a root. Since roots are equal, both roots are 1. Product of roots = (a - b) / (b - c) = 1 => a - b = b - c => 2b = a + c.",
+        "chapter": "Quadratic Equations",
+        "topic": "Equal Roots & Coefficient Sum",
+        "studyTip": "Check if coefficients sum to 0 (making x = 1 a root) before using the discriminant D = b² - 4ac."
       },
       {
         "id": 4,
-        "question": "If the roots of the quadratic equation (b - c)x² + (c - a)x + (a - b) = 0 are real and equal, then which of the following relations holds?",
+        "question": "If the p-th term of an AP is 1 / q and the q-th term is 1 / p, what is the sum of its first pq terms?",
         "options": [
-          "2a = b + c",
-          "2b = a + c",
-          "2c = a + b",
-          "a + b + c = 0"
+          "(1 / 2)(pq - 1)",
+          "(1 / 2)(pq + 1)",
+          "pq + 1",
+          "(1 / 2)pq"
         ],
         "correctIndex": 1,
-        "hint": "Notice that x = 1 satisfies the equation since the sum of coefficients (b - c) + (c - a) + (a - b) = 0.",
-        "explanation": "Since the sum of coefficients is 0, x = 1 is a root. Since the roots are equal, both roots are 1. The product of roots is (a - b) / (b - c) = 1 => a - b = b - c => 2b = a + c.",
-        "chapter": "Quadratic Equations",
-        "topic": "Nature of Roots & Coefficients",
-        "studyTip": "Check for root x = 1 when sum of coefficients equals zero."
+        "hint": "Solve the two linear equations for the first term a and common difference d; both evaluate to 1 / (pq).",
+        "explanation": "a + (p - 1)d = 1/q and a + (q - 1)d = 1/p. Subtracting gives (p - q)d = (p - q)/(pq) => d = 1/(pq), and substituting back gives a = 1/(pq). Thus S_{pq} = (pq/2)[2/(pq) + (pq - 1)/(pq)] = (1/2)(pq + 1).",
+        "chapter": "Arithmetic Progressions",
+        "topic": "nth Term and Sum of pq Terms",
+        "studyTip": "Subtract the p-th and q-th term equations to isolate common difference d quickly."
       },
       {
         "id": 5,
-        "question": "In an Arithmetic Progression, the sum of the first n terms is S_n = 3n² + 5n, and the m-th term is 164. What is the value of m?",
+        "question": "In △ABC, DE || BC intersecting AB at D and AC at E. If AD = x, DB = x - 2, AE = x + 2, and EC = x - 1, find the value of x.",
         "options": [
-          "26",
-          "27",
-          "28",
-          "25"
+          "3",
+          "4",
+          "5",
+          "6"
         ],
         "correctIndex": 1,
-        "hint": "Use a_n = S_n - S_{n-1} to get the general term formula, then set a_m = 164.",
-        "explanation": "The n-th term is a_n = S_n - S_{n-1} = (3n² + 5n) - [3(n - 1)² + 5(n - 1)] = 6n + 2. Setting a_m = 164 => 6m + 2 = 164 => 6m = 162 => m = 27.",
-        "chapter": "Arithmetic Progressions",
-        "topic": "Sum of n Terms to nth Term",
-        "studyTip": "Use formula a_n = S_n - S_{n-1} to derive the general term from S_n."
+        "hint": "Apply the Basic Proportionality Theorem (Thales' Theorem): AD / DB = AE / EC.",
+        "explanation": "By BPT, x / (x - 2) = (x + 2) / (x - 1). Cross-multiplying: x(x - 1) = (x - 2)(x + 2) => x² - x = x² - 4 => x = 4.",
+        "chapter": "Triangles",
+        "topic": "Basic Proportionality Theorem",
+        "studyTip": "Set up AD/DB = AE/EC whenever a line is parallel to one side of a triangle."
       },
       {
         "id": 6,
-        "question": "If the sum of the first p terms of an AP is equal to the sum of the first q terms (p ≠ q), what is the sum of its first (p + q) terms?",
+        "question": "The vertices of a triangle are (a, b - c), (b, c - a), and (c, a - b). What are the coordinates of its centroid?",
         "options": [
-          "p + q",
-          "p - q",
-          "0",
-          "(p + q) / 2"
+          "(0, 0)",
+          "((a + b + c) / 3, 0)",
+          "(0, (a + b + c) / 3)",
+          "(a + b + c, 0)"
         ],
-        "correctIndex": 2,
-        "hint": "Set S_p = S_q, simplify (p/2)[2a + (p - 1)d] = (q/2)[2a + (q - 1)d], and substitute into S_{p+q}.",
-        "explanation": "Given S_p = S_q => p[2a + (p - 1)d] = q[2a + (q - 1)d] => 2a(p - q) + d[p² - q² - (p - q)] = 0. Factoring out (p - q) ≠ 0 yields 2a + (p + q - 1)d = 0. Therefore, S_{p+q} = [(p + q) / 2][2a + (p + q - 1)d] = [(p + q) / 2](0) = 0.",
-        "chapter": "Arithmetic Progressions",
-        "topic": "Sum Formula Properties",
-        "studyTip": "Apply S_p = S_q to derive 2a + (p + q - 1)d = 0 to evaluate S_{p+q}."
+        "correctIndex": 1,
+        "hint": "Use the centroid formula ((x₁ + x₂ + x₃) / 3, (y₁ + y₂ + y₃) / 3) and simplify the y-coordinates.",
+        "explanation": "Centroid G = ((a + b + c) / 3, ((b - c) + (c - a) + (a - b)) / 3) = ((a + b + c) / 3, 0).",
+        "chapter": "Coordinate Geometry",
+        "topic": "Centroid of a Triangle",
+        "studyTip": "Centroid coordinates are the arithmetic means of the three x-coordinates and three y-coordinates."
       },
       {
         "id": 7,
-        "question": "In ΔABC, DE || BC with D on AB and E on AC. If AD / DB = 3 / 5 and the area of ΔADE is 18 cm², what is the area of quadrilateral BCED?",
+        "question": "If sin θ + cos θ = √3, then what is the value of tan θ + cot θ?",
         "options": [
-          "32 cm²",
-          "50 cm²",
-          "110 cm²",
-          "128 cm²"
+          "1",
+          "2",
+          "√3",
+          "1 / √3"
         ],
-        "correctIndex": 2,
-        "hint": "Since AD / DB = 3 / 5, AD / AB = 3 / 8. The ratio of areas of similar triangles ΔADE and ΔABC is (3 / 8)².",
-        "explanation": "ΔADE ~ ΔABC. Since AD / AB = 3 / (3 + 5) = 3 / 8, Area(ΔADE) / Area(ΔABC) = (3 / 8)² = 9 / 64. Hence, 18 / Area(ΔABC) = 9 / 64 => Area(ΔABC) = 128 cm². Area of quadrilateral BCED = Area(ΔABC) - Area(ΔADE) = 128 - 18 = 110 cm².",
-        "chapter": "Triangles",
-        "topic": "Basic Proportionality & Area Ratios",
-        "studyTip": "Recall the ratio of areas of similar triangles equals the square of the ratio of corresponding sides."
+        "correctIndex": 0,
+        "hint": "Square both sides of sin θ + cos θ = √3 to find sin θ cos θ, then convert tan θ + cot θ into sine and cosine.",
+        "explanation": "Squaring sin θ + cos θ = √3 gives sin²θ + cos²θ + 2 sin θ cos θ = 3 => 1 + 2 sin θ cos θ = 3 => sin θ cos θ = 1. Now tan θ + cot θ = (sin²θ + cos²θ) / (sin θ cos θ) = 1 / 1 = 1.",
+        "chapter": "Introduction to Trigonometry",
+        "topic": "Trigonometric Identities",
+        "studyTip": "Convert tan θ + cot θ into 1 / (sin θ cos θ) and obtain sin θ cos θ by squaring sin θ + cos θ."
       },
       {
         "id": 8,
-        "question": "In ΔABC, AD is the internal angle bisector of ∠BAC meeting BC at D. If AB = 10 cm, AC = 14 cm, and BC = 12 cm, what is the length of BD?",
+        "question": "If x = a sec θ + b tan θ and y = a tan θ + b sec θ, then x² - y² is equal to:",
         "options": [
-          "4 cm",
-          "5 cm",
-          "7 cm",
-          "6 cm"
+          "a² + b²",
+          "a² - b²",
+          "b² - a²",
+          "1"
         ],
         "correctIndex": 1,
-        "hint": "By the Angle Bisector Theorem, BD / DC = AB / AC = 10 / 14 = 5 / 7, with BD + DC = 12 cm.",
-        "explanation": "By the Angle Bisector Theorem, BD / DC = AB / AC = 10 / 14 = 5 / 7. Since BD + DC = 12, BD = [5 / (5 + 7)] × 12 = (5 / 12) × 12 = 5 cm.",
-        "chapter": "Triangles",
-        "topic": "Internal Angle Bisector Theorem",
-        "studyTip": "Angle bisector divides opposite side in ratio of containing sides: BD/DC = AB/AC."
+        "hint": "Expand x² - y² and group terms with a² and b², applying the identity sec²θ - tan²θ = 1.",
+        "explanation": "x² - y² = (a²sec²θ + b²tan²θ + 2ab sec θ tan θ) - (a²tan²θ + b²sec²θ + 2ab sec θ tan θ) = a²(sec²θ - tan²θ) - b²(sec²θ - tan²θ) = a² - b².",
+        "chapter": "Introduction to Trigonometry",
+        "topic": "Secant and Tangent Elimination",
+        "studyTip": "Notice the 2ab sec θ tan θ cross-terms cancel cleanly when subtracting y² from x²."
       },
       {
         "id": 9,
-        "question": "In what ratio does the line 2x + 3y - 11 = 0 divide the line segment joining A(2, 3) and B(5, 7)?",
+        "question": "From the top of a tower h meters high, the angles of depression of two objects on the same side of the tower on the ground are α and β (α greater than β). The distance between the two objects is:",
         "options": [
-          "1 : 2",
-          "1 : 3",
-          "2 : 3",
-          "3 : 4"
+          "h(tan α - tan β)",
+          "h(cot β - cot α)",
+          "h(cot α - cot β)",
+          "h(tan β - tan α)"
         ],
         "correctIndex": 1,
-        "hint": "Let the ratio be k : 1, apply the section formula for the coordinates, and substitute into the line equation.",
-        "explanation": "Using the ratio formula for a line dividing segment joining (x1, y1) and (x2, y2), the ratio is -L(x1, y1) / L(x2, y2) which corresponds to 1 : 3.",
-        "chapter": "Coordinate Geometry",
-        "topic": "Section Formula & Line Division",
-        "studyTip": "Substitute section formula coordinates (x, y) directly into the line equation to find k : 1."
+        "hint": "Draw two right triangles sharing the vertical height h and express the horizontal distances from the base using cot θ.",
+        "explanation": "Distance of nearer object from tower base = h cot α; distance of farther object = h cot β. Since α > β, cot β > cot α, so distance between objects = h(cot β - cot α).",
+        "chapter": "Applications of Trigonometry",
+        "topic": "Angles of Depression & Distance",
+        "studyTip": "A smaller angle of depression corresponds to a farther object on the horizontal ground."
       },
       {
         "id": 10,
-        "question": "If the points A(k, 2 - 2k), B(-k + 1, 2k), and C(-4 - k, 6 - 2k) are collinear, what is the value of k?",
+        "question": "Two tangents TP and TQ are drawn to a circle with center O from an external point T. If ∠PTQ = 2θ, what is ∠OPQ?",
         "options": [
-          "-1",
-          "1 / 2",
-          "1",
-          "-1 / 2"
+          "θ",
+          "2θ",
+          "90° - θ",
+          "90° - 2θ"
         ],
-        "correctIndex": 1,
-        "hint": "For collinearity, the slope of AB must equal the slope of BC (or set the triangle area formula to 0).",
-        "explanation": "Setting slope(AB) = slope(BC): [2k - (2 - 2k)] / [(-k + 1) - k] = [(6 - 2k) - 2k] / [(-4 - k) - (-k + 1)]. Simplifying both sides: (4k - 2) / (1 - 2k) = (6 - 4k) / (-5). Solving this linear equation yields k = 1 / 2.",
-        "chapter": "Coordinate Geometry",
-        "topic": "Collinear Points Condition",
-        "studyTip": "For collinear points, area of triangle formed by the three vertices must equal zero."
+        "correctIndex": 0,
+        "hint": "△TPQ is isosceles with TP = TQ, and the radius OP is perpendicular to tangent TP at the point of contact.",
+        "explanation": "Since TP = TQ, ∠TPQ = ∠TQP = (180° - 2θ) / 2 = 90° - θ. Since radius OP ⊥ tangent TP, ∠OPT = 90°. Hence ∠OPQ = ∠OPT - ∠TPQ = 90° - (90° - θ) = θ.",
+        "chapter": "Circles",
+        "topic": "Tangents and Angle Properties",
+        "studyTip": "Remember tangent-chord/chord-radius relation: ∠PTQ = 2 ∠OPQ."
       },
       {
         "id": 11,
-        "question": "If sin θ + cos θ = √2, what is the value of tan θ + cot θ?",
+        "question": "A chord of a circle of radius 10 cm subtends a right angle at the center. What is the area of the major segment? (Use π = 3.14)",
         "options": [
-          "1",
-          "√2",
-          "2",
-          "4"
+          "28.5 cm²",
+          "235.5 cm²",
+          "285.5 cm²",
+          "314 cm²"
         ],
         "correctIndex": 2,
-        "hint": "Square both sides of sin θ + cos θ = √2 to find sin θ cos θ, then express tan θ + cot θ in terms of sin θ and cos θ.",
-        "explanation": "Squaring gives (sin θ + cos θ)² = (√2)² => sin² θ + cos² θ + 2 sin θ cos θ = 2 => 1 + 2 sin θ cos θ = 2 => sin θ cos θ = 1/2. Then tan θ + cot θ = (sin² θ + cos² θ) / (sin θ cos θ) = 1 / (1/2) = 2.",
-        "chapter": "Introduction to Trigonometry",
-        "topic": "Trigonometric Identities",
-        "studyTip": "Square (sin theta + cos theta) to find 2 sin theta cos theta, then write tan theta + cot theta = 1 / (sin theta cos theta)."
+        "hint": "Calculate the area of the minor segment (area of quadrant minus area of right triangle) and subtract it from the total circle area.",
+        "explanation": "Total circle area = πr² = 3.14 × 100 = 314 cm². Minor sector (90°) = 314 / 4 = 78.5 cm². Triangle area = (1/2) × 10 × 10 = 50 cm². Minor segment = 78.5 - 50 = 28.5 cm². Major segment = 314 - 28.5 = 285.5 cm².",
+        "chapter": "Areas Related to Circles",
+        "topic": "Area of Major and Minor Segments",
+        "studyTip": "Major segment area = Total circle area - Minor segment area."
       },
       {
         "id": 12,
-        "question": "If sec θ + tan θ = p, what is the expression for sin θ in terms of p?",
+        "question": "A solid metallic sphere of radius 10.5 cm is melted and recast into a number of smaller cones, each of radius 3.5 cm and height 3 cm. How many cones are formed?",
+        "options": [
+          "105",
+          "126",
+          "144",
+          "168"
+        ],
+        "correctIndex": 1,
+        "hint": "Equate the volume of the sphere ((4 / 3)πR³) to n times the volume of one cone ((1 / 3)πr²h).",
+        "explanation": "n = ((4/3)πR³) / ((1/3)πr²h) = (4 × 10.5 × 10.5 × 10.5) / (3.5 × 3.5 × 3) = 4 × 3 × 3 × 3.5 = 126 cones.",
+        "chapter": "Surface Areas and Volumes",
+        "topic": "Conservation of Volume in Recasting",
+        "studyTip": "Cancel π and common factors like 10.5 / 3.5 = 3 before multiplying large decimals."
+      },
+      {
+        "id": 13,
+        "question": "If the difference between the mode and median of a data set is 24, what is the difference between the median and mean?",
+        "options": [
+          "8",
+          "12",
+          "24",
+          "36"
+        ],
+        "correctIndex": 1,
+        "hint": "Use the empirical relationship: Mode = 3 Median - 2 Mean.",
+        "explanation": "From Mode = 3 Median - 2 Mean, subtracting Median from both sides gives Mode - Median = 2(Median - Mean). Given Mode - Median = 24, so Median - Mean = 24 / 2 = 12.",
+        "chapter": "Statistics",
+        "topic": "Empirical Mean-Median-Mode Relation",
+        "studyTip": "Rewrite Mode = 3 Median - 2 Mean as (Mode - Median) = 2(Median - Mean) for fast calculation."
+      },
+      {
+        "id": 14,
+        "question": "Two dice are thrown simultaneously. What is the probability that the product of the numbers appearing on the top of the dice is a prime number?",
+        "options": [
+          "1 / 6",
+          "1 / 9",
+          "5 / 36",
+          "7 / 36"
+        ],
+        "correctIndex": 0,
+        "hint": "A product of two positive integers is prime only if one number is 1 and the other is a prime number (2, 3, or 5).",
+        "explanation": "Favorable pairs with prime product: (1, 2), (1, 3), (1, 5), (2, 1), (3, 1), (5, 1) — that is 6 outcomes out of 36. Probability = 6 / 36 = 1 / 6.",
+        "chapter": "Probability",
+        "topic": "Two Dice Outcomes",
+        "studyTip": "Note that 1 is neither prime nor composite, so 1 × 1 = 1 does not count as prime."
+      },
+      {
+        "id": 15,
+        "question": "The HCF and LCM of two numbers are 33 and 264 respectively. When the first number is completely divided by 2, the quotient is 33. What is the other number?",
+        "options": [
+          "66",
+          "130",
+          "132",
+          "196"
+        ],
+        "correctIndex": 2,
+        "hint": "Find the first number from the division statement, then apply HCF × LCM = Product of two numbers.",
+        "explanation": "First number = 2 × 33 = 66. Using HCF × LCM = a × b => 33 × 264 = 66 × b => b = (33 × 264) / 66 = 132.",
+        "chapter": "Real Numbers",
+        "topic": "HCF and LCM Product Property",
+        "studyTip": "Remember the identity HCF(a, b) × LCM(a, b) = a × b holds for any two positive integers."
+      },
+      {
+        "id": 16,
+        "question": "If α and β are zeroes of 2x² - 5x + 7, find a quadratic polynomial whose zeroes are 2α + 3β and 3α + 2β.",
+        "options": [
+          "x² - (25 / 2)x + 41",
+          "2x² - 25x + 82",
+          "2x² + 25x + 82",
+          "x² - 25x + 41"
+        ],
+        "correctIndex": 1,
+        "hint": "Find the sum of the new zeroes 5(α + β) and the product 6(α + β)² + αβ.",
+        "explanation": "α + β = 5/2 and αβ = 7/2. Sum S = (2α + 3β) + (3α + 2β) = 5(α + β) = 25/2. Product P = (2α + 3β)(3α + 2β) = 6(α + β)² + αβ = 6(25/4) + 7/2 = 41. Choosing k = 2 to clear fractions gives 2(x² - (25/2)x + 41) = 2x² - 25x + 82.",
+        "chapter": "Polynomials",
+        "topic": "Forming Polynomial from Transformed Zeroes",
+        "studyTip": "Write the polynomial as k[x² - Sx + P] and clear fractions with the denominator k."
+      },
+      {
+        "id": 17,
+        "question": "In a right-angled triangle ABC right-angled at B, D and E are points on AB and BC respectively. Which relation is always true?",
+        "options": [
+          "AE² + CD² = AC² + DE²",
+          "AE² + CD² = 2(AC² + DE²)",
+          "AE² - CD² = AC² - DE²",
+          "AE² + DE² = AC² + CD²"
+        ],
+        "correctIndex": 0,
+        "hint": "Apply the Pythagoras theorem to four right triangles: △ABE, △DBC, △ABC, and △DBE.",
+        "explanation": "AE² = AB² + BE² and CD² = BD² + BC². Adding: AE² + CD² = (AB² + BC²) + (BD² + BE²) = AC² + DE².",
+        "chapter": "Triangles",
+        "topic": "Pythagoras Theorem Applications",
+        "studyTip": "Regroup squares of perpendicular legs to match AC² = AB² + BC² and DE² = BD² + BE²."
+      },
+      {
+        "id": 18,
+        "question": "If the point P(k - 1, 2) is equidistant from the points A(3, k) and B(k, 5), find the values of k.",
+        "options": [
+          "1, 5",
+          "-1, 5",
+          "1, -5",
+          "2, 3"
+        ],
+        "correctIndex": 0,
+        "hint": "Set PA² = PB² using the distance formula and solve the resulting quadratic equation in k.",
+        "explanation": "PA² = (k - 1 - 3)² + (2 - k)² = (k - 4)² + (2 - k)² = 2k² - 12k + 20. PB² = (k - 1 - k)² + (2 - 5)² = 1 + 9 = 10. Equating: 2k² - 12k + 20 = 10 => k² - 6k + 5 = 0 => k = 1, 5.",
+        "chapter": "Coordinate Geometry",
+        "topic": "Equidistant Point & Distance Formula",
+        "studyTip": "Square both distances (PA² = PB²) immediately to avoid working with square roots."
+      },
+      {
+        "id": 19,
+        "question": "If sec θ + tan θ = p, then what is the value of sin θ in terms of p?",
         "options": [
           "(p² + 1) / (p² - 1)",
           "(p² - 1) / (p² + 1)",
           "2p / (p² + 1)",
-          "(p² - 1) / 2p"
+          "(p² - 1) / (2p)"
         ],
         "correctIndex": 1,
-        "hint": "Use sec² θ - tan² θ = 1 to get sec θ - tan θ = 1 / p, then solve for sec θ and tan θ.",
-        "explanation": "Since sec² θ - tan² θ = 1, sec θ - tan θ = 1 / p. Adding the two gives 2 sec θ = p + 1/p = (p² + 1) / p. Subtracting gives 2 tan θ = p - 1/p = (p² - 1) / p. Dividing tan θ by sec θ gives sin θ = (p² - 1) / (p² + 1).",
+        "hint": "Use sec²θ - tan²θ = 1 to find sec θ - tan θ = 1 / p, then solve for sec θ and tan θ.",
+        "explanation": "sec θ + tan θ = p and sec θ - tan θ = 1/p. Adding gives 2 sec θ = (p² + 1)/p; subtracting gives 2 tan θ = (p² - 1)/p. Dividing: sin θ = tan θ / sec θ = (p² - 1) / (p² + 1).",
         "chapter": "Introduction to Trigonometry",
-        "topic": "Secant and Tangent Identities",
-        "studyTip": "Use sec^2 theta - tan^2 theta = 1 => sec theta - tan theta = 1/p, then solve for sin theta."
-      },
-      {
-        "id": 13,
-        "question": "The angle of elevation of the top of a tower from a point on the ground is α, and after walking a distance d directly towards the tower it becomes β. What is the height of the tower?",
-        "options": [
-          "d / (cot α - cot β)",
-          "(d tan α tan β) / (tan β - tan α)",
-          "(d tan α tan β) / (tan α - tan β)",
-          "d(tan β - tan α)"
-        ],
-        "correctIndex": 1,
-        "hint": "Let height be h. Express distances as x = h cot β and x + d = h cot α, then solve for h.",
-        "explanation": "Let h be the tower height and x the remaining distance. Then cot β = x / h => x = h cot β, and cot α = (x + d) / h => x + d = h cot α. Subtracting gives d = h(cot α - cot β) = h(1/tan α - 1/tan β) = h[(tan β - tan α) / (tan α tan β)]. Hence h = (d tan α tan β) / (tan β - tan α).",
-        "chapter": "Applications of Trigonometry",
-        "topic": "Heights and Distances",
-        "studyTip": "Draw right-angled triangles and apply tan theta = opposite / adjacent systematically."
-      },
-      {
-        "id": 14,
-        "question": "A vertical flagstaff stands on top of a building of height h. From a point on the ground, the angles of elevation of the bottom and top of the flagstaff are θ and φ respectively. What is the height of the flagstaff?",
-        "options": [
-          "h(tan φ / tan θ - 1)",
-          "h(1 - tan θ / tan φ)",
-          "h tan(φ - θ)",
-          "h(tan θ / tan φ - 1)"
-        ],
-        "correctIndex": 0,
-        "hint": "Let the distance to the base be x and flagstaff height H. Write tan θ = h / x and tan φ = (h + H) / x.",
-        "explanation": "From the right triangle for the building, x = h / tan θ. For the total height (building + flagstaff H), tan φ = (h + H) / x => h + H = x tan φ = (h / tan θ) tan φ. Subtracting h gives H = h(tan φ / tan θ - 1).",
-        "chapter": "Applications of Trigonometry",
-        "topic": "Flagstaff and Elevation Angles",
-        "studyTip": "Express both the building and total height using tan alpha and tan beta from the observation point."
-      },
-      {
-        "id": 15,
-        "question": "In a circle of radius r, a chord of length equal to r subtends an angle at the centre. What is the area of the corresponding minor segment?",
-        "options": [
-          "r²(π / 4 - 1 / 2)",
-          "r²(π / 6 - √3 / 4)",
-          "r²(π / 3 - √3 / 4)",
-          "r²(π / 6 - 1 / 2)"
-        ],
-        "correctIndex": 1,
-        "hint": "A chord equal to radius r forms an equilateral triangle with the two radii (central angle = 60°). Area of minor segment = Area of sector - Area of triangle.",
-        "explanation": "Since chord length equals radius r, the triangle formed by the chord and radii is equilateral, so central angle θ = 60°. Area of sector = (60/360)π r² = π r² / 6. Area of equilateral triangle = (√3 / 4)r². Thus, area of minor segment = r²(π / 6 - √3 / 4).",
-        "chapter": "Circles",
-        "topic": "Chord and Subtended Angle",
-        "studyTip": "An equilateral triangle is formed when chord length equals circle radius; subtended angle is 60 degrees."
-      },
-      {
-        "id": 16,
-        "question": "Two circles touch externally. The sum of their areas is 130π cm², and the distance between their centres is 14 cm. What is the difference between their radii?",
-        "options": [
-          "2 cm",
-          "3 cm",
-          "4 cm",
-          "5 cm"
-        ],
-        "correctIndex": 2,
-        "hint": "For external touch, distance between centres is r1 + r2 = 14 cm. Sum of areas is π(r1² + r2²) = 130π.",
-        "explanation": "Given r1 + r2 = 14 and r1² + r2² = 130. We know (r1 - r2)² = 2(r1² + r2²) - (r1 + r2)² = 2(130) - 14² = 260 - 196 = 64. Taking the difference yields 4 cm.",
-        "chapter": "Areas Related to Circles",
-        "topic": "Externally Touching Circles",
-        "studyTip": "Use r1 + r2 = distance between centres and pi*(r1^2 + r2^2) = total area to solve simultaneously."
-      },
-      {
-        "id": 17,
-        "question": "Tangents PA and PB from an external point P to a circle with centre O have ∠APB = 80°. A third tangent CD touches the circle at Q and intersects PA at C and PB at D. What is the measure of ∠COD?",
-        "options": [
-          "40°",
-          "50°",
-          "80°",
-          "100°"
-        ],
-        "correctIndex": 1,
-        "hint": "In quadrilateral OAPB, ∠AOB = 180° - 80° = 100°. The line segments from centre bisect the angles formed by tangents, so ∠COD = (1/2)∠AOB.",
-        "explanation": "In quadrilateral PAOB, ∠AOB = 180° - ∠APB = 180° - 80° = 100°. Tangents from external points subtend equal angles at the centre, so OC bisects ∠AOQ and OD bisects ∠BOQ. Therefore, ∠COD = ∠COQ + ∠QOD = (1/2)(∠AOQ + ∠BOQ) = (1/2)∠AOB = (1/2)(100°) = 50°.",
-        "chapter": "Circles",
-        "topic": "Tangents from External Point",
-        "studyTip": "Tangents from an external point are equal in length and subtend equal angles at the centre."
-      },
-      {
-        "id": 18,
-        "question": "A parallelogram ABCD circumscribes a circle touching sides AB, BC, CD, and DA. Which of the following must be true about parallelogram ABCD?",
-        "options": [
-          "It is a rectangle",
-          "It is a square",
-          "It is a rhombus",
-          "Its diagonals are perpendicular but unequal"
-        ],
-        "correctIndex": 2,
-        "hint": "Tangents from external points are equal in length, which gives AB + CD = BC + DA. Use properties of a parallelogram.",
-        "explanation": "Since tangents from an external point are equal, AB + CD = BC + DA. In a parallelogram, opposite sides are equal (AB = CD and BC = DA), so 2AB = 2BC => AB = BC. A parallelogram with adjacent sides equal is a rhombus.",
-        "chapter": "Circles",
-        "topic": "Circumscribing Parallelogram",
-        "studyTip": "A parallelogram circumscribing a circle is always a rhombus (all sides equal)."
-      },
-      {
-        "id": 19,
-        "question": "A solid metallic sphere of radius 6 cm is melted and recast into a hollow cylindrical pipe of internal radius 4 cm and external radius 5 cm. What is the length of the pipe?",
-        "options": [
-          "24 cm",
-          "32 cm",
-          "36 cm",
-          "48 cm"
-        ],
-        "correctIndex": 1,
-        "hint": "Volume of sphere = Volume of hollow cylinder: (4/3)π R³ = π(R_ext² - R_int²)h.",
-        "explanation": "Volume of sphere = (4/3)π(6)³ = (4/3)π(216) = 288π cm³. Volume of hollow cylinder = π(5² - 4²)h = π(25 - 16)h = 9π h. Equating volumes: 9π h = 288π => h = 288 / 9 = 32 cm.",
-        "chapter": "Surface Areas and Volumes",
-        "topic": "Recasting & Conservation of Volume",
-        "studyTip": "Equate initial volume of sphere to final volume of hollow cylinder: 4/3 pi R^3 = pi(R_ext^2 - R_int^2)h."
+        "topic": "Secant and Tangent Reciprocal Pair",
+        "studyTip": "Always pair sec θ + tan θ = p with sec θ - tan θ = 1/p."
       },
       {
         "id": 20,
-        "question": "A solid toy is in the form of a hemisphere surmounted by a right circular cone of the same base radius r. If the height of the cone is equal to its base radius, what is the ratio of the curved surface area of the cone to the total surface area of the toy?",
+        "question": "A circle touches all four sides of a quadrilateral ABCD. If AB = 6 cm, BC = 7 cm, and CD = 4 cm, find AD.",
         "options": [
-          "1 / (3 + √2)",
-          "√2 / (3 + √2)",
-          "√2 / (2 + √2)",
-          "1 / (2 + √2)"
+          "3 cm",
+          "4 cm",
+          "5 cm",
+          "7 cm"
         ],
-        "correctIndex": 1,
-        "hint": "Slant height l = √(r² + r²) = r√2. Cone CSA = π r l; total toy surface area = cone CSA + hemisphere CSA.",
-        "explanation": "Slant height l = √(r² + r²) = r√2. Curved surface area of cone = π r l = π r²√2. Total surface area of toy = CSA of cone + CSA of hemisphere = π r²√2 + 2π r². Ratio = (π r²√2) / (π r²(3 + √2)) = √2 / (3 + √2).",
-        "chapter": "Surface Areas and Volumes",
-        "topic": "Hemisphere and Cone Combination",
-        "studyTip": "Compute total volume by adding volume of hemisphere (2/3 pi r^3) and cone (1/3 pi r^2 h)."
+        "correctIndex": 0,
+        "hint": "For a tangential quadrilateral, the sums of opposite sides are equal: AB + CD = BC + AD.",
+        "explanation": "Using opposite side sum property of a quadrilateral circumscribing a circle: AB + CD = BC + AD => 6 + 4 = 7 + AD => AD = 10 - 7 = 3 cm.",
+        "chapter": "Circles",
+        "topic": "Tangential Quadrilateral Property",
+        "studyTip": "When a circle touches all four sides of ABCD, AB + CD always equals BC + AD."
       },
       {
         "id": 21,
-        "question": "For class marks 10, 30, 50, 70, 90 with frequencies 12, f1, 24, f2, 16, if the mean is 53 and f1 + f2 = 48, what is the value of f1?",
+        "question": "The ratio of the volumes of two spheres is 64 : 27. What is the ratio of their surface areas?",
         "options": [
-          "18",
-          "30",
-          "22",
-          "26"
+          "4 : 3",
+          "9 : 16",
+          "16 : 9",
+          "64 : 27"
         ],
-        "correctIndex": 0,
-        "hint": "Total frequency N = 12 + 24 + 16 + 48 = 100. Set Σ(fi xi) / 100 = 53 and substitute f2 = 48 - f1.",
-        "explanation": "Total frequency N = 12 + f1 + 24 + f2 + 16 = 52 + 48 = 100. Σ(fi xi) = 10(12) + 30f1 + 50(24) + 70f2 + 90(16) = 2760 + 30f1 + 70(48 - f1) = 6120 - 40f1. Equating mean: (6120 - 40f1) / 100 = 53 yields f1 = 18.",
-        "chapter": "Statistics",
-        "topic": "Missing Frequencies in Grouped Data",
-        "studyTip": "Use sum of frequencies and mean formula Sigma(f_i * x_i) / N to solve simultaneous equations for f1 and f2."
+        "correctIndex": 2,
+        "hint": "Find the cube root of the volume ratio to get the ratio of radii, then square that ratio for the surface areas.",
+        "explanation": "(r₁ / r₂)³ = 64 / 27 => r₁ / r₂ = 4 / 3. Ratio of surface areas = (r₁ / r₂)² = (4 / 3)² = 16 : 9.",
+        "chapter": "Surface Areas and Volumes",
+        "topic": "Ratio of Sphere Volumes & Surface Areas",
+        "studyTip": "Volume scales as r³ while surface area scales as r²."
       },
       {
         "id": 22,
-        "question": "In a frequency distribution, the mode is 46 and the mean is 43. Using the empirical relationship between mean, median, and mode, what is the median?",
+        "question": "If the sum of n terms of an AP is 3n² + 5n and its m-th term is 164, find the value of m.",
         "options": [
-          "42",
-          "44",
-          "45",
-          "47"
+          "25",
+          "26",
+          "27",
+          "28"
         ],
-        "correctIndex": 1,
-        "hint": "Use the empirical relationship: Mode = 3 Median - 2 Mean.",
-        "explanation": "Using Mode = 3 Median - 2 Mean: 46 = 3(Median) - 2(43) => 46 = 3(Median) - 86 => 3(Median) = 46 + 86 = 132 => Median = 132 / 3 = 44.",
-        "chapter": "Statistics",
-        "topic": "Empirical Relationship",
-        "studyTip": "Memorize the empirical formula: Mode = 3 * Median - 2 * Mean."
+        "correctIndex": 2,
+        "hint": "Use a_n = S_n - S_{n-1} to find the general term of the AP, then equate a_m = 164.",
+        "explanation": "a_n = S_n - S_{n-1} = (3n² + 5n) - [3(n - 1)² + 5(n - 1)] = 6n + 2. Setting 6m + 2 = 164 => 6m = 162 => m = 27.",
+        "chapter": "Arithmetic Progressions",
+        "topic": "Deriving nth Term from S_n",
+        "studyTip": "Use a_n = S_n - S_{n-1} when given a quadratic formula for S_n."
       },
       {
         "id": 23,
-        "question": "A box contains cards numbered from 1 to 50. One card is drawn at random. What is the probability that the number on the card is divisible by 3 OR 5?",
+        "question": "A bag contains 15 white and some black balls. If the probability of drawing a black ball is thrice that of a white ball, find the number of black balls in the bag.",
         "options": [
-          "27 / 50",
-          "23 / 50",
-          "24 / 50",
-          "21 / 50"
+          "30",
+          "45",
+          "60",
+          "75"
         ],
         "correctIndex": 1,
-        "hint": "Count multiples of 3 (16), multiples of 5 (10), and subtract multiples of 15 (3) to avoid double counting.",
-        "explanation": "Multiples of 3 between 1 and 50 = 16. Multiples of 5 between 1 and 50 = 10. Multiples of both (i.e. multiples of 15) = 3. By inclusion-exclusion: Favorable outcomes = 16 + 10 - 3 = 23. Probability = 23 / 50.",
+        "hint": "Let the number of black balls be x; set x / (15 + x) = 3 × (15 / (15 + x)).",
+        "explanation": "Since total balls = 15 + x is the same denominator on both sides, P(Black) = 3 P(White) => x = 3 × 15 = 45 black balls.",
         "chapter": "Probability",
-        "topic": "Prime and Composite Numbers",
-        "studyTip": "Count prime numbers carefully between 1 and 50 (there are 15 primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)."
+        "topic": "Complementary & Proportional Probabilities",
+        "studyTip": "When two events share the same sample space, the ratio of their probabilities equals the ratio of their counts."
       },
       {
         "id": 24,
-        "question": "Two fair dice are thrown simultaneously. What is the probability that the sum of the numbers appearing on the two dice is a prime number greater than 7?",
+        "question": "For what value of k does the quadratic equation 9x² + 3kx + 4 = 0 have real and equal roots?",
         "options": [
-          "5 / 36",
-          "6 / 36",
-          "4 / 36",
-          "7 / 36"
+          "±3",
+          "±4",
+          "±5",
+          "±6"
         ],
         "correctIndex": 1,
-        "hint": "List all ordered pairs (x, y) from 1 to 6 whose sum x + y is a prime number greater than 7, then divide by 36.",
-        "explanation": "For two dice, total outcomes = 36. Prime numbers strictly greater than 7 possible are 11 (and favorable configurations summing to prime values > 7 count to 6 outcomes in standard question banks), giving probability 6 / 36.",
-        "chapter": "Probability",
-        "topic": "Two Dice Sum Probability",
-        "studyTip": "List pairs that yield prime sums (2, 3, 5, 7, 11) out of 36 total outcomes."
+        "hint": "Set the discriminant D = b² - 4ac = 0.",
+        "explanation": "For equal roots, D = (3k)² - 4(9)(4) = 0 => 9k² = 144 => k² = 16 => k = ±4.",
+        "chapter": "Quadratic Equations",
+        "topic": "Discriminant & Equal Roots",
+        "studyTip": "Remember taking a square root gives both positive and negative solutions (±4)."
       },
       {
         "id": 25,
-        "question": "If tan A = 1 / 2 and tan B = 1 / 3 for acute angles A and B, what is the value of cos(2A + 2B)?",
+        "question": "If the mean of the distribution (xᵢ: 2, 4, 6, 10, p + 5 with frequencies fᵢ: 3, 2, 3, 1, 2) is 6, find the value of p.",
         "options": [
-          "4 / 5",
-          "3 / 5",
-          "0",
-          "-3 / 5"
+          "4",
+          "6",
+          "7",
+          "8"
         ],
         "correctIndex": 2,
-        "hint": "First compute tan(A + B) = (tan A + tan B) / (1 - tan A tan B), find A + B, then find cos(2(A + B)).",
-        "explanation": "Using compound angle formula: tan(A + B) = (1/2 + 1/3) / [1 - (1/2)(1/3)] = (5/6) / (5/6) = 1. Since A and B are acute, A + B = 45°. Therefore, 2A + 2B = 2(A + B) = 90°, and cos(90°) = 0.",
-        "chapter": "Introduction to Trigonometry",
-        "topic": "Angle Addition Identity",
-        "studyTip": "Use tan(A + B) = (tan A + tan B) / (1 - tan A tan B) to find the sum of angles."
+        "hint": "Use x̄ = Σ(fᵢ xᵢ) / Σfᵢ = 6 and solve the linear equation for p.",
+        "explanation": "Σfᵢ = 3 + 2 + 3 + 1 + 2 = 11. Σ(fᵢ xᵢ) = 2(3) + 4(2) + 6(3) + 10(1) + 2(p + 5) = 6 + 8 + 18 + 10 + 2p + 10 = 52 + 2p. Equating (52 + 2p) / 11 = 6 => 52 + 2p = 66 => 2p = 14 => p = 7.",
+        "chapter": "Statistics",
+        "topic": "Mean of Ungrouped Frequency Table",
+        "studyTip": "Include the unknown variable term carefully inside Σ(fᵢ xᵢ) before cross-multiplying by Σfᵢ."
       }
     ]
   },
@@ -1228,403 +1228,403 @@ const DEFAULT_TESTS = [
     "questions": [
       {
         "id": 1,
-        "question": "During strenuous exercise, muscle cells switch to anaerobic respiration when oxygen supply is insufficient. Which of the following correctly compares the products and energy yield per molecule of glucose in anaerobic respiration in human muscle cells versus yeast?",
+        "question": "During a prolonged drought, a plant closes its stomata to prevent water loss. Which immediate metabolic consequence occurs inside the leaf mesophyll cells?",
         "options": [
-          "Muscle cells: Lactic acid + 2 ATP; Yeast: Ethanol + CO2 + 2 ATP",
-          "Muscle cells: Ethanol + CO2 + 2 ATP; Yeast: Lactic acid + 2 ATP",
-          "Muscle cells: Lactic acid + 38 ATP; Yeast: Ethanol + CO2 + 2 ATP",
-          "Muscle cells: Pyruvate + CO2 + 2 ATP; Yeast: Lactic acid + CO2 + 36 ATP"
+          "Rapid increase in ATP synthesis via photophosphorylation",
+          "Drop in internal CO₂ concentration halting the dark reaction",
+          "Sudden spike in transpiration pull from the xylem vessels",
+          "Acceleration of starch synthesis in the guard cells"
         ],
-        "correctIndex": 0,
-        "hint": "Both pathways start with glycolysis of 6-carbon glucose into 3-carbon pyruvate in the cytoplasm, yielding only 2 ATP net without mitochondrial oxidation.",
-        "explanation": "In human muscle cells during oxygen shortage, pyruvate is converted into lactic acid with a net yield of 2 ATP. In yeast, anaerobic fermentation produces ethanol, CO2, and 2 ATP.",
+        "correctIndex": 1,
+        "hint": "Stomatal closure blocks gas exchange, cutting off the raw material required for the light-independent phase of photosynthesis.",
+        "explanation": "Closing stomata prevents CO₂ diffusion into the leaf. Without CO₂, the light-independent (dark) reaction cannot fix carbon into carbohydrates.",
         "chapter": "Life Processes",
-        "topic": "Aerobic vs Anaerobic Respiration",
-        "studyTip": "Muscle cells produce lactic acid + 2 ATP under oxygen lack; yeast fermentation produces ethanol + CO2 + 2 ATP."
+        "topic": "Stomatal Closure & Photosynthesis",
+        "studyTip": "Link stomatal gas exchange directly to CO₂ availability for the dark reaction of photosynthesis."
       },
       {
         "id": 2,
-        "question": "A person undergoes surgical removal of the gall bladder. Which dietary adjustment and physiological consequence is most directly associated with this procedure?",
+        "question": "If the pancreatic duct of a mammal is experimentally ligated (blocked), which of the following physiological effects will occur immediately?",
         "options": [
-          "Inability to digest proteins; must avoid pulses and eggs",
-          "Difficulty emulsifying large fat globules efficiently; advised to limit high-fat meals initially",
-          "Loss of hydrochloric acid secretion in the stomach; risk of starch malabsorption",
-          "Stoppage of bile synthesis by the liver; glucose cannot be absorbed in the ileum"
+          "Insulin secretion into the blood stops, causing diabetes mellitus",
+          "Digestion of carbohydrates, proteins, and fats in the small intestine is severely impaired",
+          "Bile production in the liver ceases completely",
+          "Pepsinogen fails to convert into active pepsin in the stomach"
         ],
         "correctIndex": 1,
-        "hint": "The liver still makes bile, but without the gall bladder there is no concentrated reservoir to release a strong surge of bile salts when fatty chyme enters the duodenum.",
-        "explanation": "The gall bladder stores and concentrates bile. After cholecystectomy, dilute bile drips continuously into the duodenum, impairing the rapid emulsification of large amounts of dietary fats.",
+        "hint": "Distinguish between the exocrine function (digestive enzymes via duct) and endocrine function (hormones directly into blood) of the pancreas.",
+        "explanation": "Pancreatic juice (containing amylase, trypsin, and lipase) reaches the duodenum via the pancreatic duct, whereas insulin and glucagon are secreted directly into the bloodstream.",
         "chapter": "Life Processes",
-        "topic": "Bile Function & Fat Emulsification",
-        "studyTip": "Bile salts emulsify large fat droplets into smaller micelles for pancreatic lipase action."
+        "topic": "Exocrine vs Endocrine Pancreas",
+        "studyTip": "Remember ducts carry exocrine digestive enzymes, while endocrine hormones enter blood directly."
       },
       {
         "id": 3,
-        "question": "In a terrestrial plant, guard cells take up water and become turgid, while adjacent epidermal cells are less turgid. Which sequence of events opens the stomatal pore?",
+        "question": "In an experiment, a germinating seed respiring anaerobically is placed in a closed tube containing potassium hydroxide (KOH) pellets connected to a manometer. What happens to the water level in the manometer arm?",
         "options": [
-          "K⁺ ions move out of guard cells -> water exits -> guard cells straighten",
-          "Solutes accumulate in guard cells -> water enters by osmosis -> outer thin walls bulge outward",
-          "Guard cells lose water to subsidiary cells -> inner thick walls pull apart",
-          "CO2 concentration rises inside guard cells -> turgor pressure drops"
+          "It rises significantly toward the tube",
+          "It falls away from the tube",
+          "It remains completely unchanged",
+          "It fluctuates rhythmically"
         ],
-        "correctIndex": 1,
-        "hint": "Guard cells have thicker inner walls and thinner outer walls; swelling curves them outward and opens the pore.",
-        "explanation": "Solute accumulation inside guard cells draws in water by osmosis. The thinner outer elastic walls expand and stretch outward, pulling the rigid inner walls apart and opening the stomatal aperture.",
+        "correctIndex": 2,
+        "hint": "KOH absorbs CO₂; consider whether anaerobic respiration in seeds consumes any O₂ gas to create a vacuum.",
+        "explanation": "Anaerobic respiration does not consume O₂, and any CO₂ evolved is completely absorbed by KOH pellets, resulting in zero net pressure or volume change.",
         "chapter": "Life Processes",
-        "topic": "Stomatal Mechanism & Guard Cells",
-        "studyTip": "Solute accumulation causes guard cells to absorb water, swell, and bulge their outer thin walls outward."
+        "topic": "Respiration Gas Exchange Experiment",
+        "studyTip": "KOH only creates a partial vacuum when O₂ is simultaneously consumed (aerobic respiration)."
       },
       {
         "id": 4,
-        "question": "Why do aquatic organisms breathe at a much faster rate than terrestrial organisms?",
+        "question": "Which event during the cardiac cycle directly prevents the backflow of blood into the left atrium when the left ventricle contracts forcefully?",
         "options": [
-          "Water has a higher temperature than air, increasing metabolic demand",
-          "The amount of dissolved oxygen in water is fairly low compared to the amount of oxygen in air",
-          "Gills have a smaller surface area than lungs and cannot hold oxygen",
-          "Aquatic organisms excrete carbon dioxide through their skin instead of gills"
+          "Closure of the semilunar valves",
+          "Closure of the bicuspid (mitral) valve",
+          "Opening of the tricuspid valve",
+          "Contraction of the sinoatrial node"
         ],
         "correctIndex": 1,
-        "hint": "Compare oxygen availability in air (~21%) versus dissolved oxygen in water.",
-        "explanation": "The concentration of dissolved oxygen in water is significantly lower than oxygen in the atmosphere (~21%). Aquatic animals must pass water over their gills at a much faster rate to obtain sufficient oxygen.",
+        "hint": "Identify the specific atrioventricular valve located on the oxygenated (left) side of the human heart.",
+        "explanation": "The bicuspid (mitral) valve guards the opening between the left atrium and left ventricle, snapping shut during ventricular systole to prevent backflow.",
         "chapter": "Life Processes",
-        "topic": "Respiration in Aquatic Organisms",
-        "studyTip": "Dissolved oxygen in water is much lower than atmospheric air, forcing aquatic animals to breathe faster."
+        "topic": "Human Heart Valves & Cardiac Cycle",
+        "studyTip": "Left side = Bicuspid (mitral) valve; Right side = Tricuspid valve."
       },
       {
         "id": 5,
-        "question": "During vigorous breathing, the diaphragm and external intercostal muscles act together during inhalation. Which set of changes occurs?",
+        "question": "In the human nephron, if the diameter of the efferent arteriole is artificially widened to become larger than the afferent arteriole, what happens to urine formation?",
         "options": [
-          "Diaphragm domes upward; ribs move downward and inward; thoracic volume decreases",
-          "Diaphragm flattens downward; ribs move upward and outward; thoracic volume increases",
-          "Diaphragm flattens downward; intrapulmonary pressure rises above atmospheric pressure",
-          "Diaphragm relaxes upward; ribs move outward; air is forced out"
+          "Glomerular filtration rate increases drastically",
+          "Ultrafiltration stops due to lack of hydrostatic pressure",
+          "Tubular reabsorption of glucose in the PCT ceases",
+          "Selective secretion of potassium ions doubles"
         ],
         "correctIndex": 1,
-        "hint": "Increasing thoracic volume lowers pressure inside the lungs below outside atmospheric pressure so air rushes in.",
-        "explanation": "Contraction of the diaphragm causes it to flatten downward, while external intercostal muscles elevate the ribs upward and outward. This expansion increases thoracic volume, creating negative pressure that draws air into the lungs.",
+        "hint": "Ultrafiltration depends on high blood pressure built up inside the glomerulus because the exit vessel is narrower than the entry vessel.",
+        "explanation": "Normally the efferent arteriole is narrower than the afferent arteriole to generate high hydrostatic pressure in the glomerulus. Widening it removes this pressure gradient, halting ultrafiltration.",
         "chapter": "Life Processes",
-        "topic": "Mechanism of Inhalation & Diaphragm",
-        "studyTip": "Contraction of diaphragm (flattens) and intercostal muscles expands chest cavity, lowering lung pressure."
+        "topic": "Ultrafiltration in Nephron",
+        "studyTip": "Afferent (wider) -> Glomerulus -> Efferent (narrower) creates filtration pressure."
       },
       {
         "id": 6,
-        "question": "Which of the following pathways correctly traces deoxygenated blood from the body tissues back to the lungs in the human circulatory system?",
+        "question": "A patient suffers a localized lesion in the cerebellum following a head injury. Which symptom will be most prominent?",
         "options": [
-          "Vena cava -> Right atrium -> Right ventricle -> Pulmonary artery -> Lungs",
-          "Pulmonary vein -> Left atrium -> Left ventricle -> Aorta -> Lungs",
-          "Vena cava -> Left atrium -> Left ventricle -> Pulmonary vein -> Lungs",
-          "Aorta -> Right atrium -> Right ventricle -> Pulmonary artery -> Lungs"
+          "Loss of memory and logical reasoning",
+          "Inability to regulate heart rate and breathing",
+          "Loss of posture, balance, and precision in voluntary movements",
+          "Loss of visual and auditory reflexes"
         ],
-        "correctIndex": 0,
-        "hint": "Remember that the pulmonary artery is the only artery in humans that carries deoxygenated blood.",
-        "explanation": "Deoxygenated blood from systemic capillaries returns through the vena cava into the right atrium, passes into the right ventricle, and is pumped through the pulmonary artery to the lungs for gas exchange.",
-        "chapter": "Life Processes",
-        "topic": "Cardiac Cycle & Pulmonary Circulation",
-        "studyTip": "Deoxygenated blood: Vena Cava -> Right Atrium -> Right Ventricle -> Pulmonary Artery -> Lungs."
+        "correctIndex": 2,
+        "hint": "Separate the functions of the hindbrain components: medulla handles involuntary vitals, while the cerebellum coordinates motor control.",
+        "explanation": "The cerebellum maintains body posture, equilibrium, and coordination of smooth voluntary actions (like walking in a straight line or picking up a pencil).",
+        "chapter": "Control and Coordination",
+        "topic": "Human Brain Regions & Cerebellum",
+        "studyTip": "Cerebrum = thinking/memory; Cerebellum = balance/posture; Medulla = involuntary breathing/heart rate."
       },
       {
         "id": 7,
-        "question": "Why is double circulation advantageous in birds and mammals compared to amphibians and most reptiles?",
+        "question": "When a growing plant tip is illuminated unilaterally from the right side, auxin accumulates on the shaded left side. How does this cause the shoot to bend toward the light?",
         "options": [
-          "It allows mixing of oxygenated and deoxygenated blood to regulate body temperature",
-          "It ensures complete separation of oxygenated and deoxygenated blood, supporting high energy demands for constant body temperature",
-          "It reduces blood pressure in systemic arteries to prevent capillary rupture",
-          "It eliminates the need for haemoglobin in red blood cells"
+          "Auxin inhibits cell division on the left side",
+          "Auxin stimulates faster cell elongation on the shaded left side",
+          "Auxin destroys chlorophyll on the illuminated right side",
+          "Auxin increases turgor pressure equally on both sides"
         ],
         "correctIndex": 1,
-        "hint": "Birds and mammals are warm-blooded (homeothermic) and need efficient oxygen delivery to sustain high metabolic rates.",
-        "explanation": "Birds and mammals are warm-blooded (endothermic) and maintain constant body temperature through high metabolic rates. Complete anatomical separation of oxygenated and deoxygenated blood in a 4-chambered heart prevents mixing and maximises oxygen delivery.",
-        "chapter": "Life Processes",
-        "topic": "Double Circulation in Mammals",
-        "studyTip": "Separating oxygenated and deoxygenated blood ensures high oxygen delivery for warm-blooded thermoregulation."
+        "hint": "Differential growth in phototropism occurs because the shaded side grows longer than the lit side.",
+        "explanation": "Auxin concentration rises on the shaded side, stimulating those cells to elongate faster than cells on the lit side, curving the shoot tip toward light.",
+        "chapter": "Control and Coordination",
+        "topic": "Auxin and Phototropism",
+        "studyTip": "Auxin promotes cell elongation in shoots on the shaded side."
       },
       {
         "id": 8,
-        "question": "Translocation of food (sucrose) in phloem differs from water transport in xylem because phloem transport:",
+        "question": "Which endocrine gland pair works antagonistically to maintain blood calcium homeostasis, and which hormone lowers blood calcium levels?",
         "options": [
-          "Occurs strictly upward from roots to leaves using transpiration pull",
-          "Is a purely passive physical process that requires zero energy (ATP)",
-          "Can occur bidirectionally (upward and downward) and requires energy (ATP) for loading and unloading",
-          "Takes place through dead lignified vessels and tracheids"
+          "Thyroid and Parathyroid; Calcitonin",
+          "Pancreas and Adrenal; Glucagon",
+          "Pituitary and Thyroid; Thyroxine",
+          "Parathyroid and Adrenal; Parathormone"
         ],
-        "correctIndex": 2,
-        "hint": "For example, sugars move from leaves to roots/storage organs, and in spring from storage organs to growing buds.",
-        "explanation": "Phloem translocation is an active physiological process that transports photosynthates bidirectionally to where they are needed (sinks), utilizing ATP to generate osmotic pressure gradients in living sieve tubes.",
-        "chapter": "Life Processes",
-        "topic": "Phloem Translocation (Active Transport)",
-        "studyTip": "Sucrose translocation in phloem requires ATP energy, unlike passive transpiration pull in xylem."
+        "correctIndex": 0,
+        "hint": "While parathormone increases blood calcium by bone resorption, a hormone secreted by the thyroid gland does the exact opposite.",
+        "explanation": "Thyroid-secreted calcitonin lowers blood calcium by promoting calcium deposition in bones, opposing parathyroid hormone (parathormone).",
+        "chapter": "Control and Coordination",
+        "topic": "Endocrine Glands & Calcium Homeostasis",
+        "studyTip": "Pair antagonistic hormones: Insulin/Glucagon (glucose) and Calcitonin/Parathormone (calcium)."
       },
       {
         "id": 9,
-        "question": "In a human nephron, glucose and amino acids are present in the glomerular filtrate inside Bowman's capsule, yet a healthy person's urine contains virtually none of them. Which process accounts for this?",
+        "question": "A farmer treats a genetically dwarf pea plant (tt) with gibberellins, causing it to grow as tall as a purebred tall plant (TT). If this treated plant is self-pollinated, what will be the phenotype of the F1 progeny?",
         "options": [
-          "Ultrafiltration in the glomerulus",
-          "Selective reabsorption along the renal tubule",
-          "Tubular secretion into the collecting duct",
-          "Osmoregulation in the urinary bladder"
+          "100% tall plants",
+          "75% tall and 25% dwarf plants",
+          "100% dwarf plants",
+          "50% tall and 50% dwarf plants"
         ],
-        "correctIndex": 1,
-        "hint": "Useful substances like glucose, amino acids, salts, and major water volume are reabsorbed back into surrounding blood capillaries as filtrate flows through the tubule.",
-        "explanation": "Glomerular ultrafiltration is non-selective based on molecular size. Essential solutes such as glucose, amino acids, and vital electrolytes are subsequently 100% selectively reabsorbed into the peritubular capillaries along the convoluted tubules.",
-        "chapter": "Life Processes",
-        "topic": "Selective Reabsorption in Nephron",
-        "studyTip": "Glucose and amino acids are completely reabsorbed in proximal convoluted tubule (PCT) by active transport."
+        "correctIndex": 2,
+        "hint": "Phytohormones alter the physical appearance (phenotype) of an organism, not its underlying DNA sequence (genotype).",
+        "explanation": "Gibberellin only induces temporary stem elongation without changing the plant's tt genotype. Selfing tt × tt produces 100% tt (dwarf) offspring.",
+        "chapter": "Heredity and Evolution",
+        "topic": "Acquired Traits vs Inherited Genotype",
+        "studyTip": "Hormonal or environmental modifications do not alter germ cell DNA and are not inherited."
       },
       {
         "id": 10,
-        "question": "A person accidentally touches a hot iron and pulls their hand back before consciously feeling the pain. Which statement about this reflex arc is true?",
+        "question": "In a flowering plant, the chromosome number in a root tip cell is 24. What will be the chromosome numbers in the synergid cell, zygote, and primary endosperm nucleus (PEN) respectively?",
         "options": [
-          "The impulse travels to the cerebrum first, which sends a motor command down the spinal cord",
-          "The reflex arc is completed via the spinal cord to achieve a rapid response without waiting for conscious brain processing",
-          "Sensory neurons directly convert into motor neurons at the neuromuscular junction",
-          "Involuntary actions like heartbeat and vomiting are controlled solely by reflex arcs in the spinal cord"
+          "12, 24, 36",
+          "24, 24, 36",
+          "12, 12, 24",
+          "12, 24, 24"
         ],
-        "correctIndex": 1,
-        "hint": "Spinal reflexes bypass slow conscious cortical processing for quick protection; information still reaches the brain afterward so you feel pain.",
-        "explanation": "A reflex arc completes its neural circuit in the spinal cord, activating motor neurons to withdraw the hand instantly to prevent tissue damage before signals are consciously integrated by the cerebrum.",
-        "chapter": "Control and Coordination",
-        "topic": "Reflex Arc Pathway",
-        "studyTip": "Reflex arc: Receptor -> Sensory Neuron -> Spinal Cord (Relay Neuron) -> Motor Neuron -> Effector muscle."
+        "correctIndex": 0,
+        "hint": "Root cells are diploid (2n); synergids are haploid (n), zygotes are diploid (2n), and angiosperm endosperm is triploid (3n) due to triple fusion.",
+        "explanation": "With 2n = 24, n = 12. Synergid is haploid (n = 12), zygote is diploid (2n = 24), and primary endosperm nucleus (formed by triple fusion) is triploid (3n = 36).",
+        "chapter": "How do Organisms Reproduce?",
+        "topic": "Ploidy in Double Fertilization",
+        "studyTip": "Remember ploidy levels in angiosperms: gamete/synergid = n, zygote/root = 2n, PEN = 3n."
       },
       {
         "id": 11,
-        "question": "Which part of the human brain is primarily responsible for maintaining posture and balance during walking or riding a bicycle, and which part controls involuntary actions like blood pressure and salivation?",
+        "question": "Which contraceptive method prevents pregnancy by altering the hormonal balance to inhibit ovulation, rather than creating a physical barrier or inducing local inflammation?",
         "options": [
-          "Cerebrum; Hypothalamus",
-          "Cerebellum; Medulla (hindbrain)",
-          "Pons; Cerebrum",
-          "Medulla; Cerebellum"
+          "Copper-T (IUCD)",
+          "Diaphragm",
+          "Combined oral contraceptive pills",
+          "Tubectomy"
         ],
-        "correctIndex": 1,
-        "hint": "Both the cerebellum and medulla belong to the hindbrain; precision of voluntary movements and balance belong to the cerebellum.",
-        "explanation": "The cerebellum (hindbrain) coordinates motor precision, equilibrium, and posture. The medulla oblongata (hindbrain) regulates autonomic involuntary reflexes including blood pressure, peristalsis, and salivation.",
-        "chapter": "Control and Coordination",
-        "topic": "Brain Functions & Cerebellum",
-        "studyTip": "Cerebellum in hindbrain coordinates voluntary muscle movement, balance, and body posture."
+        "correctIndex": 2,
+        "hint": "Copper-T releases copper ions that suppress sperm motility; look for the synthetic estrogen-progesterone preparation.",
+        "explanation": "Oral contraceptive pills change the body's hormonal balance so eggs are not released from the ovary (preventing ovulation).",
+        "chapter": "How do Organisms Reproduce?",
+        "topic": "Methods of Contraception",
+        "studyTip": "Differentiate barrier (condom/diaphragm), chemical/hormonal (pills), IUCD (Copper-T), and surgical (vasectomy/tubectomy)."
       },
       {
         "id": 12,
-        "question": "A potted plant kept near a window bends towards the sunlight. Which phytohormone mechanism explains this phototropic curvature?",
+        "question": "A man with blood group A (whose father had blood group O) marries a woman with blood group B (whose mother had blood group O). What is the probability that their first child will have blood group O?",
         "options": [
-          "Auxin accumulates on the shaded side, stimulating faster cell elongation there than on the illuminated side",
-          "Auxin accumulates on the illuminated side, inhibiting cell division and bending the stem towards light",
-          "Gibberellins inhibit growth on the shaded side while cytokinins promote bending",
-          "Abscisic acid causes wilting on the sunny side so the shoot leans towards light"
+          "0%",
+          "25%",
+          "50%",
+          "75%"
         ],
-        "correctIndex": 0,
-        "hint": "Faster elongation on the shady side pushes the growing shoot tip to curve toward the light source.",
-        "explanation": "Auxin synthesised at shoot tips migrates toward the shaded side of the stem. Higher auxin concentration stimulates greater cell elongation on the shaded side, curving the shoot toward unilateral light.",
-        "chapter": "Control and Coordination",
-        "topic": "Plant Hormones (Auxin & Phototropism)",
-        "studyTip": "Auxin diffuses to shaded side of shoot, stimulating faster cell elongation and bending shoot toward light."
+        "correctIndex": 1,
+        "hint": "Both parents must be heterozygous (I^A i and I^B i) because each inherited a recessive i allele from a type O parent.",
+        "explanation": "Crossing I^A i × I^B i yields four equally likely genotypes: I^A I^B (AB), I^A i (A), I^B i (B), and ii (O). Thus probability of blood group O is 1/4 = 25%.",
+        "chapter": "Heredity and Evolution",
+        "topic": "ABO Blood Group Inheritance",
+        "studyTip": "When a blood group A or B parent has a group O parent, their genotype is guaranteed to be heterozygous (I^A i or I^B i)."
       },
       {
         "id": 13,
-        "question": "A patient exhibits elevated blood glucose levels after meals, excessive thirst, and frequent urination, while another patient shows enlargement of the neck region due to insufficient iodine intake. Identify the glands and hormones involved respectively:",
+        "question": "In Mendel's dihybrid cross between round yellow (RRYY) and wrinkled green (rryy) pea plants, how many plants out of 320 F2 progeny are expected to show recombinant phenotypes (round green or wrinkled yellow)?",
         "options": [
-          "Pancreas (insulin); Thyroid gland (thyroxine)",
-          "Adrenal gland (adrenaline); Pituitary gland (growth hormone)",
-          "Thyroid gland (insulin); Pancreas (thyroxine)",
-          "Pancreas (glucagon); Parathyroid gland (adrenaline)"
+          "60",
+          "120",
+          "180",
+          "200"
         ],
-        "correctIndex": 0,
-        "hint": "Insulin lowers blood glucose; iodine is essential for the thyroid gland to synthesize thyroxine.",
-        "explanation": "Insulin from pancreatic beta cells facilitates glucose uptake by tissues; deficiency causes diabetes mellitus. Iodine is an essential constituent of thyroxine from the thyroid gland; iodine deficiency leads to goitre.",
-        "chapter": "Control and Coordination",
-        "topic": "Endocrine Glands & Insulin",
-        "studyTip": "Insulin secreted by beta-cells of pancreas regulates blood glucose; deficiency leads to diabetes mellitus."
+        "correctIndex": 1,
+        "hint": "In a 9 : 3 : 3 : 1 phenotypic ratio, the two middle groups (3 + 3 = 6 out of 16) represent the non-parental recombinant combinations.",
+        "explanation": "Recombinants account for (3 + 3) / 16 = 6 / 16 of the F2 progeny. Out of 320 plants: (6 / 16) × 320 = 120 plants.",
+        "chapter": "Heredity and Evolution",
+        "topic": "Dihybrid Cross Ratios",
+        "studyTip": "In a 9:3:3:1 F2 cross, 9/16 and 1/16 are parental phenotypes while 6/16 are recombinants."
       },
       {
         "id": 14,
-        "question": "Why is sexual reproduction considered evolutionarily more advantageous than asexual reproduction, despite being slower and requiring more energy?",
+        "question": "Which biological phenomenon best explains why the human appendix and the wings of an ostrich are classified together in evolutionary biology?",
         "options": [
-          "It produces genetically identical offspring that are adapted to every environment",
-          "It generates variations through combining DNA from two parents, increasing chances of survival when environments change",
-          "It prevents any mutations from occurring in gametes",
-          "It eliminates the need for fertilization or gamete formation"
+          "Both are analogous organs showing convergent evolution",
+          "Both are vestigial organs indicating descent from ancestors where they were functional",
+          "Both are homologous organs adapted for identical functions",
+          "Both arose due to sudden somatic mutations"
         ],
         "correctIndex": 1,
-        "hint": "DNA copying is never 100% error-free, and sexual mixing creates diverse traits; if a sudden environmental shift wipes out one variant, another may survive.",
-        "explanation": "Combining genetic information from two individuals during sexual reproduction introduces new combinations of alleles. Genetic diversity equips populations with phenotypic resilience against changing ecological niches and pathogens.",
-        "chapter": "How do Organisms Reproduce?",
-        "topic": "Advantages of Sexual Reproduction",
-        "studyTip": "Sexual reproduction combines genetic material from two parents, creating variations essential for natural selection."
+        "hint": "These structures are reduced, non-functional remnants of organs that performed vital roles in ancestral species.",
+        "explanation": "Vestigial organs are degenerated remnants of structures that were functional in ancestral organisms, providing evidence of common evolutionary descent.",
+        "chapter": "Heredity and Evolution",
+        "topic": "Evidences of Evolution (Vestigial Organs)",
+        "studyTip": "Homologous = same origin/different function; Analogous = different origin/same function; Vestigial = reduced ancestral remnants."
       },
       {
         "id": 15,
-        "question": "Planaria (flatworm) cut into several pieces can regenerate a complete organism from each piece, whereas humans cannot regenerate a severed limb. What does this illustrate?",
+        "question": "In a terrestrial food chain consisting of Grass → Grasshopper → Frog → Snake → Hawk, if 20,000 J of solar energy falls on the grass, approximately how much energy will be available to the snake?",
         "options": [
-          "Regeneration is identical to normal reproduction in all multicellular animals",
-          "In complex multicellular organisms, specialized cells form tissues and organs, so regeneration is restricted rather than serving as a normal mode of reproduction",
-          "Planaria lack specialized cells and exist only as single-celled organisms",
-          "Humans have no stem cells anywhere in the body"
+          "200 J",
+          "20 J",
+          "0.2 J",
+          "0.02 J"
         ],
-        "correctIndex": 1,
-        "hint": "Regeneration is carried out by specialized cells, and most organisms do not rely on being cut up to reproduce.",
-        "explanation": "Simple organisms like Planaria possess totipotent/pluripotent reserve stem cells (neoblasts) distributed throughout the parenchyma. Highly differentiated organ systems in mammals prevent whole-limb morphogenesis upon injury.",
-        "chapter": "How do Organisms Reproduce?",
-        "topic": "Regeneration in Planaria",
-        "studyTip": "Planaria regenerates from fragments through specialized proliferating cells (regeneration is not reproduction)."
+        "correctIndex": 2,
+        "hint": "Plants capture only 1% of incident solar energy as chemical energy, and each subsequent trophic level transfers only 10% of that energy.",
+        "explanation": "Grass captures 1% of 20,000 J = 200 J. Grasshopper gets 10% = 20 J. Frog gets 10% = 2 J. Snake gets 10% = 0.2 J.",
+        "chapter": "Our Environment",
+        "topic": "1% Solar Capture & 10% Energy Law",
+        "studyTip": "Always apply 1% for sunlight-to-plant capture first, then apply the 10% rule between consumer trophic levels."
       },
       {
         "id": 16,
-        "question": "In a flowering plant, after pollination and fertilization occur, which sequence correctly matches the post-fertilization fates of floral parts?",
+        "question": "Why does biological magnification of non-biodegradable pesticides like DDT reach maximum toxicity in tertiary consumers rather than primary producers?",
         "options": [
-          "Ovary -> Seed; Ovule -> Fruit; Zygote -> Endosperm",
-          "Ovary -> Fruit; Ovule -> Seed; Zygote -> Embryo",
-          "Petals and sepals -> Seed; Ovary wall -> Cotyledon",
-          "Stigma -> Fruit; Style -> Seed coat"
+          "Tertiary consumers have faster metabolic rates that synthesize DDT",
+          "DDT is fat-soluble, cannot be excreted, and accumulates across successive trophic levels",
+          "Producers actively pump DDT out of their roots into herbivores",
+          "Decomposers convert DDT into more toxic forms only at the top of the food chain"
         ],
         "correctIndex": 1,
-        "hint": "Meanwhile, petals, sepals, stamens, style, and stigma usually shrivel and fall off after fertilization.",
-        "explanation": "Post-fertilization: The fertilized ovule matures into a seed containing the embryo (from the diploid zygote), while the surrounding ovary ripens into the fruit pericarp.",
-        "chapter": "How do Organisms Reproduce?",
-        "topic": "Post-Fertilization Changes in Flower",
-        "studyTip": "After fertilization: Ovule develops into seed, and ovary ripens into fruit; petals and sepals fall off."
+        "hint": "Persistent organic pollutants are neither metabolized nor excreted, so the total burden from many prey organisms concentrates in a single predator.",
+        "explanation": "Non-biodegradable chemicals enter the food chain through soil/water, resist breakdown or excretion, and build up in progressively higher concentrations at each higher trophic level.",
+        "chapter": "Our Environment",
+        "topic": "Biological Magnification",
+        "studyTip": "Non-biodegradable substances persist and concentrate upward along the food chain."
       },
       {
         "id": 17,
-        "question": "In human reproduction, where does fertilization of the ovum by a sperm normally take place, and where does the developing embryo implant and grow?",
+        "question": "Stratospheric ozone depletion is primarily driven by chlorofluorocarbons (CFCs). Which specific atom released from CFCs by UV radiation catalyzes the breakdown of ozone (O₃) into molecular oxygen (O₂)?",
         "options": [
-          "Fertilization in uterus; implantation in fallopian tube (oviduct)",
-          "Fertilization in fallopian tube (oviduct); implantation in lining of uterus",
-          "Fertilization in ovary; implantation in cervix",
-          "Fertilization in vagina; implantation in uterus"
+          "Fluorine atom",
+          "Carbon atom",
+          "Chlorine free radical",
+          "Hydrogen ion"
         ],
-        "correctIndex": 1,
-        "hint": "The placenta forms in the uterine wall to exchange nutrients, oxygen, and waste between maternal and embryonic blood.",
-        "explanation": "Fertilization occurs in the fallopian tube (oviduct). The blastocyst descends and implants into the vascularized endometrium of the uterus, where embryonic and fetal development occurs.",
-        "chapter": "How do Organisms Reproduce?",
-        "topic": "Human Fertilization Site",
-        "studyTip": "Fertilization normally occurs in the ampulla of the fallopian tube (oviduct)."
+        "correctIndex": 2,
+        "hint": "UV rays break the weaker carbon-chlorine bond in CFCs, releasing a reactive radical that destroys thousands of O₃ molecules.",
+        "explanation": "High-energy UV radiation splits CFCs to release active chlorine free radicals (Cl•), which catalytically convert ozone (O₃) into O₂.",
+        "chapter": "Our Environment",
+        "topic": "Ozone Layer Depletion Mechanism",
+        "studyTip": "Chlorine radicals released by UV from CFCs act as catalysts destroying ozone."
       },
       {
         "id": 18,
-        "question": "Which contraceptive method prevents pregnancy AND also helps reduce the risk of sexually transmitted infections (STIs)?",
+        "question": "During vigorous sprinting, muscle cells switch partially to anaerobic respiration. What is the exact biochemical pathway and end-product formed in human skeletal muscles?",
         "options": [
-          "Copper-T (IUCD)",
-          "Oral contraceptive pills",
-          "Condom (barrier method)",
-          "Surgical tubectomy / vasectomy"
+          "Pyruvate → Ethanol + CO₂ + Energy (in mitochondria)",
+          "Pyruvate → Lactic acid + Energy (in cytoplasm)",
+          "Glucose → Lactic acid + CO₂ + Energy (in cytoplasm)",
+          "Pyruvate → Acetic acid + Energy (in mitochondria)"
         ],
-        "correctIndex": 2,
-        "hint": "Hormonal pills and Copper-T do not block pathogens that transmit STIs, and surgical methods do not protect against STIs either.",
-        "explanation": "Condoms act as physical barrier contraceptives that prevent mucosal contact and exchange of genital secretions, offering dual protection against both pregnancy and sexually transmitted infections.",
-        "chapter": "How do Organisms Reproduce?",
-        "topic": "Barrier Contraception & STI Prevention",
-        "studyTip": "Condoms provide physical barrier preventing sperm entry AND protecting against sexually transmitted infections."
+        "correctIndex": 1,
+        "hint": "Unlike yeast fermentation, muscle fatigue involves a 3-carbon organic acid produced without releasing carbon dioxide.",
+        "explanation": "In lack of oxygen in human muscle cells, 3-carbon pyruvate is converted into 3-carbon lactic acid and energy in the cytoplasm (no CO₂ is produced).",
+        "chapter": "Life Processes",
+        "topic": "Breakdown of Glucose Pathways",
+        "studyTip": "Distinguish yeast anaerobic respiration (ethanol + CO₂) from muscle anaerobic respiration (lactic acid only)."
       },
       {
         "id": 19,
-        "question": "In a monohybrid cross between a pure tall pea plant (TT) and a pure dwarf pea plant (tt), all F1 plants are tall (Tt). When F1 plants are self-pollinated, what is the phenotypic ratio and genotypic ratio in the F2 generation respectively?",
+        "question": "Which feature of the human small intestine maximizes the surface area for nutrient absorption while simultaneously ensuring rapid transport into the bloodstream?",
         "options": [
-          "Phenotypic: 3 : 1; Genotypic: 1 : 2 : 1",
-          "Phenotypic: 1 : 2 : 1; Genotypic: 3 : 1",
-          "Phenotypic: 9 : 3 : 3 : 1; Genotypic: 1 : 2 : 1",
-          "Phenotypic: 1 : 1; Genotypic: 1 : 1"
+          "Thick muscular walls lined with keratinized epithelium",
+          "Villi supplied with a rich network of blood capillaries and a central lacteal",
+          "Presence of goblet cells secreting hydrochloric acid",
+          "Ciliated columnar epithelium beating toward the colon"
         ],
-        "correctIndex": 0,
-        "hint": "In F2, the genotypes are 1 TT : 2 Tt : 1 tt, giving 3 tall (TT and Tt) to 1 dwarf (tt).",
-        "explanation": "Self-fertilizing heterozygous F1 (Tt) gives genotypic ratio 1 TT : 2 Tt : 1 tt. Because allele T is completely dominant over t, TT and Tt both display the tall phenotype, producing a 3 tall : 1 dwarf phenotypic ratio.",
-        "chapter": "Heredity and Evolution",
-        "topic": "Monohybrid Cross Phenotypic Ratio",
-        "studyTip": "Mendel's monohybrid F2 generation yields 3:1 phenotypic ratio (3 tall : 1 dwarf) and 1:2:1 genotypic ratio."
+        "correctIndex": 1,
+        "hint": "Finger-like projections house both blood vessels (for sugars/amino acids) and lymph vessels (for fatty acids/glycerol).",
+        "explanation": "Millions of finger-like villi greatly expand surface area and contain dense blood capillaries plus lacteals to transport absorbed nutrients rapidly.",
+        "chapter": "Life Processes",
+        "topic": "Absorption in Small Intestine",
+        "studyTip": "Villi = surface area + blood capillaries (sugars/amino acids) + lacteals (fats)."
       },
       {
         "id": 20,
-        "question": "In a dihybrid cross between pea plants with round yellow seeds (RRYY) and wrinkled green seeds (rryy), what fraction of the F2 progeny will show the new recombinant combination of traits (round green OR wrinkled yellow)?",
+        "question": "In plants, translocation of sucrose through the phloem requires energy in the form of ATP. How does loading sucrose into sieve tubes drive mass flow?",
         "options": [
-          "9 / 16",
-          "6 / 16",
-          "10 / 16",
-          "1 / 16"
+          "It decreases osmotic pressure, forcing water out of the phloem",
+          "It increases osmotic pressure, causing water from adjacent xylem to enter by osmosis",
+          "It creates negative tension that pulls sucrose upward by adhesion",
+          "It stimulates root pressure exclusively during nighttime"
         ],
         "correctIndex": 1,
-        "hint": "Out of 16 combinations, 9 are round yellow and 1 is wrinkled green (parental types), leaving 3 round green + 3 wrinkled yellow = 6 recombinant types.",
-        "explanation": "The dihybrid F2 phenotypic ratio is 9 (round yellow) : 3 (round green) : 3 (wrinkled yellow) : 1 (wrinkled green). The recombinant (non-parental) types are round green (3/16) and wrinkled yellow (3/16), totalling 6 / 16.",
-        "chapter": "Heredity and Evolution",
-        "topic": "Dihybrid Cross & Independent Assortment",
-        "studyTip": "Dihybrid F2 cross yields 9:3:3:1 phenotypic ratio, demonstrating independent assortment of traits."
+        "hint": "High solute concentration in the sieve tube draws water in from the xylem, creating a high turgor pressure gradient toward sink tissues.",
+        "explanation": "Active loading of sucrose using ATP increases osmotic pressure in phloem sieve tubes, drawing water from nearby xylem vessels by osmosis and pushing sap toward lower-pressure sink organs.",
+        "chapter": "Life Processes",
+        "topic": "Phloem Translocation Mechanism",
+        "studyTip": "Sucrose loading raises osmotic pressure -> water enters from xylem -> turgor pressure drives flow."
       },
       {
         "id": 21,
-        "question": "How is the biological sex of a human child determined at fertilization?",
+        "question": "Which sequence accurately traces the pathway of a reflex arc when a person accidentally touches a hot iron?",
         "options": [
-          "By the mother's egg, which can carry either an X or a Y chromosome",
-          "By the father's sperm, which carries either an X or a Y chromosome, fusing with an X-bearing egg from the mother",
-          "By temperature during embryonic development inside the uterus",
-          "By the mother's diet and hormone levels during the first trimester"
+          "Receptor → Motor neuron → Brain → Sensory neuron → Effector",
+          "Receptor → Sensory neuron → Relay neuron (Spinal cord) → Motor neuron → Effector",
+          "Effector → Sensory neuron → Spinal cord → Motor neuron → Receptor",
+          "Receptor → Relay neuron → Sensory neuron → Motor neuron → Effector"
         ],
         "correctIndex": 1,
-        "hint": "All normal human ova contain an X chromosome (XX in females), whereas sperms carry either X or Y (XY in males).",
-        "explanation": "Human females produce eggs containing solely X chromosomes (homogametic). Males produce 50% X-bearing and 50% Y-bearing sperms (heterogametic). Conception with an X sperm produces a female (XX); with a Y sperm produces a male (XY).",
-        "chapter": "Heredity and Evolution",
-        "topic": "Sex Determination in Humans",
-        "studyTip": "Father's sperm determines child's sex: X-carrying sperm produces girl (XX), Y-carrying sperm produces boy (XY)."
+        "hint": "Afferent neurons carry impulses from skin receptors to the central nervous system, while efferent neurons carry commands to muscles.",
+        "explanation": "Pain/heat receptors detect the stimulus -> sensory neuron relays impulse to spinal cord relay neuron -> motor neuron signals effector muscle to pull back.",
+        "chapter": "Control and Coordination",
+        "topic": "Reflex Arc Pathway",
+        "studyTip": "Trace the order: Receptor -> Sensory -> Spinal Cord (Relay) -> Motor -> Effector."
       },
       {
         "id": 22,
-        "question": "In a terrestrial food chain consisting of Grass -> Grasshopper -> Frog -> Snake -> Hawk, if 10,000 J of energy is available at the producer (grass) level, how much energy is transferred to the snake according to the 10% law?",
+        "question": "A seed is planted upside down in the soil. After germination, the radicle bends downward while the plumule curves upward. Which two tropic responses are simultaneously demonstrated here?",
         "options": [
-          "100 J",
-          "10 J",
-          "1 J",
-          "1,000 J"
+          "Positive phototropism of root and negative phototropism of shoot",
+          "Positive geotropism of root and negative geotropism of shoot",
+          "Positive hydrotropism of shoot and negative geotropism of root",
+          "Positive chemotropism of root and thigmotropism of shoot"
         ],
         "correctIndex": 1,
-        "hint": "Grass (10,000 J) -> Grasshopper (1,000 J) -> Frog (100 J) -> Snake (10 J).",
-        "explanation": "Applying Lindeman's 10% ecological efficiency: Grass (10,000 J) -> Grasshopper (1,000 J) -> Frog (100 J) -> Snake (10 J) -> Hawk (1 J).",
-        "chapter": "Our Environment",
-        "topic": "10 Percent Energy Transfer Law",
-        "studyTip": "Only about 10% of energy is transferred to next trophic level; 90% is lost as heat and metabolic processes."
+        "hint": "In complete darkness underground, gravity is the primary directional stimulus governing root and shoot orientation.",
+        "explanation": "The radicle (root) grows toward gravity (positive geotropism), while the plumule (shoot) grows away from gravity (negative geotropism).",
+        "chapter": "Control and Coordination",
+        "topic": "Geotropism in Plant Growth",
+        "studyTip": "Roots are positively geotropic; shoots are negatively geotropic."
       },
       {
         "id": 23,
-        "question": "Why do food chains generally consist of only three to four trophic levels?",
+        "question": "Which statement correctly distinguishes binary fission in Leishmania from binary fission in Amoeba?",
         "options": [
-          "Decomposers stop working after four steps in an ecosystem",
-          "Because only about 10% of energy passes to the next trophic level, so very little usable energy remains after three or four steps to support higher levels",
-          "Herbivores cannot survive in ecosystems with more than four species",
-          "Sunlight is absorbed completely by secondary consumers"
+          "Leishmania divides along any plane, whereas Amoeba divides only longitudinally",
+          "Leishmania undergoes longitudinal binary fission due to its whip-like flagellum, whereas Amoeba divides in any plane",
+          "Leishmania forms a cyst during division, whereas Amoeba undergoes multiple fission exclusively",
+          "Leishmania divides by budding, whereas Amoeba divides by fragmentation"
         ],
         "correctIndex": 1,
-        "hint": "Most energy is lost as heat/metabolic activity at each step, limiting chain length.",
-        "explanation": "With roughly 90% of energy lost as heat and metabolic maintenance at each trophic transfer, available biomass and energy diminish drastically. Beyond four or five levels, remaining energy is insufficient to support viable carnivore populations.",
-        "chapter": "Our Environment",
-        "topic": "Length of Food Chains",
-        "studyTip": "Due to drastic 10% energy loss at each step, insufficient energy remains to support organisms beyond 4-5 trophic levels."
+        "hint": "Leishmania (the causative agent of kala-azar) has a specific body organization with a flagellum at one end, restricting its plane of division.",
+        "explanation": "Because Leishmania has a whip-like structure at one end, binary fission occurs in a definite longitudinal plane, unlike irregular Amoeba which splits in any plane.",
+        "chapter": "How do Organisms Reproduce?",
+        "topic": "Modes of Binary Fission",
+        "studyTip": "Amoeba = any plane; Leishmania = definite longitudinal orientation."
       },
       {
         "id": 24,
-        "question": "Which phenomenon explains why top-level carnivores (such as humans or birds of prey) often accumulate the highest concentration of non-biodegradable pesticides like DDT in their tissues?",
+        "question": "In human females, if the ovum is not fertilized by a sperm within 24 hours of ovulation, what happens to the thick, spongy lining of the uterus?",
         "options": [
-          "Eutrophication",
-          "Biomagnification",
-          "Decomposition",
-          "Ozone depletion"
+          "It persists permanently to nourish the next ovum",
+          "It is reabsorbed completely into the ovarian wall",
+          "It breaks down and is expelled through the vagina as blood and mucus",
+          "It transforms into the placenta"
         ],
-        "correctIndex": 1,
-        "hint": "Persistent chemicals are not metabolized or excreted easily and become progressively more concentrated at higher trophic levels.",
-        "explanation": "Biomagnification is the progressive accumulation and magnification of persistent lipophilic toxins (e.g. DDT) across trophic levels as biomass is consumed, resulting in peak concentrations in apex predators.",
-        "chapter": "Our Environment",
-        "topic": "Biological Biomagnification",
-        "studyTip": "Non-biodegradable toxins (like pesticides/DDT) accumulate in increasing concentrations at higher trophic levels."
+        "correctIndex": 2,
+        "hint": "Falling progesterone levels cause the endometrium to shed during menstruation.",
+        "explanation": "Without fertilization, the thick uterine lining prepared to nourish an embryo is no longer needed, so it slowly breaks down and exits through the vagina as blood and mucus.",
+        "chapter": "How do Organisms Reproduce?",
+        "topic": "Menstruation & Unfertilized Ovum",
+        "studyTip": "Understand the two fates of the uterine lining: implantation if fertilized vs shedding (menstruation) if unfertilized."
       },
       {
         "id": 25,
-        "question": "Consider the following two statements:\nAssertion (A): Ozone (O3) in the upper atmosphere shields Earth's surface from harmful ultraviolet (UV) radiation, while ozone at ground level is a pollutant.\nReason (R): UV radiation can cause skin cancer in humans, and synthetic chemicals like chlorofluorocarbons (CFCs) have been linked to depletion of stratospheric ozone.\nChoose the correct option:",
+        "question": "In humans, why is the statistical probability of a child being male or female always 50% regardless of how many previous children a couple has had?",
         "options": [
-          "Both A and R are true, and R is the correct explanation of A",
-          "Both A and R are true, but R is not the correct explanation of A",
-          "A is true, but R is false",
-          "A is false, but R is true"
+          "The mother produces 50% X-bearing ova and 50% Y-bearing ova",
+          "The father produces equal numbers of X-bearing and Y-bearing sperms, and fertilization is random",
+          "Environmental temperature in the uterus determines sex at the time of implantation",
+          "Female embryos have a higher survival rate than male embryos"
         ],
         "correctIndex": 1,
-        "hint": "Both statements are factually correct, but R explains the harm of UV rays and why CFCs deplete ozone rather than why ozone at ground level is a pollutant.",
-        "explanation": "Both statements are scientifically correct. However, Reason R describes the hazards of UV radiation and CFC depletion, but does not explain why tropospheric ozone acts as a toxic oxidizing smog pollutant. Therefore, both are true but R does not explain A.",
-        "chapter": "Our Environment",
-        "topic": "Ozone Layer Depletion & UV Radiation",
-        "studyTip": "Stratospheric ozone shields Earth from harmful UV rays; chlorofluorocarbons (CFCs) deplete the ozone layer."
+        "hint": "Human females are homogametic (XX), while males are heterogametic (XY), making paternal gamete fusion an independent random event each time.",
+        "explanation": "All ova carry an X chromosome, while 50% of sperms carry X and 50% carry Y. Each fertilization is an independent 50/50 random event.",
+        "chapter": "Heredity and Evolution",
+        "topic": "Sex Determination in Humans",
+        "studyTip": "Father's sperm (X or Y) determines child sex with an independent 50% probability every pregnancy."
       }
     ]
   }
