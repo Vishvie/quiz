@@ -7,7 +7,7 @@
   <!-- Ionicons -->
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=2.5">
 </head>
 <body>
 
@@ -170,26 +170,12 @@
         </div>
 
         <!-- Personalized Chapter & Topic Focus Guidance -->
-        <section class="guidance-card" id="guidanceCard">
-          <div class="guidance-head">
-            <div class="guidance-title-wrap">
-              <ion-icon name="compass-outline" class="guidance-icon"></ion-icon>
-              <div>
-                <h3 class="guidance-title">Where to focus next</h3>
-                <span class="guidance-subtitle">Personalized chapter & topic analysis</span>
-              </div>
-            </div>
-          </div>
+        <section class="guidance-section" id="guidanceCard">
+          <h3 class="guidance-title">Where to focus next</h3>
 
-          <!-- Overall Diagnostic Text -->
-          <div class="guidance-diagnostic" id="guidanceDiagnostic">
-            <!-- Dynamically injected diagnostic advice -->
-          </div>
+          <p class="guidance-diagnostic" id="guidanceDiagnostic"></p>
 
-          <!-- Chapters & Topics List -->
-          <div class="guidance-chapters-list" id="guidanceChaptersList">
-            <!-- Dynamically injected chapter cards with mastery bars & tips -->
-          </div>
+          <div class="guidance-chapters-list" id="guidanceChaptersList"></div>
         </section>
 
         <div class="result-actions">
@@ -244,8 +230,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=2.4"></script>
-  <script type="module" src="firebase.js?v=2.4"></script>
-  <script src="app.js?v=2.4"></script>
+  <script src="data.js?v=2.5"></script>
+  <script type="module" src="firebase.js?v=2.5"></script>
+  <script src="app.js?v=2.5"></script>
 </body>
 </html>

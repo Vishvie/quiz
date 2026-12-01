@@ -566,38 +566,15 @@ body {
 .text-red { color: var(--red) !important; }
 
 /* ==========================================================================
-   Personalized Focus & Study Guidance (Pure White Minimalist)
+   Personalized Focus & Study Guidance (Pure Text & Numbers, Zero Cards/Icons)
    ========================================================================== */
-.guidance-card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 1.1rem;
+.guidance-section {
+  background: transparent;
+  padding: 0.25rem 0 0.75rem;
   margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-}
-
-.guidance-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.guidance-title-wrap {
-  display: flex;
-  align-items: center;
   gap: 0.65rem;
-}
-
-.guidance-icon {
-  font-size: 1.35rem;
-  color: var(--blue);
-  background: var(--blue-bg);
-  padding: 0.45rem;
-  border-radius: 50%;
-  flex-shrink: 0;
 }
 
 .guidance-title {
@@ -607,56 +584,34 @@ body {
   margin: 0;
 }
 
-.guidance-subtitle {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
 .guidance-diagnostic {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1.5;
   color: var(--text-sub);
-  background: #fbfbfd;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem 0.85rem;
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .guidance-chapters-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
 }
 
-.guidance-chapter-card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 0.85rem;
+.guidance-chapter-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  transition: border-color 0.15s ease;
+  gap: 0.4rem;
+  background: transparent;
 }
 
-.guidance-chapter-card.high-priority {
-  border-color: #fecaca;
-  background: #fffafa;
-}
-
-.guidance-chapter-card.medium-priority {
-  border-color: #fed7aa;
-}
-
-.guidance-chapter-card.mastered {
-  border-color: #bbf7d0;
-}
-
-.chapter-card-top {
+.chapter-row-top {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .chapter-name {
@@ -665,104 +620,59 @@ body {
   color: var(--text-main);
 }
 
-.chapter-badge {
-  font-size: 0.68rem;
-  font-weight: 500;
-  padding: 0.2rem 0.45rem;
-  border-radius: 4px;
+.chapter-score-num {
+  font-size: 0.82rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.chapter-badge.red {
-  background: var(--red-bg);
+.chapter-score-num.red {
   color: var(--red);
 }
 
-.chapter-badge.yellow {
-  background: #fef3c7;
-  color: #d97706;
+.chapter-score-num.amber {
+  color: #b45309;
 }
 
-.chapter-badge.green {
-  background: var(--green-bg);
+.chapter-score-num.green {
   color: var(--green);
-}
-
-.chapter-bar-wrap {
-  width: 100%;
-  height: 4px;
-  background: #f4f4f6;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.chapter-bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.3s ease;
-}
-
-.chapter-bar-fill.red {
-  background: var(--red);
-}
-
-.chapter-bar-fill.yellow {
-  background: #f59e0b;
-}
-
-.chapter-bar-fill.green {
-  background: var(--green);
 }
 
 .chapter-topics-wrap {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  margin-top: 0.15rem;
 }
 
 .chapter-topic-item {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.45;
   color: var(--text-sub);
-  padding: 0.45rem 0.6rem;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background: transparent;
+  padding: 0;
 }
 
 .chapter-topic-title {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-bottom: 0.2rem;
 }
 
 .chapter-topic-tip {
   color: var(--text-sub);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  margin-top: 0.1rem;
 }
 
-.mastered-summary-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid var(--border);
+.mastered-summary-line {
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-sub);
 }
 
-.mastered-pill {
-  font-size: 0.72rem;
-  background: var(--green-bg);
-  color: var(--green);
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
+.mastered-summary-label {
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 .result-actions {

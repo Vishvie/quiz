@@ -873,73 +873,44 @@ function renderFocusGuidance(questions, userAnswers, score) {
   DOM.guidanceDiagnostic.innerHTML = diagnosticHtml;
   DOM.guidanceChaptersList.innerHTML = "";
 
-  // Render Chapters Requiring Focus
+  // Render Chapters Requiring Focus (pure text & numbers, no cards/bg/icons)
   if (weakChapters.length) {
     weakChapters.forEach(chap => {
-      let priorityClass = "medium-priority";
-      let badgeClass = "yellow";
-      let badgeText = "Review Needed";
-      let barClass = "yellow";
+      const scoreClass = chap.accuracy < 50 ? "red" : "amber";
+      const row = document.createElement("div");
+      row.className = "guidance-chapter-row";
 
-      if (chap.accuracy < 50) {
-        priorityClass = "high-priority";
-        badgeClass = "red";
-        badgeText = "High Focus";
-        barClass = "red";
-      }
-
-      const card = document.createElement("div");
-      card.className = `guidance-chapter-card ${priorityClass}`;
-
-      // Build topic tips
       const topicsHtml = chap.weakTopics.map(w => `
         <div class="chapter-topic-item">
-          <div class="chapter-topic-title">
-            <ion-icon name="alert-circle-outline" style="color: ${chap.accuracy < 50 ? 'var(--red)' : '#d97706'};"></ion-icon>
-            <span>${escapeHtml(w.topic)}</span>
-          </div>
-          <div class="chapter-topic-tip">
-            💡 ${escapeHtml(w.tip)}
-          </div>
+          <div class="chapter-topic-title">${escapeHtml(w.topic)}</div>
+          <div class="chapter-topic-tip">${escapeHtml(w.tip)}</div>
         </div>
       `).join("");
 
-      card.innerHTML = `
-        <div class="chapter-card-top">
+      row.innerHTML = `
+        <div class="chapter-row-top">
           <span class="chapter-name">${escapeHtml(chap.chapter)}</span>
-          <span class="chapter-badge ${badgeClass}">${badgeText} (${chap.correct}/${chap.total} &bull; ${chap.accuracy}%)</span>
-        </div>
-        <div class="chapter-bar-wrap">
-          <div class="chapter-bar-fill ${barClass}" style="width: ${chap.accuracy}%;"></div>
+          <span class="chapter-score-num ${scoreClass}">${chap.correct}/${chap.total} (${chap.accuracy}%)</span>
         </div>
         <div class="chapter-topics-wrap">
           ${topicsHtml}
         </div>
       `;
 
-      DOM.guidanceChaptersList.appendChild(card);
+      DOM.guidanceChaptersList.appendChild(row);
     });
   }
 
-  // Render Mastered Chapters as clean pills
+  // Render Mastered Chapters as plain text with numbers
   if (masteredChapters.length) {
     const masteredWrap = document.createElement("div");
-    masteredWrap.className = "mastered-summary-pills";
+    masteredWrap.className = "mastered-summary-line";
 
-    const pillsHtml = masteredChapters.map(chap => `
-      <span class="mastered-pill">
-        <ion-icon name="checkmark-circle-outline"></ion-icon>
-        ${escapeHtml(chap.chapter)} (${chap.accuracy}%)
-      </span>
-    `).join("");
+    const itemsText = masteredChapters
+      .map(chap => `${escapeHtml(chap.chapter)} (${chap.correct}/${chap.total}, ${chap.accuracy}%)`)
+      .join(" · ");
 
-    masteredWrap.innerHTML = `
-      <div style="width: 100%; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.2rem;">
-        Mastered chapters:
-      </div>
-      ${pillsHtml}
-    `;
-
+    masteredWrap.innerHTML = `<span class="mastered-summary-label">Strong chapters:</span> ${itemsText}`;
     DOM.guidanceChaptersList.appendChild(masteredWrap);
   }
 }
