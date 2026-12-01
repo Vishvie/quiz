@@ -7,6 +7,7 @@ PORT = 8000
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".data")
 os.makedirs(DATA_DIR, exist_ok=True)
 DATA_FILE = os.path.join(DATA_DIR, "attempts.json")
+CANDIDATES_FILE = os.path.join(DATA_DIR, "candidates.json")
 
 # Migrate old root attempts.json if present
 OLD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attempts.json")
@@ -16,6 +17,23 @@ if os.path.exists(OLD_FILE) and not os.path.exists(DATA_FILE):
         shutil.copyfile(OLD_FILE, DATA_FILE)
     except Exception:
         pass
+
+def build_candidates_tree(attempts):
+    """Group attempts hierarchically: candidates -> name -> days -> day-X -> subjects -> subjectId."""
+    tree = {"candidates": {}}
+    for att in attempts:
+        if not isinstance(att, dict):
+            continue
+        name = str(att.get("candidateName") or "Anonymous").strip() or "Anonymous"
+        day_num = att.get("day") or 1
+        day_key = f"day-{day_num}"
+        subj_key = str(att.get("subjectId") or "general").strip() or "general"
+
+        cand_node = tree["candidates"].setdefault(name, {"candidateName": name, "days": {}})
+        day_node = cand_node["days"].setdefault(day_key, {"day": day_num, "subjects": {}})
+        subj_list = day_node["subjects"].setdefault(subj_key, [])
+        subj_list.append(att)
+    return tree
 
 def load_attempts():
     if not os.path.exists(DATA_FILE):
@@ -30,6 +48,8 @@ def save_attempts(attempts):
     try:
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump(attempts, f, indent=2)
+        with open(CANDIDATES_FILE, "w", encoding="utf-8") as f:
+            json.dump(build_candidates_tree(attempts), f, indent=2)
     except Exception as e:
         print("Error saving attempts:", e)
 
@@ -59,6 +79,15 @@ class QuizServerHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
+        if self.path == "/api/candidates":
+            tree = build_candidates_tree(load_attempts())
+            data = json.dumps(tree).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         super().do_GET()
 
     def do_POST(self):
@@ -68,6 +97,9 @@ class QuizServerHandler(http.server.SimpleHTTPRequestHandler):
             try:
                 new_attempt = json.loads(body.decode("utf-8"))
                 attempts = load_attempts()
+                new_id = new_attempt.get("id")
+                if new_id:
+                    attempts = [a for a in attempts if a.get("id") != new_id]
                 attempts.insert(0, new_attempt)
                 save_attempts(attempts)
                 

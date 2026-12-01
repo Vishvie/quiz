@@ -1,32 +1,7 @@
 // Admin Dashboard Script
 // Mobile-first Candidates List, Daily Improvement Tracker & Week Graph
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { 
-  getFirestore, 
-  collection, 
-  doc, 
-  deleteDoc, 
-  getDocs, 
-  onSnapshot 
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAc2dNWEAwn0FVMwKw-sX3lX4myJm9RkL4",
-  authDomain: "quiz-28585.firebaseapp.com",
-  projectId: "quiz-28585",
-  storageBucket: "quiz-28585.firebasestorage.app",
-  messagingSenderId: "1061981298953",
-  appId: "1:1061981298953:web:080981b3a67a67ca6933d8"
-};
-
-let db = null;
-try {
-  const app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
-} catch (e) {
-  console.warn("Firebase init error in admin dashboard:", e);
-}
+import { QuizFirebase } from "./firebase.js?v=2.4";
 
 // State
 const AdminState = {
@@ -174,18 +149,10 @@ function mergeAttemptsList(primary, secondary) {
 async function fetchAttempts() {
   let cloudAttempts = null;
 
-  // 1. Try Cloud Firestore
-  if (db) {
+  // 1. Try Cloud Firestore (reads both hierarchical candidate logs and flat attempts)
+  if (QuizFirebase && QuizFirebase.isReady) {
     try {
-      const snap = await getDocs(collection(db, "attempts"));
-      cloudAttempts = [];
-      snap.forEach(d => {
-        const data = d.data();
-        if (data) {
-          if (!data.id) data.id = d.id;
-          cloudAttempts.push(data);
-        }
-      });
+      cloudAttempts = await QuizFirebase.fetchAllAttempts();
     } catch (e) {
       console.warn("Firestore fetch error:", e);
       cloudAttempts = null;
@@ -221,17 +188,10 @@ async function fetchAttempts() {
 }
 
 function setupRealtimeListener() {
-  if (!db) return;
+  if (!QuizFirebase || !QuizFirebase.subscribeToAttempts) return;
   try {
-    onSnapshot(collection(db, "attempts"), (snapshot) => {
-      const cloudAttempts = [];
-      snapshot.forEach(docSnap => {
-        const data = docSnap.data();
-        if (data) {
-          if (!data.id) data.id = docSnap.id;
-          cloudAttempts.push(data);
-        }
-      });
+    QuizFirebase.subscribeToAttempts((cloudAttempts) => {
+      if (!Array.isArray(cloudAttempts)) return;
 
       if (cloudAttempts.length === 0 && !AdminState.hasCloudData && AdminState.allAttempts.length > 0) {
         return;
@@ -246,8 +206,6 @@ function setupRealtimeListener() {
         localStorage.setItem("minimal_quiz_attempts", JSON.stringify(AdminState.allAttempts));
       } catch (e) {}
       processData();
-    }, (err) => {
-      console.warn("Admin onSnapshot listener warning:", err);
     });
   } catch (e) {}
 }
@@ -503,7 +461,7 @@ function renderCandidateLogs(candName) {
     if (viewBtn) viewBtn.addEventListener("click", () => openDetailsModal(att));
 
     const delBtn = card.querySelector(".btn-delete-log");
-    if (delBtn) delBtn.addEventListener("click", () => deleteAttempt(att.id, att.candidateName));
+    if (delBtn) delBtn.addEventListener("click", () => deleteAttempt(att));
 
     DOM.candLogsList.appendChild(card);
   });
@@ -669,7 +627,10 @@ function closeWeekGraphModal() {
 }
 
 // Delete Attempt
-async function deleteAttempt(attemptId, candName) {
+async function deleteAttempt(attemptOrId, candName) {
+  const attemptObj = (attemptOrId && typeof attemptOrId === "object") ? attemptOrId : null;
+  const attemptId = attemptObj ? attemptObj.id : attemptOrId;
+
   if (!confirm(`Are you sure you want to delete this test attempt?`)) {
     return;
   }
@@ -678,15 +639,18 @@ async function deleteAttempt(attemptId, candName) {
     AdminState.deletedIds.add(attemptId);
   }
 
-  // 1. Delete from Firestore
-  if (db && attemptId) {
+  // 1. Delete from Firestore (both hierarchical logs & flat attempts)
+  if (QuizFirebase && attemptId) {
     try {
-      await deleteDoc(doc(db, "attempts", attemptId));
-    } catch (e) {
-      console.warn("Firestore deleteDoc error:", e);
-      if (e && (e.code === "permission-denied" || String(e.message || "").includes("permission"))) {
-        alert("Removed locally, but Firestore denied delete permission. Deploy the updated firestore.rules in Firebase Console to allow cloud deletion.");
+      const res = await QuizFirebase.deleteAttempt(attemptObj || attemptId);
+      if (res && !res.ok && res.error) {
+        const err = res.error;
+        if (err && (err.code === "permission-denied" || String(err.message || err).includes("permission"))) {
+          alert("Removed locally, but Firestore denied delete permission. Deploy the updated firestore.rules in Firebase Console to allow cloud deletion.");
+        }
       }
+    } catch (e) {
+      console.warn("Firestore deleteAttempt error:", e);
     }
   }
 

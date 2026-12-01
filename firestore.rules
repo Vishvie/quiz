@@ -35,6 +35,38 @@ service cloud.firestore {
     //   - updatedAt: string or timestamp (optional, <= 50 chars) - Update timestamp
     //   - tests: list (required, <= 50 items) - List of test subject question blocks
     //
+    // Collection: candidates
+    // Document ID: Sanitized candidate name (1-100 chars)
+    // Fields:
+    //   - candidateName: string (required, 1-100 chars) - Name of the candidate
+    //   - updatedAt: string or timestamp (optional, 1-50 chars) - Last activity timestamp
+    //   - lastDay: number (optional, 1-365) - Most recent quiz day number
+    //   - lastSubject: string (optional, 1-100 chars) - Most recent subject title/ID
+    //
+    // Subcollection: candidates/{candidateId}/days
+    // Document ID: Day key (e.g. day-1)
+    // Fields:
+    //   - day: number (required, 1-365) - Quiz day number
+    //   - date: string (optional, 8-15 chars) - Date of quiz attempt
+    //   - updatedAt: string or timestamp (optional, 1-50 chars) - Last activity timestamp
+    //
+    // Subcollection: candidates/{candidateId}/days/{dayId}/subjects
+    // Document ID: Sanitized subjectId (1-50 chars)
+    // Fields:
+    //   - candidateName: string (required, 1-100 chars)
+    //   - subjectId: string (required, 1-50 chars)
+    //   - day: number (required, 1-365)
+    //   - subjectTitle: string (optional, 1-100 chars)
+    //   - latestAttemptId: string (optional, 1-100 chars)
+    //   - updatedAt: string or timestamp (optional, 1-50 chars)
+    //   - Plus optional attempt fields (id, score, totalQuestions, scorePercent,
+    //     correctCount, wrongCount, timestamp, date, timeTakenFormatted,
+    //     timeTakenSeconds, violations, forcedReason, answers)
+    //
+    // Subcollection (and collectionGroup): candidates/{candidateId}/days/{dayId}/subjects/{subjectId}/logs
+    // Document ID: Attempt ID (e.g. att-1796044347050)
+    // Fields: Same schema as `attempts` (validated via isValidAttempt)
+    //
     // ===============================================================
 
     // Default Deny: All collections are denied by default unless explicitly permitted
@@ -87,6 +119,14 @@ service cloud.firestore {
              (data[field] is number &&
               data[field] >= minVal &&
               data[field] <= maxVal);
+    }
+
+    function isValidOptionalDateOrTimestamp(data, field) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= 1 &&
+              data[field].size() <= 50) ||
+             data[field] is timestamp;
     }
 
     // ===============================================================
@@ -145,6 +185,62 @@ service cloud.firestore {
          data.updatedAt is timestamp);
     }
 
+    function isValidCandidateDoc(data) {
+      return hasRequiredFields(['candidateName']) &&
+        hasOnlyAllowedFields(['candidateName', 'updatedAt', 'lastDay', 'lastSubject']) &&
+        data.candidateName is string &&
+        data.candidateName.size() >= 1 &&
+        data.candidateName.size() <= 100 &&
+        isValidOptionalDateOrTimestamp(data, 'updatedAt') &&
+        isValidOptionalNumber(data, 'lastDay', 1, 365) &&
+        isValidOptionalString(data, 'lastSubject', 1, 100);
+    }
+
+    function isValidCandidateDayDoc(data) {
+      return hasRequiredFields(['day']) &&
+        hasOnlyAllowedFields(['day', 'date', 'updatedAt']) &&
+        data.day is number &&
+        data.day >= 1 &&
+        data.day <= 365 &&
+        isValidOptionalString(data, 'date', 8, 15) &&
+        isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
+    function isValidSubjectSummaryDoc(data) {
+      return hasRequiredFields(['candidateName', 'subjectId', 'day']) &&
+        hasOnlyAllowedFields([
+          'id', 'latestAttemptId', 'candidateName', 'subjectId', 'subjectTitle',
+          'score', 'totalQuestions', 'scorePercent', 'correctCount', 'wrongCount',
+          'timestamp', 'date', 'day', 'timeTakenFormatted', 'timeTakenSeconds',
+          'violations', 'forcedReason', 'answers', 'updatedAt'
+        ]) &&
+        data.candidateName is string &&
+        data.candidateName.size() >= 1 &&
+        data.candidateName.size() <= 100 &&
+        data.subjectId is string &&
+        data.subjectId.size() >= 1 &&
+        data.subjectId.size() <= 50 &&
+        data.day is number &&
+        data.day >= 1 &&
+        data.day <= 365 &&
+        isValidOptionalString(data, 'subjectTitle', 1, 100) &&
+        isValidOptionalString(data, 'latestAttemptId', 1, 100) &&
+        isValidOptionalString(data, 'id', 1, 100) &&
+        isValidOptionalNumber(data, 'score', 0, 1000) &&
+        isValidOptionalNumber(data, 'totalQuestions', 1, 1000) &&
+        isValidOptionalNumber(data, 'scorePercent', 0, 100) &&
+        isValidOptionalNumber(data, 'correctCount', 0, 1000) &&
+        isValidOptionalNumber(data, 'wrongCount', 0, 1000) &&
+        isValidOptionalDateOrTimestamp(data, 'timestamp') &&
+        isValidOptionalString(data, 'date', 8, 15) &&
+        isValidOptionalString(data, 'timeTakenFormatted', 1, 20) &&
+        isValidOptionalNumber(data, 'timeTakenSeconds', 0, 86400) &&
+        isValidOptionalNumber(data, 'violations', 0, 1000) &&
+        isValidOptionalString(data, 'forcedReason', 0, 200) &&
+        (!('answers' in data) || (data.answers is list && data.answers.size() <= 100)) &&
+        isValidOptionalDateOrTimestamp(data, 'updatedAt');
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -172,6 +268,40 @@ service cloud.firestore {
                        isValidDailyQuestion(request.resource.data) &&
                        areImmutableFieldsUnchanged(['date']);
       allow delete: if isAdmin();
+    }
+
+    // 3. Candidates Hierarchy Collection
+    // Structured candidate -> day -> subject -> logs storage for quiz attempts.
+    match /candidates/{candidateId} {
+      allow read: if true;
+      allow create, update: if isValidCandidateDoc(request.resource.data);
+      allow delete: if true;
+
+      match /days/{dayId} {
+        allow read: if true;
+        allow create, update: if isValidCandidateDayDoc(request.resource.data);
+        allow delete: if true;
+
+        match /subjects/{subjectId} {
+          allow read: if true;
+          allow create, update: if isValidAttempt(request.resource.data) ||
+                                   isValidSubjectSummaryDoc(request.resource.data);
+          allow delete: if true;
+
+          match /logs/{attemptId} {
+            allow read: if true;
+            allow create: if isValidAttempt(request.resource.data);
+            allow update: if false;
+            allow delete: if true;
+          }
+        }
+      }
+    }
+
+    // 4. Logs Collection Group
+    // Enables collectionGroup(db, "logs") reads across all candidates/days/subjects.
+    match /{path=**}/logs/{attemptId} {
+      allow read: if true;
     }
   }
 }
