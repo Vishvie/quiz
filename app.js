@@ -419,12 +419,21 @@ const DOM = {
 };
 
 // Initialization
+function getLatestUnlockedDay() {
+  let latest = 1;
+  for (let d = 1; d <= 20; d++) {
+    if (isDayUnlocked(d)) latest = d;
+  }
+  return latest;
+}
+
 function init() {
   const savedUser = Storage.getLastUser();
   if (savedUser) {
     DOM.inputUserName.value = savedUser;
   }
 
+  AppState.selectedDay = getLatestUnlockedDay();
   DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
   initDrawer();
 
@@ -554,7 +563,11 @@ function selectSubject(subjectId) {
   }
 
   let testData = null;
-  if (window.dailyTests && Array.isArray(window.dailyTests)) {
+  const dayKey = String(AppState.selectedDay);
+  if (typeof TESTS_BY_DAY !== "undefined" && TESTS_BY_DAY && Array.isArray(TESTS_BY_DAY[dayKey])) {
+    testData = TESTS_BY_DAY[dayKey].find(t => t.id === subjectId);
+  }
+  if ((!testData || !testData.questions || !testData.questions.length) && window.dailyTests && Array.isArray(window.dailyTests)) {
     testData = window.dailyTests.find(t => t.id === subjectId);
   }
   if (!testData || !testData.questions || !testData.questions.length) {
