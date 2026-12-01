@@ -93,6 +93,7 @@ const AppState = {
   currentAttemptData: null,
   currentScreen: "subjects",
   previousScreen: "subjects",
+  reviewReturnScreen: "subjects",
   selectedDay: 1,
   isFinishing: false,
   hasFinished: false
@@ -466,6 +467,9 @@ function init() {
 
 // Navigation Router between Full Screens
 function showScreen(screenId) {
+  if (screenId === "result" && !AppState.currentAttemptData) {
+    screenId = "subjects";
+  }
   if (AppState.currentScreen !== screenId) {
     AppState.previousScreen = AppState.currentScreen;
     AppState.currentScreen = screenId;
@@ -1177,11 +1181,29 @@ function openReview(targetAttempt = null) {
   const att = targetAttempt || AppState.currentAttemptData;
   if (!att) return;
 
-  DOM.reviewTitle.textContent = `${att.subjectTitle} - Review`;
-  DOM.reviewMetaSub.textContent = `Candidate: ${att.candidateName} - Score: ${att.score} / ${att.totalQuestions} (${att.scorePercent}%) - Time: ${att.timeTakenFormatted}`;
+  // Remember exact origin screen so back button always returns to leaderboard, history, or result
+  if (AppState.currentScreen === "leaderboard" || AppState.currentScreen === "history" || AppState.currentScreen === "result") {
+    AppState.reviewReturnScreen = AppState.currentScreen;
+  } else {
+    AppState.reviewReturnScreen = "subjects";
+  }
+
+  DOM.reviewTitle.textContent = `${att.subjectTitle || "Quiz"} - Review`;
+  DOM.reviewMetaSub.textContent = `Candidate: ${att.candidateName || "Anonymous"} - Score: ${att.score} / ${att.totalQuestions} (${att.scorePercent}%) - Time: ${att.timeTakenFormatted || "-"}`;
   DOM.reviewList.innerHTML = "";
 
-  att.answers.forEach((ans, i) => {
+  const answers = Array.isArray(att.answers) ? att.answers : [];
+  if (!answers.length) {
+    DOM.reviewList.innerHTML = `
+      <div style="text-align: center; color: var(--text-muted); padding: 3rem 1rem; font-size: 0.9rem;">
+        No question responses were recorded for this attempt.
+      </div>
+    `;
+    showScreen("review");
+    return;
+  }
+
+  answers.forEach((ans, i) => {
     const item = document.createElement("div");
     item.className = "review-item";
 
@@ -1289,7 +1311,12 @@ function setupEventListeners() {
         showScreen("subjects");
       }
     } else if (AppState.currentScreen === "review") {
-      showScreen(AppState.previousScreen === "history" ? "history" : "result");
+      const targetScreen = AppState.reviewReturnScreen || "subjects";
+      if (targetScreen === "result" && !AppState.currentAttemptData) {
+        showScreen("subjects");
+      } else {
+        showScreen(targetScreen);
+      }
     } else {
       showScreen("subjects");
     }
