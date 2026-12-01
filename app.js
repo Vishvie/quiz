@@ -119,39 +119,130 @@ try {
 // Storage with Cloud Firestore Synchronization & Offline Fallback
 const Storage = {
   ATTEMPTS_KEY: "minimal_quiz_attempts",
+  PENDING_SYNC_KEY: "quiz_pending_firestore_sync",
   LAST_USER_KEY: "minimal_quiz_last_user",
   cachedAttempts: [],
   isSubscribed: false,
+  hasCloudSnapshot: false,
+
+  mergeAttempts(primaryList, secondaryList) {
+    const byId = new Map();
+    const add = (item) => {
+      if (!item || !item.id) return;
+      if (!byId.has(item.id)) {
+        byId.set(item.id, item);
+      } else {
+        // Keep whichever object has more complete fields (e.g., preserves `day` if cloud used legacy fallback)
+        const existing = byId.get(item.id);
+        byId.set(item.id, { ...item, ...existing, day: existing.day ?? item.day });
+      }
+    };
+    (primaryList || []).forEach(add);
+    (secondaryList || []).forEach(add);
+
+    return Array.from(byId.values()).sort((a, b) => {
+      const tA = new Date(a.timestamp || a.date || 0).getTime() || 0;
+      const tB = new Date(b.timestamp || b.date || 0).getTime() || 0;
+      return tB - tA;
+    });
+  },
+
+  getPendingSync() {
+    try {
+      return JSON.parse(localStorage.getItem(this.PENDING_SYNC_KEY)) || [];
+    } catch(e) {
+      return [];
+    }
+  },
+
+  setPendingSync(list) {
+    try {
+      localStorage.setItem(this.PENDING_SYNC_KEY, JSON.stringify(list || []));
+    } catch(e) {}
+  },
+
+  addPendingSync(attempt) {
+    if (!attempt || !attempt.id) return;
+    const pending = this.getPendingSync().filter(a => a && a.id !== attempt.id);
+    pending.unshift(attempt);
+    this.setPendingSync(pending);
+  },
+
+  removePendingSync(attemptId) {
+    if (!attemptId) return;
+    const pending = this.getPendingSync().filter(a => a && a.id !== attemptId);
+    this.setPendingSync(pending);
+  },
+
+  async flushPendingSync() {
+    if (!window.QuizFirebase || !window.QuizFirebase.isReady) return;
+    const pending = this.getPendingSync();
+    if (!pending.length) return;
+
+    const remaining = [];
+    for (const att of pending) {
+      try {
+        const res = await window.QuizFirebase.saveAttempt(att);
+        if (!res || !res.ok) {
+          remaining.push(att);
+        }
+      } catch(e) {
+        remaining.push(att);
+      }
+    }
+    this.setPendingSync(remaining);
+  },
 
   async syncWithServer() {
+    // Flush any queued attempts first if Firebase is ready
+    await this.flushPendingSync();
+
+    let cloudAttempts = null;
     // 1. Try Cloud Firestore first
     if (window.QuizFirebase && window.QuizFirebase.isReady) {
       try {
-        const cloudAttempts = await window.QuizFirebase.fetchAllAttempts();
-        if (Array.isArray(cloudAttempts) && cloudAttempts.length) {
-          this.cachedAttempts = cloudAttempts;
-          localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(cloudAttempts));
-          return cloudAttempts;
-        }
-      } catch(e) {}
+        cloudAttempts = await window.QuizFirebase.fetchAllAttempts();
+      } catch(e) {
+        cloudAttempts = null;
+      }
     }
 
-    // 2. Try Local Python Server
+    // 2. Also check Local Python Server if available
+    let serverData = null;
     try {
       const res = await fetch(getApiUrl("/api/attempts"));
       if (res.ok) {
-        const serverData = await res.json();
-        if (Array.isArray(serverData)) {
-          this.cachedAttempts = serverData;
-          localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(serverData));
-          return serverData;
-        }
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) serverData = parsed;
       }
     } catch(e) {}
 
+    const pending = this.getPendingSync();
+    const localData = this.getLocalAttempts();
+
+    if (Array.isArray(cloudAttempts)) {
+      this.hasCloudSnapshot = true;
+      // Merge cloud attempts with any unsynced pending attempts (and local server if cloud was empty before rule fix)
+      let merged = this.mergeAttempts(cloudAttempts, pending);
+      if (!cloudAttempts.length && Array.isArray(serverData) && serverData.length) {
+        merged = this.mergeAttempts(merged, serverData);
+      }
+      this.cachedAttempts = merged;
+      localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(merged));
+      return merged;
+    }
+
+    if (Array.isArray(serverData)) {
+      const merged = this.mergeAttempts(serverData, pending);
+      this.cachedAttempts = merged;
+      localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(merged));
+      return merged;
+    }
+
     // 3. Fallback to LocalStorage
-    this.cachedAttempts = this.getLocalAttempts();
-    return this.cachedAttempts;
+    const merged = this.mergeAttempts(localData, pending);
+    this.cachedAttempts = merged;
+    return merged;
   },
 
   getLocalAttempts() {
@@ -163,7 +254,9 @@ const Storage = {
   },
 
   getAttempts() {
-    return (this.cachedAttempts && this.cachedAttempts.length) ? this.cachedAttempts : this.getLocalAttempts();
+    const base = (this.cachedAttempts && this.cachedAttempts.length) ? this.cachedAttempts : this.getLocalAttempts();
+    const pending = this.getPendingSync();
+    return pending.length ? this.mergeAttempts(base, pending) : base;
   },
 
   async saveAttempt(attempt) {
@@ -171,16 +264,23 @@ const Storage = {
       attempt.date = (attempt.timestamp || new Date().toISOString()).slice(0, 10);
     }
 
-    const list = this.getAttempts();
-    list.unshift(attempt);
+    const list = this.mergeAttempts([attempt], this.getAttempts());
     this.cachedAttempts = list;
     localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(list));
+
+    // Queue for Firestore until confirmed saved
+    this.addPendingSync(attempt);
 
     // Save to Cloud Firestore
     if (window.QuizFirebase && window.QuizFirebase.isReady) {
       try {
-        await window.QuizFirebase.saveAttempt(attempt);
-      } catch(e) {}
+        const res = await window.QuizFirebase.saveAttempt(attempt);
+        if (res && res.ok) {
+          this.removePendingSync(attempt.id);
+        }
+      } catch(e) {
+        console.warn("Firestore save error, kept in pending queue:", e);
+      }
     }
 
     // Also send to local Python server if available
@@ -197,14 +297,26 @@ const Storage = {
     if (this.isSubscribed || !window.QuizFirebase) return;
     this.isSubscribed = true;
     window.QuizFirebase.subscribeToAttempts((cloudAttempts) => {
-      if (Array.isArray(cloudAttempts)) {
-        this.cachedAttempts = cloudAttempts;
-        localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(cloudAttempts));
-        if (AppState.currentScreen === "leaderboard") {
-          renderLeaderboard();
-        } else if (AppState.currentScreen === "history") {
-          renderHistoryList();
-        }
+      if (!Array.isArray(cloudAttempts)) return;
+
+      const pending = this.getPendingSync();
+      const localData = this.getLocalAttempts();
+
+      // Do not overwrite local/server history with an empty snapshot if nothing was ever synced from cloud yet
+      if (cloudAttempts.length === 0 && !this.hasCloudSnapshot && localData.length > 0) {
+        this.flushPendingSync();
+        return;
+      }
+
+      this.hasCloudSnapshot = true;
+      const merged = this.mergeAttempts(cloudAttempts, pending);
+      this.cachedAttempts = merged;
+      localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(merged));
+
+      if (AppState.currentScreen === "leaderboard") {
+        renderLeaderboard();
+      } else if (AppState.currentScreen === "history") {
+        renderHistoryList();
       }
     });
   },
@@ -212,6 +324,7 @@ const Storage = {
   async clearAttempts() {
     this.cachedAttempts = [];
     localStorage.removeItem(this.ATTEMPTS_KEY);
+    localStorage.removeItem(this.PENDING_SYNC_KEY);
     try {
       await fetch(getApiUrl("/api/attempts/clear"), { method: "POST" });
     } catch(e) {}
@@ -605,7 +718,7 @@ function finishExam(forcedReason = null) {
     candidateName: AppState.candidateName,
     subjectId: AppState.currentSubject.id,
     subjectTitle: AppState.currentSubject.title,
-    day: AppState.selectedDay,
+    day: Number(AppState.selectedDay) || 1,
     date: now.toISOString().slice(0, 10),
     timestamp: now.toISOString(),
     score: correct,
@@ -901,9 +1014,12 @@ function exitFullscreen() {
 
 // Dedicated Screen: Leaderboard
 async function openLeaderboard() {
-  await Storage.syncWithServer();
   renderLeaderboard();
   showScreen("leaderboard");
+  await Storage.syncWithServer();
+  if (AppState.currentScreen === "leaderboard") {
+    renderLeaderboard();
+  }
 }
 
 function renderLeaderboard() {
@@ -1035,9 +1151,12 @@ function renderLeaderboard() {
 
 // Dedicated Screen: Attempted Tests History
 async function openHistory() {
-  await Storage.syncWithServer();
   renderHistoryList();
   showScreen("history");
+  await Storage.syncWithServer();
+  if (AppState.currentScreen === "history") {
+    renderHistoryList();
+  }
 }
 
 function renderHistoryList() {

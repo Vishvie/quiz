@@ -16,6 +16,7 @@ service cloud.firestore {
     //   - totalQuestions: number (required, 1-1000) - Total number of questions in the quiz
     //   - timestamp: string or timestamp (required, <= 50 chars) - Submission ISO timestamp
     //   - date: string (required, 8-15 chars, format YYYY-MM-DD) - Date of quiz attempt
+    //   - day: number (optional, 1-365) - Quiz day number
     //   - id: string (optional, 1-100 chars) - Attempt ID
     //   - subjectTitle: string (optional, 1-100 chars) - Subject title
     //   - scorePercent: number (optional, 0-100) - Percentage score
@@ -97,7 +98,7 @@ service cloud.firestore {
         hasOnlyAllowedFields([
           'id', 'candidateName', 'subjectId', 'subjectTitle',
           'score', 'totalQuestions', 'scorePercent', 'correctCount', 'wrongCount',
-          'timestamp', 'date', 'timeTakenFormatted', 'timeTakenSeconds',
+          'timestamp', 'date', 'day', 'timeTakenFormatted', 'timeTakenSeconds',
           'violations', 'forcedReason', 'answers'
         ]) &&
         // Required field type & range validations
@@ -118,6 +119,7 @@ service cloud.firestore {
         data.date.size() >= 8 &&
         data.date.size() <= 15 &&
         // Optional field validations
+        isValidOptionalNumber(data, 'day', 1, 365) &&
         isValidOptionalString(data, 'id', 1, 100) &&
         isValidOptionalString(data, 'subjectTitle', 1, 100) &&
         isValidOptionalNumber(data, 'scorePercent', 0, 100) &&

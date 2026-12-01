@@ -8,8 +8,6 @@ import {
   doc, 
   deleteDoc, 
   getDocs, 
-  query, 
-  orderBy, 
   onSnapshot 
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
@@ -33,9 +31,12 @@ try {
 // State
 const AdminState = {
   allAttempts: [],
+  serverAttempts: [],
   candidatesMap: new Map(), // name -> { name, attempts: [] }
   selectedCandidateName: null,
-  selectedAttempt: null
+  selectedAttempt: null,
+  hasCloudData: false,
+  deletedIds: new Set()
 };
 
 // DOM References
@@ -141,45 +142,79 @@ function getApiUrl(endpoint) {
   return endpoint;
 }
 
+function getTimestampMs(att) {
+  if (!att) return 0;
+  const ts = att.timestamp;
+  if (ts && typeof ts.toDate === "function") return ts.toDate().getTime();
+  const ms = new Date(ts || att.date || 0).getTime();
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function mergeAttemptsList(primary, secondary) {
+  const byId = new Map();
+  const add = (att) => {
+    if (!att || !att.id || String(att.id).startsWith("test-diag-") || AdminState.deletedIds.has(att.id)) return;
+    if (!att.day && typeof att.date === "string" && att.date.startsWith("2026-12-")) {
+      const parsedDay = parseInt(att.date.slice(8, 10), 10);
+      if (parsedDay >= 1 && parsedDay <= 31) att.day = parsedDay;
+    }
+    if (!byId.has(att.id)) {
+      byId.set(att.id, att);
+    } else {
+      const existing = byId.get(att.id);
+      byId.set(att.id, { ...att, ...existing, day: existing.day ?? att.day });
+    }
+  };
+  (primary || []).forEach(add);
+  (secondary || []).forEach(add);
+  return Array.from(byId.values()).sort((a, b) => getTimestampMs(b) - getTimestampMs(a));
+}
+
 // Data Fetching
 async function fetchAttempts() {
-  let attempts = [];
+  let cloudAttempts = null;
 
   // 1. Try Cloud Firestore
   if (db) {
     try {
-      const q = query(collection(db, "attempts"), orderBy("timestamp", "desc"));
-      const snap = await getDocs(q);
-      snap.forEach(d => attempts.push(d.data()));
-      if (attempts.length) {
-        AdminState.allAttempts = attempts;
-        processData();
-        return;
-      }
+      const snap = await getDocs(collection(db, "attempts"));
+      cloudAttempts = [];
+      snap.forEach(d => {
+        const data = d.data();
+        if (data) {
+          if (!data.id) data.id = d.id;
+          cloudAttempts.push(data);
+        }
+      });
     } catch (e) {
       console.warn("Firestore fetch error:", e);
+      cloudAttempts = null;
     }
   }
 
   // 2. Try Local Python Server
+  let serverAttempts = [];
   try {
     const res = await fetch(getApiUrl("/api/attempts"));
     if (res.ok) {
       const data = await res.json();
-      if (Array.isArray(data)) {
-        AdminState.allAttempts = data;
-        processData();
-        return;
-      }
+      if (Array.isArray(data)) serverAttempts = data;
     }
   } catch (e) {}
+  AdminState.serverAttempts = serverAttempts;
 
-  // 3. Fallback to localStorage
+  // 3. Read localStorage fallback
+  let localAttempts = [];
   try {
-    const local = JSON.parse(localStorage.getItem("minimal_quiz_attempts")) || [];
-    AdminState.allAttempts = local;
-  } catch (e) {
-    AdminState.allAttempts = [];
+    const parsed = JSON.parse(localStorage.getItem("minimal_quiz_attempts")) || [];
+    if (Array.isArray(parsed)) localAttempts = parsed;
+  } catch (e) {}
+
+  if (Array.isArray(cloudAttempts) && cloudAttempts.length > 0) {
+    AdminState.hasCloudData = true;
+    AdminState.allAttempts = mergeAttemptsList(cloudAttempts, serverAttempts);
+  } else {
+    AdminState.allAttempts = mergeAttemptsList(serverAttempts, localAttempts);
   }
 
   processData();
@@ -188,13 +223,28 @@ async function fetchAttempts() {
 function setupRealtimeListener() {
   if (!db) return;
   try {
-    const q = query(collection(db, "attempts"), orderBy("timestamp", "desc"));
-    onSnapshot(q, (snapshot) => {
-      const attempts = [];
+    onSnapshot(collection(db, "attempts"), (snapshot) => {
+      const cloudAttempts = [];
       snapshot.forEach(docSnap => {
-        attempts.push(docSnap.data());
+        const data = docSnap.data();
+        if (data) {
+          if (!data.id) data.id = docSnap.id;
+          cloudAttempts.push(data);
+        }
       });
-      AdminState.allAttempts = attempts;
+
+      if (cloudAttempts.length === 0 && !AdminState.hasCloudData && AdminState.allAttempts.length > 0) {
+        return;
+      }
+
+      if (cloudAttempts.length > 0) {
+        AdminState.hasCloudData = true;
+      }
+
+      AdminState.allAttempts = mergeAttemptsList(cloudAttempts, AdminState.serverAttempts);
+      try {
+        localStorage.setItem("minimal_quiz_attempts", JSON.stringify(AdminState.allAttempts));
+      } catch (e) {}
       processData();
     }, (err) => {
       console.warn("Admin onSnapshot listener warning:", err);
@@ -225,11 +275,7 @@ function processData() {
 
   // Sort each candidate's attempts chronologically (earliest to newest)
   map.forEach(cand => {
-    cand.attempts.sort((a, b) => {
-      const tA = new Date(a.timestamp || a.date).getTime() || 0;
-      const tB = new Date(b.timestamp || b.date).getTime() || 0;
-      return tA - tB;
-    });
+    cand.attempts.sort((a, b) => getTimestampMs(a) - getTimestampMs(b));
   });
 
   AdminState.candidatesMap = map;
@@ -628,12 +674,19 @@ async function deleteAttempt(attemptId, candName) {
     return;
   }
 
+  if (attemptId) {
+    AdminState.deletedIds.add(attemptId);
+  }
+
   // 1. Delete from Firestore
   if (db && attemptId) {
     try {
       await deleteDoc(doc(db, "attempts", attemptId));
     } catch (e) {
       console.warn("Firestore deleteDoc error:", e);
+      if (e && (e.code === "permission-denied" || String(e.message || "").includes("permission"))) {
+        alert("Removed locally, but Firestore denied delete permission. Deploy the updated firestore.rules in Firebase Console to allow cloud deletion.");
+      }
     }
   }
 
@@ -647,6 +700,7 @@ async function deleteAttempt(attemptId, candName) {
   } catch (e) {}
 
   // 3. Delete from localStorage & local state
+  AdminState.serverAttempts = AdminState.serverAttempts.filter(a => a.id !== attemptId);
   AdminState.allAttempts = AdminState.allAttempts.filter(a => a.id !== attemptId);
   try {
     localStorage.setItem("minimal_quiz_attempts", JSON.stringify(AdminState.allAttempts));
@@ -709,6 +763,7 @@ function openDetailsModal(att) {
     questionsHtml = `<p style="color: var(--text-muted); font-size: 0.85rem;">No question-level answer breakdown recorded for this attempt.</p>`;
   }
 
+  if (!DOM.modalDetailsBody) return;
   DOM.modalDetailsBody.innerHTML = `
     ${violationBoxHtml}
     <div class="modal-detail-meta">

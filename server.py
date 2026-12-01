@@ -119,8 +119,8 @@ class QuizServerHandler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     # Bind to 0.0.0.0 so all devices on Wi-Fi / LAN can connect
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", PORT), QuizServerHandler) as httpd:
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), QuizServerHandler) as httpd:
         print(f"Quiz Server running on port {PORT} (0.0.0.0) with shared database {DATA_FILE}")
         try:
             httpd.serve_forever()
