@@ -366,20 +366,31 @@ function renderCandidateLogs(candName) {
   if (!DOM.candLogsList) return;
   DOM.candLogsList.innerHTML = "";
 
-  // Compute Improvement from previous day/test for each attempt
-  // Map attemptId -> improvement metadata
+  // Compute Improvement from previous non-terminated test in the same subject
   const improvementMap = new Map();
+  const lastCompletedBySubject = new Map();
 
   for (let i = 0; i < totalTests; i++) {
     const current = chronologicalAttempts[i];
-    if (i === 0) {
+    if (isAttemptTerminated(current)) {
+      improvementMap.set(current.id, {
+        type: "down",
+        text: "Terminated (excluded from graph)",
+        icon: "ban-outline"
+      });
+      continue;
+    }
+
+    const subjKey = current.subjectId || current.subjectTitle || "general";
+    const prev = lastCompletedBySubject.get(subjKey);
+
+    if (!prev) {
       improvementMap.set(current.id, {
         type: "first",
-        text: "First test baseline",
+        text: `First ${current.subjectTitle || subjKey} baseline`,
         icon: "radio-button-on-outline"
       });
     } else {
-      const prev = chronologicalAttempts[i - 1];
       const diff = (current.scorePercent || 0) - (prev.scorePercent || 0);
       const prevRef = prev.day ? `Day ${prev.day}` : "previous test";
 
@@ -403,6 +414,8 @@ function renderCandidateLogs(candName) {
         });
       }
     }
+
+    lastCompletedBySubject.set(subjKey, current);
   }
 
   // Display logs latest first (reverse of chronological)
@@ -467,54 +480,33 @@ function renderCandidateLogs(candName) {
   });
 }
 
-// Week Performance Graph Modal
-function openWeekGraphModal() {
-  const candName = AdminState.selectedCandidateName;
-  if (!candName) return;
-
-  const cand = AdminState.candidatesMap.get(candName);
-  if (!cand || !cand.attempts.length) return;
-
-  if (DOM.modalGraphTitle) DOM.modalGraphTitle.textContent = `${cand.name}'s week performance`;
-  if (DOM.modalGraphSub) DOM.modalGraphSub.textContent = `Score trend across test days`;
-
-  // Get chronological attempts
-  const allCandAttempts = cand.attempts;
-  // Last 7 tests
-  const weekAttempts = allCandAttempts.slice(-7);
-
+// Render an individual subject's Week SVG Graph & Session List (completed tests only)
+function buildSubjectGraphBlock(subjectTitle, completedAttempts) {
+  const weekAttempts = completedAttempts.slice(-7);
   const avgWeek = Math.round(weekAttempts.reduce((s, a) => s + (a.scorePercent || 0), 0) / weekAttempts.length);
   const bestWeek = Math.max(...weekAttempts.map(a => a.scorePercent || 0));
 
   let trendText = "Baseline";
-  let trendClass = "same";
   if (weekAttempts.length >= 2) {
     const firstScore = weekAttempts[0].scorePercent || 0;
     const lastScore = weekAttempts[weekAttempts.length - 1].scorePercent || 0;
     const diff = lastScore - firstScore;
-    if (diff > 0) {
-      trendText = `+${diff}% trend`;
-      trendClass = "up";
-    } else if (diff < 0) {
-      trendText = `${diff}% trend`;
-      trendClass = "down";
-    } else {
-      trendText = "Steady (0%)";
-    }
+    if (diff > 0) trendText = `+${diff}%`;
+    else if (diff < 0) trendText = `${diff}%`;
+    else trendText = "0%";
   }
 
   // Generate SVG Line Chart
   const svgWidth = 340;
-  const svgHeight = 180;
+  const svgHeight = 170;
   const padLeft = 36;
   const padRight = 20;
-  const padTop = 26;
-  const padBottom = 32;
+  const padTop = 24;
+  const padBottom = 30;
 
   const chartW = svgWidth - padLeft - padRight;
   const chartH = svgHeight - padTop - padBottom;
 
-  // Gridlines at 0%, 50%, 100%
   const y100 = padTop;
   const y50 = padTop + chartH / 2;
   const y0 = padTop + chartH;
@@ -528,7 +520,7 @@ function openWeekGraphModal() {
     const x = count === 1 ? (padLeft + chartW / 2) : (padLeft + (i / (count - 1)) * chartW);
     const y = y0 - (pct / 100) * chartH;
     const dayLabel = att.day ? `D${att.day}` : `T${i + 1}`;
-    points.push({ x, y, pct, dayLabel, att });
+    points.push({ x, y, pct, dayLabel });
   }
 
   let pathD = "";
@@ -551,7 +543,6 @@ function openWeekGraphModal() {
 
   const svgHtml = `
     <svg class="svg-chart" viewBox="0 0 ${svgWidth} ${svgHeight}">
-      <!-- Y-Axis Gridlines & Labels -->
       <line x1="${padLeft}" y1="${y100}" x2="${svgWidth - padRight}" y2="${y100}" class="chart-grid-line" />
       <text x="${padLeft - 6}" y="${y100 + 3}" class="chart-axis-label" text-anchor="end">100%</text>
 
@@ -561,29 +552,20 @@ function openWeekGraphModal() {
       <line x1="${padLeft}" y1="${y0}" x2="${svgWidth - padRight}" y2="${y0}" class="chart-grid-line" />
       <text x="${padLeft - 6}" y="${y0 + 3}" class="chart-axis-label" text-anchor="end">0%</text>
 
-      <!-- Area fill -->
       ${areaD ? `<path d="${areaD}" class="chart-area" />` : ''}
-
-      <!-- Line -->
       ${pathD ? `<path d="${pathD}" class="chart-line" />` : ''}
-
-      <!-- Data Points & Labels -->
       ${circlesHtml}
     </svg>
   `;
 
-  // Table list of week tests
   const tableRowsHtml = [...weekAttempts].reverse().map(att => {
-    const isTerminated = isAttemptTerminated(att);
     const d = new Date(att.timestamp || att.date);
     const dateFormatted = isNaN(d) ? (att.date || "") : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    const statusText = isTerminated ? `<span style="color: var(--red); font-weight: 500;">Terminated</span>` : `<span style="color: var(--green); font-weight: 500;">Completed</span>`;
-
     return `
       <div class="graph-table-row">
         <div class="graph-table-left">
-          <span class="graph-table-day">${escapeHtml(att.subjectTitle || att.subjectId)} (Day ${att.day || '-'})</span>
-          <span class="graph-table-date">${dateFormatted} &bull; ${statusText}</span>
+          <span class="graph-table-day">Day ${att.day || '-'}</span>
+          <span class="graph-table-date">${dateFormatted} &bull; <span style="color: var(--green); font-weight: 500;">Completed</span></span>
         </div>
         <div class="graph-table-right">
           <span class="graph-table-score">${att.scorePercent}%</span>
@@ -593,31 +575,113 @@ function openWeekGraphModal() {
     `;
   }).join("");
 
-  DOM.modalGraphBody.innerHTML = `
-    <div class="graph-stats-summary">
-      <div class="graph-stat-box">
-        <div class="val">${avgWeek}%</div>
-        <div class="lbl">Week avg</div>
+  return `
+    <div class="graph-subject-block">
+      <div class="graph-subject-title-row">
+        <span class="graph-subject-title">${escapeHtml(subjectTitle)}</span>
+        <span class="graph-subject-count">${weekAttempts.length} completed test${weekAttempts.length === 1 ? '' : 's'}</span>
       </div>
-      <div class="graph-stat-box">
-        <div class="val">${bestWeek}%</div>
-        <div class="lbl">Best score</div>
-      </div>
-      <div class="graph-stat-box">
-        <div class="val" style="color: var(--blue);">${trendText}</div>
-        <div class="lbl">Progression</div>
-      </div>
-    </div>
 
-    <div class="svg-chart-container">
-      ${svgHtml}
-    </div>
+      <div class="graph-stats-summary">
+        <div class="graph-stat-box">
+          <div class="val">${avgWeek}%</div>
+          <div class="lbl">Avg</div>
+        </div>
+        <div class="graph-stat-box">
+          <div class="val">${bestWeek}%</div>
+          <div class="lbl">Best</div>
+        </div>
+        <div class="graph-stat-box">
+          <div class="val" style="color: var(--blue);">${trendText}</div>
+          <div class="lbl">Trend</div>
+        </div>
+      </div>
 
-    <div class="graph-section-title">Test sessions in graph</div>
-    <div class="graph-table-list">
-      ${tableRowsHtml}
+      <div class="svg-chart-container">
+        ${svgHtml}
+      </div>
+
+      <div class="graph-table-list">
+        ${tableRowsHtml}
+      </div>
     </div>
   `;
+}
+
+// Week Performance Graph Modal (Per Subject, Excluding Terminated Tests)
+function openWeekGraphModal(selectedSubject = "all") {
+  const candName = AdminState.selectedCandidateName;
+  if (!candName) return;
+
+  const cand = AdminState.candidatesMap.get(candName);
+  if (!cand || !cand.attempts.length) return;
+
+  if (DOM.modalGraphTitle) DOM.modalGraphTitle.textContent = `${cand.name}'s subject graphs`;
+  if (DOM.modalGraphSub) DOM.modalGraphSub.textContent = `Completed tests only (terminated excluded)`;
+
+  // Filter out all terminated attempts
+  const completedAttempts = cand.attempts.filter(att => !isAttemptTerminated(att));
+  const excludedCount = cand.attempts.length - completedAttempts.length;
+
+  if (!completedAttempts.length) {
+    DOM.modalGraphBody.innerHTML = `
+      <div class="empty-state" style="padding: 2.5rem 1rem;">
+        No completed tests available to plot.${excludedCount ? ` (${excludedCount} terminated test${excludedCount === 1 ? '' : 's'} excluded.)` : ''}
+      </div>
+    `;
+    if (DOM.modalGraph) DOM.modalGraph.classList.add("open");
+    return;
+  }
+
+  // Group completed attempts by subject in canonical order
+  const subjectOrder = ["math", "physics", "chemistry", "biology"];
+  const subjectMap = new Map();
+
+  completedAttempts.forEach(att => {
+    const sid = att.subjectId || "general";
+    const stitle = att.subjectTitle || sid;
+    if (!subjectMap.has(sid)) {
+      subjectMap.set(sid, { id: sid, title: stitle, attempts: [] });
+    }
+    subjectMap.get(sid).attempts.push(att);
+  });
+
+  const subjects = Array.from(subjectMap.values()).sort((a, b) => {
+    const ia = subjectOrder.indexOf(a.id);
+    const ib = subjectOrder.indexOf(b.id);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.title.localeCompare(b.title);
+  });
+
+  const activeSubject = (selectedSubject !== "all" && subjectMap.has(selectedSubject)) ? selectedSubject : "all";
+
+  const tabsHtml = `
+    <div class="graph-subject-tabs">
+      <button type="button" class="graph-subject-tab ${activeSubject === 'all' ? 'active' : ''}" data-subj="all">All subjects</button>
+      ${subjects.map(s => `
+        <button type="button" class="graph-subject-tab ${activeSubject === s.id ? 'active' : ''}" data-subj="${escapeHtml(s.id)}">${escapeHtml(s.title)}</button>
+      `).join("")}
+    </div>
+  `;
+
+  const noteHtml = excludedCount > 0
+    ? `<div class="graph-excluded-note">${excludedCount} terminated test${excludedCount === 1 ? '' : 's'} excluded from subject graphs and averages.</div>`
+    : "";
+
+  const visibleSubjects = activeSubject === "all" ? subjects : subjects.filter(s => s.id === activeSubject);
+  const blocksHtml = visibleSubjects.map(s => buildSubjectGraphBlock(s.title, s.attempts)).join("");
+
+  DOM.modalGraphBody.innerHTML = `
+    ${tabsHtml}
+    ${noteHtml}
+    ${blocksHtml}
+  `;
+
+  DOM.modalGraphBody.querySelectorAll(".graph-subject-tab").forEach(btn => {
+    btn.addEventListener("click", () => openWeekGraphModal(btn.dataset.subj));
+  });
 
   if (DOM.modalGraph) DOM.modalGraph.classList.add("open");
 }
@@ -849,11 +913,11 @@ function setupEvents() {
   }
 
   if (DOM.btnOpenGraph) {
-    DOM.btnOpenGraph.addEventListener("click", openWeekGraphModal);
+    DOM.btnOpenGraph.addEventListener("click", () => openWeekGraphModal("all"));
   }
 
   if (DOM.btnSummaryGraph) {
-    DOM.btnSummaryGraph.addEventListener("click", openWeekGraphModal);
+    DOM.btnSummaryGraph.addEventListener("click", () => openWeekGraphModal("all"));
   }
 
   if (DOM.btnExportCandCsv) {
