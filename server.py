@@ -18,21 +18,69 @@ if os.path.exists(OLD_FILE) and not os.path.exists(DATA_FILE):
     except Exception:
         pass
 
+import re
+
+def get_candidate_key(raw_name):
+    cleaned = re.sub(r"[._,]+", " ", str(raw_name or "")).strip()
+    tokens = [t for t in cleaned.split() if t]
+    if not tokens:
+        return "anonymous"
+    primary = tokens[0]
+    if len(tokens) > 1 and len(tokens[0]) == 1 and len(tokens[1]) > 1:
+        primary = tokens[1]
+    stripped = re.sub(r"[^a-z0-9]", "", primary.lower())
+    return stripped or primary.lower()
+
+def format_display_name(raw_name):
+    trimmed = " ".join(str(raw_name or "").split())
+    if not trimmed:
+        return "Anonymous"
+    has_lower = bool(re.search(r"[a-z]", trimmed))
+    has_upper = bool(re.search(r"[A-Z]", trimmed))
+    starts_upper = bool(re.match(r"^[A-Z]", trimmed))
+    if starts_upper and has_lower:
+        return trimmed
+    if not has_upper or not has_lower:
+        return " ".join(w[:1].upper() + w[1:].lower() for w in trimmed.split())
+    return trimmed[:1].upper() + trimmed[1:]
+
+def pick_display_name(attempts):
+    raw_names = [" ".join(str(a.get("candidateName") or "").split()) for a in attempts if isinstance(a, dict)]
+    raw_names = [n for n in raw_names if n]
+    if not raw_names:
+        return "Anonymous"
+    def rank(raw):
+        has_lower = bool(re.search(r"[a-z]", raw))
+        has_upper = bool(re.search(r"[A-Z]", raw))
+        starts_upper = bool(re.match(r"^[A-Z]", raw))
+        score = 3 if (starts_upper and has_lower) else (1 if (not has_upper or not has_lower) else 0)
+        tokens = [t for t in re.sub(r"[._,]+", " ", raw).split() if t]
+        if len(tokens) == 1:
+            score += 1
+        fmt = format_display_name(raw)
+        return (-score, len(fmt), fmt)
+    return rank(min(raw_names, key=rank))[2]
+
 def build_candidates_tree(attempts):
-    """Group attempts hierarchically: candidates -> name -> days -> day-X -> subjects -> subjectId."""
-    tree = {"candidates": {}}
+    """Group attempts hierarchically: candidates -> normalized name -> days -> day-X -> subjects -> subjectId."""
+    grouped = {}
     for att in attempts:
         if not isinstance(att, dict):
             continue
-        name = str(att.get("candidateName") or "Anonymous").strip() or "Anonymous"
-        day_num = att.get("day") or 1
-        day_key = f"day-{day_num}"
-        subj_key = str(att.get("subjectId") or "general").strip() or "general"
+        key = get_candidate_key(att.get("candidateName"))
+        grouped.setdefault(key, []).append(att)
 
-        cand_node = tree["candidates"].setdefault(name, {"candidateName": name, "days": {}})
-        day_node = cand_node["days"].setdefault(day_key, {"day": day_num, "subjects": {}})
-        subj_list = day_node["subjects"].setdefault(subj_key, [])
-        subj_list.append(att)
+    tree = {"candidates": {}}
+    for key, cand_attempts in grouped.items():
+        display_name = pick_display_name(cand_attempts)
+        cand_node = tree["candidates"].setdefault(display_name, {"candidateName": display_name, "days": {}})
+        for att in cand_attempts:
+            day_num = att.get("day") or 1
+            day_key = f"day-{day_num}"
+            subj_key = str(att.get("subjectId") or "general").strip() or "general"
+            day_node = cand_node["days"].setdefault(day_key, {"day": day_num, "subjects": {}})
+            subj_list = day_node["subjects"].setdefault(subj_key, [])
+            subj_list.append(att)
     return tree
 
 def load_attempts():

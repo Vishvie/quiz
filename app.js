@@ -123,6 +123,7 @@ const Storage = {
   PENDING_SYNC_KEY: "quiz_pending_firestore_sync",
   LAST_USER_KEY: "minimal_quiz_last_user",
   cachedAttempts: [],
+  serverAttempts: [],
   isSubscribed: false,
   hasCloudSnapshot: false,
 
@@ -214,7 +215,10 @@ const Storage = {
       const res = await fetch(getApiUrl("/api/attempts"));
       if (res.ok) {
         const parsed = await res.json();
-        if (Array.isArray(parsed)) serverData = parsed;
+        if (Array.isArray(parsed)) {
+          serverData = parsed;
+          this.serverAttempts = parsed;
+        }
       }
     } catch(e) {}
 
@@ -223,9 +227,9 @@ const Storage = {
 
     if (Array.isArray(cloudAttempts)) {
       this.hasCloudSnapshot = true;
-      // Merge cloud attempts with any unsynced pending attempts (and local server if cloud was empty before rule fix)
+      // Merge cloud attempts with any unsynced pending attempts and local server attempts (zero data loss)
       let merged = this.mergeAttempts(cloudAttempts, pending);
-      if (!cloudAttempts.length && Array.isArray(serverData) && serverData.length) {
+      if (Array.isArray(serverData) && serverData.length) {
         merged = this.mergeAttempts(merged, serverData);
       }
       this.cachedAttempts = merged;
@@ -310,7 +314,10 @@ const Storage = {
       }
 
       this.hasCloudSnapshot = true;
-      const merged = this.mergeAttempts(cloudAttempts, pending);
+      let merged = this.mergeAttempts(cloudAttempts, pending);
+      if (Array.isArray(this.serverAttempts) && this.serverAttempts.length) {
+        merged = this.mergeAttempts(merged, this.serverAttempts);
+      }
       this.cachedAttempts = merged;
       localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(merged));
 
@@ -1023,19 +1030,23 @@ function renderLeaderboard() {
     return;
   }
 
-  // Group attempts by candidateName
+  // Group attempts by normalized first-name candidate key (case-insensitive, zero data loss)
   const userMap = new Map();
   attempts.forEach(att => {
-    const name = (att.candidateName || "Anonymous").trim();
-    if (!userMap.has(name)) {
-      userMap.set(name, {
-        name: name,
+    const candKey = (window.CandidateUtils && window.CandidateUtils.getCandidateKey)
+      ? window.CandidateUtils.getCandidateKey(att.candidateName)
+      : (att.candidateName || "Anonymous").trim().toLowerCase();
+
+    if (!userMap.has(candKey)) {
+      userMap.set(candKey, {
+        key: candKey,
+        name: "Anonymous",
         attempts: [],
         bestScorePercent: 0,
         latestDate: att.timestamp
       });
     }
-    const u = userMap.get(name);
+    const u = userMap.get(candKey);
     u.attempts.push(att);
     if (att.scorePercent > u.bestScorePercent) {
       u.bestScorePercent = att.scorePercent;
@@ -1043,6 +1054,12 @@ function renderLeaderboard() {
     if (new Date(att.timestamp) > new Date(u.latestDate)) {
       u.latestDate = att.timestamp;
     }
+  });
+
+  userMap.forEach(u => {
+    u.name = (window.CandidateUtils && window.CandidateUtils.pickCandidateDisplayName)
+      ? window.CandidateUtils.pickCandidateDisplayName(u.attempts)
+      : (u.attempts[0]?.candidateName || "Anonymous").trim();
   });
 
   // Sort users by best score percent descending, then latest date descending

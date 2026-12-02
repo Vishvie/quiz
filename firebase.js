@@ -98,11 +98,18 @@ function buildLegacyCompatiblePayload(clean) {
   return fallback;
 }
 
-function toCandidateDocId(name) {
+function toLegacyCandidateDocId(name) {
   let clean = String(name || "Anonymous").trim().replace(/\//g, "-");
   if (!clean || clean === "." || clean === "..") clean = "Anonymous";
   if (/^__.*__$/.test(clean)) clean = "cand_" + clean;
   return clean.slice(0, 100);
+}
+
+function toCandidateDocId(name) {
+  if (window.CandidateUtils && window.CandidateUtils.getCanonicalCandidateDocId) {
+    return window.CandidateUtils.getCanonicalCandidateDocId(name);
+  }
+  return toLegacyCandidateDocId(name);
 }
 
 function hydrateAttempt(docId, data) {
@@ -143,8 +150,12 @@ async function saveAttemptToHierarchy(clean) {
   const subjectRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId);
   const logRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId, "logs", clean.id);
 
+  const displayName = (window.CandidateUtils && window.CandidateUtils.formatDisplayName)
+    ? window.CandidateUtils.formatDisplayName(clean.candidateName)
+    : clean.candidateName;
+
   await setDoc(candRef, {
-    candidateName: clean.candidateName,
+    candidateName: displayName,
     updatedAt: clean.timestamp,
     lastDay: dayNum,
     lastSubject: clean.subjectTitle || clean.subjectId
@@ -228,35 +239,40 @@ window.QuizFirebase = {
 
     // 2. Delete from hierarchical `candidates/{name}/days/day-{day}/subjects/{subject}/logs/{id}`
     if (attemptObj && attemptObj.candidateName) {
-      try {
-        const candDocId = toCandidateDocId(attemptObj.candidateName);
-        const dayNum = Math.min(365, Math.max(1, Number(attemptObj.day) || 1));
-        const dayDocId = `day-${dayNum}`;
-        const subjectDocId = String(attemptObj.subjectId || "general").replace(/\//g, "-").slice(0, 50);
-        const logRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId, "logs", attemptId);
-        await deleteDoc(logRef);
-        okAny = true;
+      const candidateDocIds = Array.from(new Set([
+        toCandidateDocId(attemptObj.candidateName),
+        toLegacyCandidateDocId(attemptObj.candidateName)
+      ]));
+      const dayNum = Math.min(365, Math.max(1, Number(attemptObj.day) || 1));
+      const dayDocId = `day-${dayNum}`;
+      const subjectDocId = String(attemptObj.subjectId || "general").replace(/\//g, "-").slice(0, 50);
 
-        // Clean up subject summary doc if it referenced this attempt and no other logs remain
-        const subjectRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId);
-        const logsSnap = await getDocs(collection(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId, "logs"));
-        if (logsSnap.empty) {
-          await deleteDoc(subjectRef);
-        } else {
-          // Point subject summary to newest remaining log
-          const remaining = [];
-          logsSnap.forEach(d => remaining.push(d.data()));
-          sortAttemptsNewestFirst(remaining);
-          await setDoc(subjectRef, {
-            ...remaining[0],
-            day: dayNum,
-            latestAttemptId: remaining[0].id,
-            updatedAt: new Date().toISOString()
-          });
+      for (const candDocId of candidateDocIds) {
+        try {
+          const logRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId, "logs", attemptId);
+          await deleteDoc(logRef);
+          okAny = true;
+
+          // Clean up subject summary doc if it referenced this attempt and no other logs remain
+          const subjectRef = doc(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId);
+          const logsSnap = await getDocs(collection(db, "candidates", candDocId, "days", dayDocId, "subjects", subjectDocId, "logs"));
+          if (logsSnap.empty) {
+            await deleteDoc(subjectRef);
+          } else {
+            const remaining = [];
+            logsSnap.forEach(d => remaining.push(d.data()));
+            sortAttemptsNewestFirst(remaining);
+            await setDoc(subjectRef, {
+              ...remaining[0],
+              day: dayNum,
+              latestAttemptId: remaining[0].id,
+              updatedAt: new Date().toISOString()
+            });
+          }
+        } catch (hErr) {
+          lastError = lastError || hErr;
+          console.warn("Firestore hierarchical deleteAttempt warning:", hErr);
         }
-      } catch (hErr) {
-        lastError = lastError || hErr;
-        console.warn("Firestore hierarchical deleteAttempt warning:", hErr);
       }
     }
 

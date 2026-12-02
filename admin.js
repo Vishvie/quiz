@@ -7,8 +7,8 @@ import { QuizFirebase } from "./firebase.js?v=2.4";
 const AdminState = {
   allAttempts: [],
   serverAttempts: [],
-  candidatesMap: new Map(), // name -> { name, attempts: [] }
-  selectedCandidateName: null,
+  candidatesMap: new Map(), // candKey -> { key, name, attempts: [] }
+  selectedCandidateKey: null,
   selectedAttempt: null,
   hasCloudData: false,
   deletedIds: new Set()
@@ -219,21 +219,28 @@ function isAttemptTerminated(att) {
 // Data Processing & Grouping
 function processData() {
   const map = new Map();
+  const getKey = (rawName) => (window.CandidateUtils && window.CandidateUtils.getCandidateKey)
+    ? window.CandidateUtils.getCandidateKey(rawName)
+    : (rawName || "Anonymous").trim().toLowerCase();
 
   AdminState.allAttempts.forEach(att => {
-    const name = (att.candidateName || "Anonymous").trim();
-    if (!map.has(name)) {
-      map.set(name, {
-        name: name,
+    const candKey = getKey(att.candidateName);
+    if (!map.has(candKey)) {
+      map.set(candKey, {
+        key: candKey,
+        name: "Anonymous",
         attempts: []
       });
     }
-    map.get(name).attempts.push(att);
+    map.get(candKey).attempts.push(att);
   });
 
-  // Sort each candidate's attempts chronologically (earliest to newest)
+  // Sort each candidate's attempts chronologically (earliest to newest) & pick clean display name
   map.forEach(cand => {
     cand.attempts.sort((a, b) => getTimestampMs(a) - getTimestampMs(b));
+    cand.name = (window.CandidateUtils && window.CandidateUtils.pickCandidateDisplayName)
+      ? window.CandidateUtils.pickCandidateDisplayName(cand.attempts)
+      : (cand.attempts[0]?.candidateName || "Anonymous").trim();
   });
 
   AdminState.candidatesMap = map;
@@ -241,8 +248,8 @@ function processData() {
   updateGlobalMetrics();
 
   // If currently viewing a candidate, re-render their logs; otherwise render candidates list
-  if (AdminState.selectedCandidateName && map.has(AdminState.selectedCandidateName)) {
-    renderCandidateLogs(AdminState.selectedCandidateName);
+  if (AdminState.selectedCandidateKey && map.has(AdminState.selectedCandidateKey)) {
+    renderCandidateLogs(AdminState.selectedCandidateKey);
   } else {
     showCandidatesView();
   }
@@ -263,17 +270,17 @@ function updateGlobalMetrics() {
 
 // View Switching
 function showCandidatesView() {
-  AdminState.selectedCandidateName = null;
+  AdminState.selectedCandidateKey = null;
   if (DOM.viewCandidates) DOM.viewCandidates.style.display = "flex";
   if (DOM.viewCandidateLogs) DOM.viewCandidateLogs.style.display = "none";
   renderCandidatesList();
 }
 
-function showCandidateLogsView(candName) {
-  AdminState.selectedCandidateName = candName;
+function showCandidateLogsView(candKey) {
+  AdminState.selectedCandidateKey = candKey;
   if (DOM.viewCandidates) DOM.viewCandidates.style.display = "none";
   if (DOM.viewCandidateLogs) DOM.viewCandidateLogs.style.display = "flex";
-  renderCandidateLogs(candName);
+  renderCandidateLogs(candKey);
 }
 
 // View 1: Render Candidates List
@@ -327,7 +334,7 @@ function renderCandidatesList() {
     `;
 
     card.addEventListener("click", () => {
-      showCandidateLogsView(cand.name);
+      showCandidateLogsView(cand.key);
     });
 
     DOM.candidatesList.appendChild(card);
@@ -335,8 +342,8 @@ function renderCandidatesList() {
 }
 
 // View 2: Render Candidate Logs with Improvement Tracking
-function renderCandidateLogs(candName) {
-  const cand = AdminState.candidatesMap.get(candName);
+function renderCandidateLogs(candKey) {
+  const cand = AdminState.candidatesMap.get(candKey);
   if (!cand || !cand.attempts.length) {
     showCandidatesView();
     return;
@@ -610,10 +617,10 @@ function buildSubjectGraphBlock(subjectTitle, completedAttempts) {
 
 // Week Performance Graph Modal (Per Subject, Excluding Terminated Tests)
 function openWeekGraphModal(selectedSubject = "all") {
-  const candName = AdminState.selectedCandidateName;
-  if (!candName) return;
+  const candKey = AdminState.selectedCandidateKey;
+  if (!candKey) return;
 
-  const cand = AdminState.candidatesMap.get(candName);
+  const cand = AdminState.candidatesMap.get(candKey);
   if (!cand || !cand.attempts.length) return;
 
   if (DOM.modalGraphTitle) DOM.modalGraphTitle.textContent = `${cand.name}'s subject graphs`;
@@ -840,14 +847,14 @@ function exportAllCsv() {
 }
 
 function exportCandidateCsv() {
-  const candName = AdminState.selectedCandidateName;
-  if (!candName) return;
-  const cand = AdminState.candidatesMap.get(candName);
+  const candKey = AdminState.selectedCandidateKey;
+  if (!candKey) return;
+  const cand = AdminState.candidatesMap.get(candKey);
   if (!cand || !cand.attempts.length) {
     alert("No records to export.");
     return;
   }
-  exportCsvData(cand.attempts, `quiz-${candName.replace(/\s+/g, "_")}-logs`);
+  exportCsvData(cand.attempts, `quiz-${cand.name.replace(/\s+/g, "_")}-logs`);
 }
 
 function exportCsvData(data, baseFilename) {
