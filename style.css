@@ -243,6 +243,43 @@ body {
   color: var(--text-muted);
 }
 
+.subject-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subject-status-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.subject-status-badge.done,
+.subject-status-badge.terminated {
+  background: #e4e4e7;
+  color: #71717a;
+}
+
+.subject-item.is-inactive {
+  background: #f4f4f6;
+  border-color: #e4e4e7;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.subject-item.is-inactive:active {
+  background: #f4f4f6;
+  transform: none;
+}
+
+.subject-item.is-inactive .subject-name,
+.subject-item.is-inactive .subject-meta,
+.subject-item.is-inactive .chevron {
+  color: #8e8e93;
+}
+
 /* ==========================================================================
    Screen 2: Quiz (Pure White, No Gray Box Cards)
    ========================================================================== */

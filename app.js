@@ -326,6 +326,7 @@ const Storage = {
       } else if (AppState.currentScreen === "history") {
         renderHistoryList();
       }
+      updateSubjectStatuses();
     });
   },
 
@@ -443,11 +444,12 @@ function init() {
   AppState.selectedDay = getLatestUnlockedDay();
   DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
   initDrawer();
+  updateSubjectStatuses();
 
-  Storage.syncWithServer();
+  Storage.syncWithServer().then(() => updateSubjectStatuses()).catch(() => {});
 
   function onFirebaseReady() {
-    Storage.syncWithServer();
+    Storage.syncWithServer().then(() => updateSubjectStatuses()).catch(() => {});
     Storage.initRealtimeSync();
 
     // Check if new daily questions exist in Firestore
@@ -509,6 +511,7 @@ function showScreen(screenId) {
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "flex";
     DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
+    updateSubjectStatuses();
   } else if (screenId === "quiz") {
     DOM.screenQuiz.classList.add("active");
     DOM.btnOpenDrawer.style.display = "none";
@@ -549,6 +552,102 @@ function showScreen(screenId) {
   window.scrollTo(0, 0);
 }
 
+// Subject Completion & Termination Status Helpers
+function isAttemptTerminated(att) {
+  if (!att) return false;
+  if (att.forcedReason && String(att.forcedReason).trim().length > 0) return true;
+  if ((Number(att.violations) || 0) >= 3) return true;
+  return false;
+}
+
+function getAttemptDay(att) {
+  if (!att) return null;
+  if (att.day !== undefined && att.day !== null && !isNaN(Number(att.day))) {
+    return Number(att.day);
+  }
+  if (typeof att.date === "string" && att.date.startsWith("2026-12-")) {
+    const parsedDay = parseInt(att.date.slice(8, 10), 10);
+    if (parsedDay >= 1 && parsedDay <= 31) return parsedDay;
+  }
+  return null;
+}
+
+function getSubjectStatusForCandidate(rawName, dayNumber, subjectId) {
+  const trimmed = String(rawName || "").trim();
+  if (!trimmed) return "available";
+
+  const targetKey = (window.CandidateUtils && window.CandidateUtils.getCandidateKey)
+    ? window.CandidateUtils.getCandidateKey(trimmed)
+    : trimmed.toLowerCase();
+  const targetDay = Number(dayNumber) || 1;
+
+  const attempts = Storage.getAttempts();
+  let hasTerminated = false;
+
+  for (const att of attempts) {
+    if (!att || att.subjectId !== subjectId) continue;
+    const attKey = (window.CandidateUtils && window.CandidateUtils.getCandidateKey)
+      ? window.CandidateUtils.getCandidateKey(att.candidateName)
+      : String(att.candidateName || "").trim().toLowerCase();
+    if (attKey !== targetKey) continue;
+
+    const attDay = getAttemptDay(att);
+    if (attDay !== targetDay) continue;
+
+    if (!isAttemptTerminated(att)) {
+      return "done";
+    }
+    hasTerminated = true;
+  }
+
+  return hasTerminated ? "terminated" : "available";
+}
+
+function updateSubjectStatuses() {
+  if (!DOM.subjectButtons || !DOM.subjectButtons.length) return;
+  const rawName = DOM.inputUserName ? DOM.inputUserName.value.trim() : (AppState.candidateName || Storage.getLastUser());
+  const dayNum = AppState.selectedDay || 1;
+
+  DOM.subjectButtons.forEach(btn => {
+    const subjectId = btn.dataset.subject;
+    const status = rawName ? getSubjectStatusForCandidate(rawName, dayNum, subjectId) : "available";
+    const badge = btn.querySelector(".subject-status-badge");
+    const chevron = btn.querySelector(".chevron");
+
+    btn.classList.remove("is-inactive", "is-done", "is-terminated");
+
+    if (status === "done") {
+      btn.classList.add("is-inactive", "is-done");
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      if (badge) {
+        badge.textContent = "Done";
+        badge.className = "subject-status-badge done";
+        badge.style.display = "inline-block";
+      }
+      if (chevron) chevron.style.display = "none";
+    } else if (status === "terminated") {
+      btn.classList.add("is-inactive", "is-terminated");
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      if (badge) {
+        badge.textContent = "Terminated";
+        badge.className = "subject-status-badge terminated";
+        badge.style.display = "inline-block";
+      }
+      if (chevron) chevron.style.display = "none";
+    } else {
+      btn.disabled = false;
+      btn.removeAttribute("aria-disabled");
+      if (badge) {
+        badge.textContent = "";
+        badge.style.display = "none";
+      }
+      if (chevron) chevron.style.display = "";
+    }
+  });
+}
+
 // Start Subject Test
 function selectSubject(subjectId) {
   const name = DOM.inputUserName.value.trim();
@@ -566,6 +665,16 @@ function selectSubject(subjectId) {
   }
   if (!isDayUnlocked(AppState.selectedDay)) {
     alert(`Day ${AppState.selectedDay} is locked.`);
+    return;
+  }
+
+  const currentStatus = getSubjectStatusForCandidate(name, AppState.selectedDay, subjectId);
+  if (currentStatus === "done") {
+    alert(`You have already completed this test for Day ${AppState.selectedDay}.`);
+    return;
+  }
+  if (currentStatus === "terminated") {
+    alert(`This test was terminated for Day ${AppState.selectedDay}.`);
     return;
   }
 
@@ -1102,7 +1211,6 @@ function renderLeaderboard() {
             <span class="attempt-date-text">${aDateStr}</span>
             <div class="attempt-marks-info">
               <span class="attempt-marks-val">${a.score} / ${a.totalQuestions} (${a.scorePercent}%)</span>
-              <button class="btn-small btn-review-sub" type="button" data-id="${a.id}">Review</button>
             </div>
           </div>
         `;
@@ -1137,17 +1245,6 @@ function renderLeaderboard() {
 
     userItem.querySelector(".user-row-header").addEventListener("click", () => {
       userItem.classList.toggle("open");
-    });
-
-    userItem.querySelectorAll(".btn-review-sub").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const attId = btn.dataset.id;
-        const target = user.attempts.find(a => a.id === attId);
-        if (target) {
-          openReview(target);
-        }
-      });
     });
 
     DOM.leaderboardUserList.appendChild(userItem);
@@ -1312,6 +1409,11 @@ function downloadFile(content, fileName, contentType) {
 
 // Event Listeners
 function setupEventListeners() {
+  // Live update subject Done/Terminated states as candidate types their name
+  if (DOM.inputUserName) {
+    DOM.inputUserName.addEventListener("input", () => updateSubjectStatuses());
+  }
+
   // Subject Selection
   DOM.subjectButtons.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1449,6 +1551,7 @@ function selectDay(day) {
   AppState.selectedDay = day;
   DOM.headerTitle.textContent = `Day ${day}`;
   initDrawer();
+  updateSubjectStatuses();
 }
 
 function escapeHtml(str) {
