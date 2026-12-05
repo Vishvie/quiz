@@ -683,15 +683,15 @@ function selectSubject(subjectId) {
   if (typeof TESTS_BY_DAY !== "undefined" && TESTS_BY_DAY && Array.isArray(TESTS_BY_DAY[dayKey])) {
     testData = TESTS_BY_DAY[dayKey].find(t => t.id === subjectId);
   }
-  if ((!testData || !testData.questions || !testData.questions.length) && window.dailyTests && Array.isArray(window.dailyTests)) {
+  if ((!testData || !testData.questions || !testData.questions.length) && Number(AppState.selectedDay) === getLatestUnlockedDay() && window.dailyTests && Array.isArray(window.dailyTests)) {
     testData = window.dailyTests.find(t => t.id === subjectId);
   }
-  if (!testData || !testData.questions || !testData.questions.length) {
+  if ((!testData || !testData.questions || !testData.questions.length) && Number(AppState.selectedDay) <= 1 && typeof DEFAULT_TESTS !== "undefined") {
     testData = DEFAULT_TESTS.find(t => t.id === subjectId);
   }
 
-  if (!testData || !testData.questions.length) {
-    alert("Subject test data not found.");
+  if (!testData || !testData.questions || !testData.questions.length) {
+    alert(`Questions for Day ${AppState.selectedDay} have not been added yet.`);
     return;
   }
 
@@ -1504,9 +1504,11 @@ function isDayUnlocked(dayNumber) {
   } catch(e) {}
 
   const now = new Date();
-  // Day 2 unlocks on Dec 2, 2026; Day 20 unlocks on Dec 20, 2026
+  // Days 1-3 unlocked Dec 1-3, 2026; starting from Day 4, schedule moves +1 day:
+  // Day 4 unlocks on Dec 5, 2026; Day 5 unlocks on Dec 6, 2026; ... Day 20 unlocks on Dec 21, 2026.
   // JS month is 0-indexed (11 = December)
-  const targetDate = new Date(2026, 11, dayNumber, 0, 0, 0);
+  const unlockDayOfMonth = dayNumber >= 4 ? dayNumber + 1 : dayNumber;
+  const targetDate = new Date(2026, 11, unlockDayOfMonth, 0, 0, 0);
   return now >= targetDate;
 }
 
