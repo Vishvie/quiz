@@ -1,4 +1,4 @@
-// Standard 4 Subject Question Bank - Day 1 to Day 4 (25 Questions each)
+// Standard 4 Subject Question Bank - Day 1 to Day 5 (25 Questions each)
 const DEFAULT_TESTS = [
   {
     "id": "math",
@@ -8147,6 +8147,1636 @@ const TESTS_BY_DAY = {
           "chapter": "Our Environment",
           "topic": "Topsoil Depletion from Clay Kulhads",
           "studyTip": "Even though clay is biodegradable, baking billions of disposable kulhads stripped massive amounts of fertile agricultural topsoil."
+        }
+      ]
+    }
+  ],
+  "5": [
+    {
+      "id": "math",
+      "title": "Mathematics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "What is the smallest 4-digit positive integer which, when divided by 18, 24, and 32, leaves remainders 11, 17, and 25 respectively?",
+          "options": [
+            "1145",
+            "1152",
+            "1159",
+            "1433"
+          ],
+          "correctIndex": 0,
+          "hint": "Notice that the difference between each divisor and its remainder is constant (18 - 11 = 24 - 17 = 32 - 25 = 7). Find the smallest 4-digit multiple of LCM(18, 24, 32) and subtract 7.",
+          "explanation": "Prime factorizing gives 18 = 2 × 3², 24 = 2³ × 3, and 32 = 2⁵, so LCM(18, 24, 32) = 2⁵ × 3² = 288. The smallest 4-digit multiple of 288 is 288 × 4 = 1152. Subtracting the common difference 7 gives 1152 - 7 = 1145.",
+          "chapter": "Real Numbers",
+          "topic": "LCM Multiple & Constant Remainder Deficit",
+          "studyTip": "When divisor minus remainder is constant (7), find the smallest 4-digit multiple of LCM(18, 24, 32) and subtract 7."
+        },
+        {
+          "id": 2,
+          "question": "If n is any natural number, then 9²ⁿ - 4²ⁿ is always divisible by which of the following?",
+          "options": [
+            "5 only",
+            "13 only",
+            "Both 5 and 13",
+            "17"
+          ],
+          "correctIndex": 2,
+          "hint": "Rewrite 9²ⁿ - 4²ⁿ as 81ⁿ - 16ⁿ and apply the algebraic property that aⁿ - bⁿ is always divisible by (a - b) for all natural numbers n.",
+          "explanation": "9²ⁿ - 4²ⁿ = 81ⁿ - 16ⁿ, which is always divisible by 81 - 16 = 65. Since 65 = 5 × 13, the expression is always divisible by both 5 and 13.",
+          "chapter": "Real Numbers",
+          "topic": "Divisibility of Difference of Even Powers",
+          "studyTip": "Rewrite 9²ⁿ - 4²ⁿ as 81ⁿ - 16ⁿ; aⁿ - bⁿ is always divisible by (a - b) = 65 = 5 × 13 for every natural n."
+        },
+        {
+          "id": 3,
+          "question": "If α and β are the zeroes of the quadratic polynomial f(x) = ax² + bx + c (where a ≠ 0, c ≠ 0), what is the value of α²/β + β²/α?",
+          "options": [
+            "(b³ - 3abc)/(a² c)",
+            "(3abc - b³)/(a² c)",
+            "(b³ + 3abc)/(a² c)",
+            "(3abc - b³)/ac²"
+          ],
+          "correctIndex": 1,
+          "hint": "Combine into (α³ + β³)/αβ and use α³ + β³ = (α + β)³ - 3αβ(α + β).",
+          "explanation": "Using α + β = -b/a and αβ = c/a, we get (α³ + β³)/αβ = (-b/a)³ - 3(c/a)(-b/a)/c/a = (-b³/a³ + 3bc/a²)/c/a = (3abc - b³)/(a² c).",
+          "chapter": "Polynomials",
+          "topic": "Cubic Zero Ratio α²/β + β²/α",
+          "studyTip": "Combine over common denominator αβ first to obtain (α³ + β³)/(αβ), then apply Vieta's formulas."
+        },
+        {
+          "id": 4,
+          "question": "If the zeroes of the quadratic polynomial x² + px + q are double in value to the zeroes of 2x² - 5x - 3, what is the value of p + q?",
+          "options": [
+            "-11",
+            "-1",
+            "1",
+            "11"
+          ],
+          "correctIndex": 0,
+          "hint": "Find the sum and product of zeroes of 2x² - 5x - 3, then double the sum and quadruple the product to get -p and q.",
+          "explanation": "For 2x² - 5x - 3, sum of zeroes α + β = 5/2 and product αβ = -3/2. For zeroes 2α and 2β, the new sum is 2(5/2) = 5 = -p → p = -5, and the new product is 4(-3/2) = -6 = q. Thus, p + q = -5 + (-6) = -11.",
+          "chapter": "Polynomials",
+          "topic": "Transforming Zeroes by Scaling",
+          "studyTip": "Multiplying both zeroes by k scales their sum by k and their product by k² without solving the quadratic explicitly."
+        },
+        {
+          "id": 5,
+          "question": "A shopkeeper sells a saree at 8% profit and a sweater at 10% discount, thereby receiving a total sum of ₹1,008. If she had sold the saree at 10% profit and the sweater at 8% discount, she would have received ₹1,028. What is the cost price of the saree?",
+          "options": [
+            "₹400",
+            "₹500",
+            "₹600",
+            "₹750"
+          ],
+          "correctIndex": 2,
+          "hint": "Let the cost price of the saree be x and the list price of the sweater be y, giving 1.08x + 0.90y = 1008 and 1.10x + 0.92y = 1028.",
+          "explanation": "Simplifying 108x + 90y = 100800 by dividing by 18 gives 6x + 5y = 5600, and simplifying 110x + 92y = 102800 by dividing by 2 gives 55x + 46y = 51400. Substituting y = (5600 - 6x)/5 into the second equation yields 275x + 257600 - 276x = 257000 → x = ₹600.",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Profit & Discount Simultaneous Equations",
+          "studyTip": "Translate percentage profit (1 + r/100) and discount (1 - d/100) cleanly into two linear equations and divide out common factors."
+        },
+        {
+          "id": 6,
+          "question": "Students of a class are made to stand in equal rows. If 3 students are extra in each row, there would be 1 row less. If 3 students are less in each row, there would be 2 rows more. How many students are there in the class?",
+          "options": [
+            "24",
+            "30",
+            "36",
+            "48"
+          ],
+          "correctIndex": 2,
+          "hint": "Let the number of students per row be x and the number of rows be y, so total students = xy, and set up (x + 3)(y - 1) = xy and (x - 3)(y + 2) = xy.",
+          "explanation": "Expanding (x + 3)(y - 1) = xy gives -x + 3y = 3, and expanding (x - 3)(y + 2) = xy gives 2x - 3y = 6. Adding both equations yields x = 9, and substituting back gives y = 4. Total students = 9 × 4 = 36.",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Row-Arrangement Area System",
+          "studyTip": "Set total students N = xy; expanding (x + Δx)(y + Δy) = xy cancels the xy product term immediately into a linear equation."
+        },
+        {
+          "id": 7,
+          "question": "What is the sum of the two real roots of the equation √(x/(1 - x)) + √((1 - x)/x) = 13/6 (where x ≠ 0, 1)?",
+          "options": [
+            "13/6",
+            "1",
+            "5/13",
+            "2"
+          ],
+          "correctIndex": 1,
+          "hint": "Substitute t = √(x/(1 - x)) (t positive), solve t + 1/t = 13/6 for t, and solve for x from both values of t.",
+          "explanation": "t + 1/t = 13/6 → 6t² - 13t + 6 = 0 → (3t - 2)(2t - 3) = 0 → t = 2/3 or t = 3/2. Squaring gives x/(1 - x) = 4/9 → x = 4/13, and x/(1 - x) = 9/4 → x = 9/13. The sum of the roots is 4/13 + 9/13 = 1.",
+          "chapter": "Quadratic Equations",
+          "topic": "Reciprocal Radical Equations",
+          "studyTip": "Substitute t = √(x/(1 - x)) to convert reciprocal square roots into t + 1/t = 13/6, solve the quadratic in t, then square for x."
+        },
+        {
+          "id": 8,
+          "question": "Two water taps together can fill a tank in 9 3/8 hours. The tap of larger diameter takes 10 hours less than the smaller one to fill the tank separately. How many hours does the smaller tap alone take to fill the tank?",
+          "options": [
+            "15 hours",
+            "20 hours",
+            "25 hours",
+            "30 hours"
+          ],
+          "correctIndex": 2,
+          "hint": "Set 1/x + 1/(x - 10) = 8/75, where x is the time taken by the smaller tap alone (note x must be greater than 10).",
+          "explanation": "(2x - 10)/(x(x - 10)) = 8/75 → 75(x - 5) = 4(x² - 10x) → 4x² - 115x + 375 = 0 → (4x - 15)(x - 25) = 0. Since x must exceed 10, x = 25 hours.",
+          "chapter": "Quadratic Equations",
+          "topic": "Pipe & Cistern Work-Rate Quadratic",
+          "studyTip": "Sum individual hourly rates 1/x + 1/(x - 10) = 8/75 and verify the chosen root exceeds 10 so both fill times stay positive."
+        },
+        {
+          "id": 9,
+          "question": "If the m-th term of an Arithmetic Progression (AP) is n and the n-th term is m (where m ≠ n), what is its (m + n)-th term?",
+          "options": [
+            "m + n",
+            "m - n",
+            "0",
+            "1"
+          ],
+          "correctIndex": 2,
+          "hint": "Subtract a + (n - 1)d = m from a + (m - 1)d = n to find d, then express a in terms of m and n.",
+          "explanation": "Subtracting the two equations gives (m - n)d = n - m → d = -1, so a = m + n - 1. Therefore, a_m+n = a + (m + n - 1)d = (m + n - 1) + (m + n - 1)(-1) = 0.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Zero Term Theorem when a_m = n, a_n = m",
+          "studyTip": "Subtract a_m - a_n to get d = -1, giving a = m + n - 1, so the (m + n)-th term automatically vanishes."
+        },
+        {
+          "id": 10,
+          "question": "The houses of a row are numbered consecutively from 1 to 49. There is a value of x such that the sum of the numbers of the houses preceding the house numbered x is equal to the sum of the numbers of the houses following it. What is the value of x?",
+          "options": [
+            "25",
+            "30",
+            "35",
+            "40"
+          ],
+          "correctIndex": 2,
+          "hint": "Equate S_x-1 = S₄₉ - Sₓ using the sum of first k natural numbers formula Sₖ = (k(k + 1))/2.",
+          "explanation": "((x - 1)x)/2 = (49 × 50)/2 - (x(x + 1))/2 → x² - x = 2450 - x² - x → 2x² = 2450 → x² = 1225 → x = 35.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "House-Number Partition Sum",
+          "studyTip": "Use natural-number prefix sum S_k = k(k + 1)/2 in S_{x-1} = S_{49} - S_x to collapse linearly to 2x² = 49 × 50."
+        },
+        {
+          "id": 11,
+          "question": "In Δ ABC, points D and E lie on sides AB and AC respectively such that DE ∥ BC. If AD = x, DB = x - 2, AE = x + 2, and EC = x - 1, what is the length of side AB?",
+          "options": [
+            "4 units",
+            "5 units",
+            "6 units",
+            "8 units"
+          ],
+          "correctIndex": 2,
+          "hint": "Apply the Basic Proportionality Theorem (AD / DB = AE / EC) to solve for x, then remember AB = AD + DB.",
+          "explanation": "By BPT, x/(x - 2) = (x + 2)/(x - 1) → x² - x = x² - 4 → x = 4. Thus, AD = 4 and DB = 4 - 2 = 2, giving AB = 4 + 2 = 6 units.",
+          "chapter": "Triangles",
+          "topic": "Basic Proportionality Theorem (Thales)",
+          "studyTip": "Solve AD/DB = AE/EC for x first, then remember to add AD + DB for the full segment AB."
+        },
+        {
+          "id": 12,
+          "question": "In a right-angled triangle ABC, right-angled at C, points P and Q lie on sides CA and CB respectively such that CP = 2/3CA and CQ = 2/3CB. What is the exact value of (AQ² + BP²)/AB²?",
+          "options": [
+            "5/9",
+            "11/9",
+            "13/9",
+            "17/9"
+          ],
+          "correctIndex": 2,
+          "hint": "Let CA = 3b and CB = 3a, apply Pythagoras' theorem to right triangles ACQ, BCP, and ACB, and take the ratio.",
+          "explanation": "With CA = 3b and CB = 3a, AB² = 9(a² + b²). Also CQ = 2a and CP = 2b, so AQ² + BP² = (9b² + 4a²) + (9a² + 4b²) = 13(a² + b²) = 13/9AB².",
+          "chapter": "Triangles",
+          "topic": "Pythagorean Trisection Sum of Squares",
+          "studyTip": "Assign sides CA = 3b and CB = 3a to clear fractions early, compute AQ² and BP², and factor (a² + b²)."
+        },
+        {
+          "id": 13,
+          "question": "What are the coordinates of the circumcenter of the triangle whose vertices are A(8, 6), B(8, -2), and C(2, -2)?",
+          "options": [
+            "(5, 2)",
+            "(4, 2)",
+            "(5, 3)",
+            "(6, 2)"
+          ],
+          "correctIndex": 0,
+          "hint": "Notice that AB is vertical and BC is horizontal, making Δ ABC right-angled at B; the circumcenter of a right triangle is the midpoint of its hypotenuse.",
+          "explanation": "Since AB lies on x = 8 and BC lies on y = -2, ∠ B = 90°. The circumcenter of a right-angled triangle lies at the midpoint of hypotenuse AC: ((8 + 2)/2, (6 + (-2))/2) = (5, 2).",
+          "chapter": "Coordinate Geometry",
+          "topic": "Circumcenter of a Right Triangle",
+          "studyTip": "Plot coordinates quickly to spot perpendicular axis-aligned legs; a right triangle's circumcenter is always its hypotenuse midpoint."
+        },
+        {
+          "id": 14,
+          "question": "The line segment joining A(-4, 15) and B(12, 3) is divided into four equal parts by points P, Q, and R in order from A to B. What is the distance of point R from the origin (0, 0)?",
+          "options": [
+            "8 units",
+            "10 units",
+            "12 units",
+            "2√34 units"
+          ],
+          "correctIndex": 1,
+          "hint": "Find midpoint Q of AB first, then find midpoint R of QB, and apply the distance formula from (0, 0).",
+          "explanation": "Midpoint Q of AB is ((-4 + 12)/2, (15 + 3)/2) = (4, 9). Midpoint R of QB is ((4 + 12)/2, (9 + 3)/2) = (8, 6). Distance from origin = √(8² + 6²) = √100 = 10 units.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Quadrisecting a Segment & Origin Distance",
+          "studyTip": "Use iterated midpoints: Q = midpoint(AB), R = midpoint(QB), then compute distance √(x² + y²) from the origin."
+        },
+        {
+          "id": 15,
+          "question": "If cos θ + sin θ = √2 cos θ, what is the value of cos θ - sin θ?",
+          "options": [
+            "√2 cos θ",
+            "√2 sin θ",
+            "2 sin θ",
+            "sin θ"
+          ],
+          "correctIndex": 1,
+          "hint": "Rewrite as sin θ = (√2 - 1)cos θ and multiply both sides by (√2 + 1).",
+          "explanation": "From sin θ = (√2 - 1)cos θ, multiplying both sides by (√2 + 1) gives (√2 + 1)sin θ = (2 - 1)cos θ → √2sin θ + sin θ = cos θ → cos θ - sin θ = √2sin θ.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Rationalizing Conjugate Identities",
+          "studyTip": "Express sin θ = (√2 - 1) cos θ and multiply both sides by the conjugate (√2 + 1) to isolate cos θ - sin θ."
+        },
+        {
+          "id": 16,
+          "question": "If cosec θ - sin θ = a³ and sec θ - cos θ = b³, what is the value of a² b² (a² + b²)?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "hint": "Express a³ = (cos² θ)/(sin θ) and b³ = (sin² θ)/(cos θ), take cube roots to find a and b, and simplify a² b² (a² + b²).",
+          "explanation": "a = cos^(2/3)θ/sin^(1/3)θ and b = sin^(2/3)θ/cos^(1/3)θ. Then a² b² = sin^(2/3)θ cos^(2/3)θ and a² + b² = (cos²θ + sin²θ)/(sin^(2/3)θ cos^(2/3)θ) = 1/(sin^(2/3)θ cos^(2/3)θ). Multiplying gives 1.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Symmetric Cubic-Root Identities",
+          "studyTip": "Rewrite cosec θ - sin θ = cos²θ/sin θ and sec θ - cos θ = sin²θ/cos θ before substituting cube roots."
+        },
+        {
+          "id": 17,
+          "question": "What is the exact value of (tan 1° tan 2° tan 3° ⋯ tan 89°)/(sin² 10° + sin² 20° + sin² 30° + sin² 40° + sin² 50° + sin² 60° + sin² 70° + sin² 80° + sin² 90°)?",
+          "options": [
+            "1/4",
+            "1/5",
+            "2/9",
+            "1"
+          ],
+          "correctIndex": 1,
+          "hint": "Pair complementary angles using tan(90° - θ) = cot θ in the numerator and sin(90° - θ) = cos θ in the denominator.",
+          "explanation": "In the numerator, (tan 1° tan 89°)⋯(tan 44° tan 46°)tan 45° = 1. In the denominator, four complementary pairs (sin² 10° + cos² 10°) + ⋯ + (sin² 40° + cos² 40°) + sin² 90° = 4 + 1 = 5. The fraction equals 1/5.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Product & Sum Complementary Pairs",
+          "studyTip": "Pair θ with (90° - θ): tan θ tan(90° - θ) = 1 in products, and sin²θ + sin²(90° - θ) = 1 in sums."
+        },
+        {
+          "id": 18,
+          "question": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. How much further time will the car take to reach the foot of the tower from this point?",
+          "options": [
+            "2 seconds",
+            "3 seconds",
+            "4 seconds",
+            "6 seconds"
+          ],
+          "correctIndex": 1,
+          "hint": "Express the car's horizontal distances from the tower at 30° (h√3) and at 60° (h/√3), and compare the distance covered in 6 seconds to the remaining distance.",
+          "explanation": "Distance traveled in 6 seconds = h√3 - h/√3 = 2h/√3. Remaining distance = h/√3, which is exactly half the distance covered in 6 seconds. At uniform speed, it takes 6 / 2 = 3 seconds.",
+          "chapter": "Applications of Trigonometry",
+          "topic": "Uniform-Speed Car Depression Problem",
+          "studyTip": "Notice horizontal distance shrinks from h√3 to h/√3 (a 2h/√3 drop over 6 s), leaving half that distance (3 s) to go."
+        },
+        {
+          "id": 19,
+          "question": "The angles of elevation of the top of a vertical tower from two points at distances a and b from the base of the tower and in the same straight line with it are complementary. What is the height of the tower?",
+          "options": [
+            "(a + b)/2",
+            "√ab",
+            "ab/(a + b)",
+            "√(a² + b²)"
+          ],
+          "correctIndex": 1,
+          "hint": "Write tan θ = h/a and tan(90° - θ) = h/b, then multiply the two equations together.",
+          "explanation": "Since tan θ = h/a and cot θ = h/b, multiplying gives tan θ · cot θ = h²/ab → 1 = h²/ab → h = √ab.",
+          "chapter": "Applications of Trigonometry",
+          "topic": "Tower Height from Complementary Elevation Angles",
+          "studyTip": "Multiply tan θ = h/a and cot θ = h/b so complementary trig functions cancel directly to h² = ab."
+        },
+        {
+          "id": 20,
+          "question": "A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively. What is the length of side AB?",
+          "options": [
+            "13 cm",
+            "14 cm",
+            "15 cm",
+            "16 cm"
+          ],
+          "correctIndex": 2,
+          "hint": "Let the remaining tangent segments from A be x, equate Heron's area √(s(s - a)(s - b)(s - c)) to s × r (with r = 4), and solve for x.",
+          "explanation": "With s = x + 14, equating squared areas gives 48x(x + 14) = 16(x + 14)² → 3x = x + 14 → x = 7 cm. Therefore, AB = x + 8 = 7 + 8 = 15 cm.",
+          "chapter": "Circles",
+          "topic": "Incircle Area & Tangential Segment Equation",
+          "studyTip": "Equate Area = s × r to Heron's formula √(s(s - a)(s - b)(s - c)) using external tangent variable x."
+        },
+        {
+          "id": 21,
+          "question": "Two tangents TP and TQ are drawn to a circle with center O and radius 5 cm from an external point T. If the chord of contact PQ has length 8 cm, what is the length of tangent TP?",
+          "options": [
+            "6 cm",
+            "20/3 cm",
+            "25/3 cm",
+            "10 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "OT bisects chord PQ perpendicularly at R (PR = 4 cm); find OR in right Δ ORP, then use similarity Δ TRP ~ Δ PRO.",
+          "explanation": "OR = √(5² - 4²) = 3 cm. By AA similarity, Δ TRP ~ Δ PRO → TP/PO = RP/RO → TP/5 = 4/3 → TP = 20/3 cm.",
+          "chapter": "Circles",
+          "topic": "External Tangents & Similar Right Triangles",
+          "studyTip": "Find OM/OR in right ΔORP first, then apply AA similarity ΔTRP ~ ΔPRO instead of lengthy coordinate algebra."
+        },
+        {
+          "id": 22,
+          "question": "A circular brooch is made with silver wire in the form of a circle with diameter 35 mm, along with 5 diameters which divide the circle into 10 equal sectors. What are the total length of silver wire required and the area of each sector respectively? (Use π = 22/7)",
+          "options": [
+            "285 mm and 385/4 mm²",
+            "285 mm and 385/2 mm²",
+            "110 mm and 385/4 mm²",
+            "285 mm and 77 mm²"
+          ],
+          "correctIndex": 0,
+          "hint": "Add the circumference (π d) to 5d for total wire length, and divide total circle area by 10 for each sector's area.",
+          "explanation": "Total wire = (22/7 × 35) + (5 × 35) = 110 + 175 = 285 mm. Area of each sector = 1/10 × 22/7 × (35/2)² = 385/4 mm².",
+          "chapter": "Areas Related to Circles",
+          "topic": "Sector Wire Length & Equal Sector Area",
+          "studyTip": "Include both the circular rim (πd) AND all 5 full diameters (5d) when summing total wire required."
+        },
+        {
+          "id": 23,
+          "question": "A vessel in the form of an inverted cone of height 8 cm and top radius 5 cm is filled with water up to the brim. When spherical lead shots, each of radius 0.5 cm, are dropped into the vessel, one-fourth of the water flows out. How many lead shots were dropped in the vessel?",
+          "options": [
+            "50",
+            "75",
+            "100",
+            "125"
+          ],
+          "correctIndex": 2,
+          "hint": "Divide one-fourth of the cone's volume (1/4 × 1/3π R² H) by the volume of one spherical lead shot (4/3π r³).",
+          "explanation": "Displaced water volume = 1/4 × 1/3π(5)²(8) = 50/3π cm³. Volume of one shot = 4/3π(0.5)³ = 1/6π cm³. Number of shots = 50π/3/π/6 = 100.",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Cone Overflow vs Spherical Shots Count",
+          "studyTip": "Equate displaced water fraction (¼ V_cone) to N × V_sphere; factors of π and 1/3 cancel cleanly."
+        },
+        {
+          "id": 24,
+          "question": "The arithmetic mean of the following frequency distribution is 53, and the sum of all frequencies is 100. What are the missing frequencies f₁ and f₂?\nClass intervals: 0–20 (15), 20–40 (f₁), 40–60 (21), 60–80 (f₂), 80–100 (17).",
+          "options": [
+            "f₁ = 18, f₂ = 29",
+            "f₁ = 29, f₂ = 18",
+            "f₁ = 20, f₂ = 27",
+            "f₁ = 22, f₂ = 25"
+          ],
+          "correctIndex": 0,
+          "hint": "Set f₁ + f₂ = 47 and Σ fᵢ xᵢ = 53 × 100 = 5300 using class midpoints 10, 30, 50, 70, 90.",
+          "explanation": "150 + 30f₁ + 1050 + 70f₂ + 1530 = 5300 → 3f₁ + 7f₂ = 257. Substituting f₁ = 47 - f₂ gives 141 + 4f₂ = 257 → f₂ = 29 and f₁ = 18.",
+          "chapter": "Statistics",
+          "topic": "Grouped Mean Missing Frequencies",
+          "studyTip": "Use total N = 100 for f₁ + f₂ and class midpoints (10, 30, 50, 70, 90) in Σf_i x_i = Mean × N."
+        },
+        {
+          "id": 25,
+          "question": "What is the probability that a non-leap year selected at random will contain 53 Mondays AND 53 Tuesdays simultaneously?",
+          "options": [
+            "0",
+            "1/7",
+            "2/7",
+            "1/365"
+          ],
+          "correctIndex": 0,
+          "hint": "A non-leap year has 365 days, which equals 52 complete weeks plus only 1 extra day.",
+          "explanation": "Since 365 days contain 52 full weeks and only 1 extra day, at most one day of the week can occur 53 times in a non-leap year. Having both 53 Mondays and 53 Tuesdays is an impossible event with probability 0.",
+          "chapter": "Probability",
+          "topic": "Impossible Event in a Non-Leap Year",
+          "studyTip": "365 days = 52 weeks + 1 extra day, so at most one weekday can appear 53 times—never two simultaneously (probability 0)."
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "A spherical mirror forms an erect image one-fifth the size of an object placed 20 cm in front of it. Identify the type of mirror and calculate its radius of curvature:",
+          "options": [
+            "Concave mirror; R = -10 cm",
+            "Convex mirror; R = +10 cm",
+            "Convex mirror; R = +5 cm",
+            "Concave mirror; R = -20 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "An erect, diminished image is formed only by a convex mirror (m = +1/5 = -v/u). Solve for f using 1/f = 1/v + 1/u, then compute R = 2f.",
+          "explanation": "With u = -20 cm and m = +1/5, v = +4 cm. Then 1/f = 1/4 - 1/20 = 4/20 = 1/5 → f = +5 cm, so radius of curvature R = 2f = +10 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Convex Mirror Diminished Image & Radius",
+          "studyTip": "An erect diminished image guarantees a convex mirror; solve f from 1/v + 1/u = 1/f and double it for R = 2f."
+        },
+        {
+          "id": 2,
+          "question": "A concave mirror has a focal length of 12 cm. What are the two distinct object distances from the pole at which an image twice the size of the object is formed?",
+          "options": [
+            "6 cm and 18 cm",
+            "12 cm and 24 cm",
+            "8 cm and 16 cm",
+            "6 cm and 24 cm"
+          ],
+          "correctIndex": 0,
+          "hint": "Solve the mirror formula separately for a real inverted image (m = -2 → v = 2u) and a virtual erect image (m = +2 → v = -2u) with f = -12 cm.",
+          "explanation": "For m = -2 (v = 2u): 1/(-12) = 1/(2u) + 1/u = 3/(2u) → u = -18 cm. For m = +2 (v = -2u): 1/(-12) = -1/(2u) + 1/u = 1/(2u) → u = -6 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Two Positions for Magnified Image in Concave Mirror",
+          "studyTip": "Solve both m = -2 (real inverted, u outside F) and m = +2 (virtual erect, u inside F) when only image size ratio is specified."
+        },
+        {
+          "id": 3,
+          "question": "A ray of light traveling in air strikes the flat surface of a transparent glass block at an angle of incidence of 60° and is refracted inside the block at an angle of refraction of 30°. What are the refractive index of the glass and the speed of light inside it?",
+          "options": [
+            "n = 1.50; v = 2.00 × 10⁸ m/s",
+            "n = √3 ≈ 1.73; v = √3 × 10⁸ ≈ 1.73 × 10⁸ m/s",
+            "n = 2.00; v = 1.50 × 10⁸ m/s",
+            "n = 1.41; v = 2.12 × 10⁸ m/s"
+          ],
+          "correctIndex": 1,
+          "hint": "Apply Snell's law n = sin i / sin r, then compute v = c / n.",
+          "explanation": "n = (sin 60°)/(sin 30°) = √3/2/1/2 = √3, and v = (3 × 10⁸)/√3 = √3 × 10⁸ m/s.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Snell's Law & Speed of Light in Glass",
+          "studyTip": "Apply n = sin i / sin r first, then divide vacuum speed c = 3 × 10⁸ m/s by n."
+        },
+        {
+          "id": 4,
+          "question": "Given the absolute refractive indices: ice = 1.31, water = 1.33, kerosene = 1.44, and crown glass = 1.52. In which medium does light travel fastest, and across which two-medium boundary does light bend most sharply toward the normal?",
+          "options": [
+            "Fastest in crown glass; bends most from water to kerosene",
+            "Fastest in ice; bends most when entering crown glass from ice",
+            "Fastest in water; bends most when entering kerosene from water",
+            "Fastest in ice; bends most when entering water from ice"
+          ],
+          "correctIndex": 1,
+          "hint": "Speed of light v = c/n is highest in the lowest-n medium, and angular bending is greatest across the largest ratio of refractive indices.",
+          "explanation": "Ice has the smallest refractive index (1.31), giving the highest light speed, while transitioning from ice (1.31) to crown glass (1.52) produces the largest relative refractive index (1.52/1.31).",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Optical Density & Maximum Refraction Bending",
+          "studyTip": "Light travels fastest in the lowest-n medium and bends most across the pair with the largest refractive index ratio."
+        },
+        {
+          "id": 5,
+          "question": "A convex lens of focal length 20 cm produces a real image magnified 2 times. If the object is shifted 5 cm further away from the lens, what is the new magnification of the image?",
+          "options": [
+            "-1",
+            "-4/3",
+            "-3/4",
+            "-2/3"
+          ],
+          "correctIndex": 1,
+          "hint": "Use m₁ = -2 = v₁ / u₁ with f = +20 cm to find initial u₁ = -30 cm, then recompute v₂ and m₂ = v₂ / u₂ for u₂ = -35 cm.",
+          "explanation": "Initially 1/20 = 1/(-2u₁) - 1/u₁ = -3/(2u₁) → u₁ = -30 cm. At u₂ = -35 cm, 1/v₂ = 1/20 - 1/35 = 3/140 → v₂ = +140/3 cm, giving m₂ = (140/3)/(-35) = -4/3.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Shifting Object in Convex Lens",
+          "studyTip": "Use m = v/u and 1/f = 1/v - 1/u to locate initial u₁ = -30 cm, then recalculate v₂ and m₂ at u₂ = -35 cm."
+        },
+        {
+          "id": 6,
+          "question": "Three thin lenses of focal lengths +10 cm, -20 cm, and +25 cm are placed coaxially in direct contact. What are the net optical power and equivalent focal length of this lens combination?",
+          "options": [
+            "+9 D and +11.11 cm",
+            "+1 D and +100 cm",
+            "-9 D and -11.11 cm",
+            "+19 D and +5.26 cm"
+          ],
+          "correctIndex": 0,
+          "hint": "Convert each focal length to meters, sum P = P₁ + P₂ + P₃, and find f_eq = 100 / P cm.",
+          "explanation": "P = 100/10 + 100/(-20) + 100/25 = +10 - 5 + 4 = +9 D, giving f_eq = 100/9 ≈ +11.11 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Net Power of Three Coaxial Thin Lenses",
+          "studyTip": "Convert each focal length to dioptres P = 100/f(cm) preserving signs (+ convex, - concave), then add powers algebraically."
+        },
+        {
+          "id": 7,
+          "question": "How does age-related presbyopia differ in physiological cause from congenital hypermetropia, even though both impair near reading vision?",
+          "options": [
+            "Presbyopia is caused by clouding of the cornea; hypermetropia is caused by optic nerve damage",
+            "Presbyopia arises from gradual weakening of ciliary muscles and diminishing flexibility of the eye lens with aging, whereas hypermetropia results from too short an eyeball or excessive focal length of the eye lens",
+            "Presbyopia affects only distant vision; hypermetropia affects only night vision",
+            "Both are caused solely by vitamin A deficiency"
+          ],
+          "correctIndex": 1,
+          "hint": "Distinguish age-related loss of lens accommodation flexibility from static anatomical eyeball/lens dimensions.",
+          "explanation": "In presbyopia, aging reduces lens elasticity and ciliary muscle power so the eye cannot accommodate for near objects, whereas hypermetropia stems from eyeball/lens geometry.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Presbyopia vs Hypermetropia Causes",
+          "studyTip": "Presbyopia stems from age-weakened ciliary muscles/stiff lens, whereas hypermetropia stems from short eyeball or weak cornea/lens."
+        },
+        {
+          "id": 8,
+          "question": "Isaac Newton placed two identical triangular glass prisms in an inverted arrangement (first prism upright, second prism upside down) in the path of a narrow beam of white sunlight. What emerged from the second prism, and what did this prove?",
+          "options": [
+            "Only red light emerged; proved that prisms absorb blue wavelengths",
+            "A single beam of white light emerged; proved that sunlight consists of seven constituent colors that can be dispersed and recombined",
+            "Fourteen distinct color bands emerged; proved double dispersion",
+            "No light emerged due to total internal reflection"
+          ],
+          "correctIndex": 1,
+          "hint": "The inverted second prism reverses the angular dispersion produced by the first prism.",
+          "explanation": "Recombination of the dispersed spectrum back into white light demonstrated that white sunlight is a composite of seven colors.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Newton's Double-Prism Spectrum Recombination",
+          "studyTip": "An inverted second prism cancels the first prism's dispersion and recombines all seven colors back into white light."
+        },
+        {
+          "id": 9,
+          "question": "Why are danger traffic lights and railway signals universally colored red, and why does thin wood smoke appear bluish against a dark background?",
+          "options": [
+            "Red light travels faster in air; smoke absorbs red wavelengths",
+            "Red light has the longest visible wavelength and is scattered least by fog or smoke, remaining visible over long distances; fine smoke particles scatter shorter blue wavelengths preferentially (Tyndall effect)",
+            "Human eyes cannot detect green light in fog",
+            "Red glass emits infrared laser beams"
+          ],
+          "correctIndex": 1,
+          "hint": "Scattering intensity drops sharply as wavelength increases from blue to red.",
+          "explanation": "Minimal scattering allows red signals to penetrate fog/smoke clearly, while fine colloidal smoke particles scatter blue light via the Tyndall effect.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Long-Wavelength Penetration & Tyndall Scattering",
+          "studyTip": "Long-wavelength red penetrates fog/smoke with minimal scattering, whereas fine colloidal smoke scatters short blue light."
+        },
+        {
+          "id": 10,
+          "question": "In a vacuum discharge tube, 2.5 × 10¹⁹ electrons strike the target screen per second while moving horizontally from East to West. What are the magnitude and direction of the conventional electric current?",
+          "options": [
+            "4.0 A from East to West",
+            "4.0 A from West to East",
+            "0.4 A from West to East",
+            "1.6 A from East to West"
+          ],
+          "correctIndex": 1,
+          "hint": "Compute I = (n × e)/t with e = 1.6 × 10⁻¹⁹ C, and remember conventional current is opposite to electron flow.",
+          "explanation": "I = (2.5 × 10¹⁹ × 1.6 × 10⁻¹⁹)/(1 s) = 4.0 A, directed from West to East (opposite to the East-to-West motion of negatively charged electrons).",
+          "chapter": "Electricity",
+          "topic": "Electron Count to Conventional Current Direction",
+          "studyTip": "Compute magnitude I = ne/t with e = 1.6 × 10⁻¹⁹ C, and reverse the direction of electron motion for conventional current."
+        },
+        {
+          "id": 11,
+          "question": "A uniform cylindrical copper wire is stretched uniformly so that its length increases by 10% (with total volume remaining constant). By what exact percentage does its electrical resistance increase?",
+          "options": [
+            "10%",
+            "20%",
+            "21%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "hint": "When L' = 1.1L at constant volume V = L · A, the new cross-sectional area becomes A' = A / 1.1.",
+          "explanation": "R' = (ρ L')/A' = (ρ (1.1L))/(A / 1.1) = 1.21 ((ρ L)/A) = 1.21R, representing a (1.21 - 1) × 100% = 21% increase in resistance.",
+          "chapter": "Electricity",
+          "topic": "Resistance Scaling on Stretching Wire",
+          "studyTip": "At constant volume, stretching length by k compresses area by k, so resistance scales by k² (1.1² = 1.21, a +21% jump)."
+        },
+        {
+          "id": 12,
+          "question": "A 6 Ω resistor and a 12 Ω resistor are connected in parallel, and this parallel combination is wired in series with a 2 Ω resistor across a 12 V battery. If an ideal voltmeter is connected across the 6 Ω resistor and an ideal ammeter is wired in series with the 12 Ω resistor, what are their readings?",
+          "options": [
+            "8 V and 0.67 A",
+            "4 V and 1.33 A",
+            "8 V and 1.33 A",
+            "6 V and 0.50 A"
+          ],
+          "correctIndex": 0,
+          "hint": "Find Rₚ = 4 Ω, total current I = 12 / (4 + 2) = 2 A, voltage across the parallel pair = 2 × 4 = 8 V, and divide 8 V by 12 Ω for branch current.",
+          "explanation": "Both parallel resistors share the same 8 V potential drop (voltmeter reads 8 V), so the current through the 12 Ω branch is 8 V / 12 Ω = 2/3 A ≈ 0.67 A.",
+          "chapter": "Electricity",
+          "topic": "Series-Parallel Ammeter & Voltmeter Readings",
+          "studyTip": "Simplify the parallel block first to find total I and parallel voltage V_p, then divide V_p by branch R for the branch ammeter."
+        },
+        {
+          "id": 13,
+          "question": "A battery of EMF 12 V and fixed internal resistance 3 Ω is connected to an external variable resistor R. What is the power dissipated in the external resistor R when R = 1 Ω, R = 3 Ω, and R = 9 Ω respectively?",
+          "options": [
+            "12 W, 9 W, 6 W",
+            "9 W, 12 W, 9 W",
+            "36 W, 12 W, 4 W",
+            "9 W, 9 W, 9 W"
+          ],
+          "correctIndex": 1,
+          "hint": "Calculate circuit current I = 12 / (R + 3) and external power P = I² R for each value of R.",
+          "explanation": "For R = 1 Ω: I = 3 A → P = 9 W; for R = 3 Ω: I = 2 A → P = 12 W; for R = 9 Ω: I = 1 A → P = 9 W.",
+          "chapter": "Electricity",
+          "topic": "External Power Transfer with Internal Resistance",
+          "studyTip": "Compute I = EMF / (R + r_int) and P = I²R for each R; maximum external power occurs when R equals internal resistance r_int."
+        },
+        {
+          "id": 14,
+          "question": "Two identical conducting wires, each of resistance R, are first connected in series and then in parallel across the same potential difference V for an equal time interval t. What is the ratio of total heat produced in the series combination to that in the parallel combination (H_series : H_parallel)?",
+          "options": [
+            "1 : 2",
+            "2 : 1",
+            "1 : 4",
+            "4 : 1"
+          ],
+          "correctIndex": 2,
+          "hint": "Since H = (V² / R_eq)t at constant V and t, heat produced is inversely proportional to equivalent resistance (Rₛ = 2R and Rₚ = R/2).",
+          "explanation": "H_series / H_parallel = R_parallel / R_series = (R/2) / (2R) = 1 : 4.",
+          "chapter": "Electricity",
+          "topic": "Joule Heating Ratio: Series vs Parallel at Constant V",
+          "studyTip": "With V and t fixed, H = V²t/R makes heat inversely proportional to R_eq, giving (R/2)/(2R) = 1 : 4."
+        },
+        {
+          "id": 15,
+          "question": "An electric kettle contains two heating coils A and B. Operated individually across 220 V, coil A draws 5 A while coil B draws 2.5 A. What total power is consumed when both coils are connected in series across 220 V?",
+          "options": [
+            "1650 W",
+            "1100 W",
+            "366.7 W",
+            "550 W"
+          ],
+          "correctIndex": 2,
+          "hint": "Find RA = 220/5 = 44 Ω and RB = 220/2.5 = 88 Ω, add them for series resistance, and compute P = V² / R_series.",
+          "explanation": "R_series = 44 + 88 = 132 Ω, so P = 220² / 132 = 48400 / 132 = 1100 / 3 ≈ 366.7 W.",
+          "chapter": "Electricity",
+          "topic": "Kettle Coils Connected in Series",
+          "studyTip": "Determine each coil's fixed resistance R = V/I at rated voltage first, add R_A + R_B, then compute V² / R_series."
+        },
+        {
+          "id": 16,
+          "question": "Why must an ideal ammeter have negligible internal resistance and be wired in series, whereas an ideal voltmeter must have extremely high internal resistance and be wired in parallel?",
+          "options": [
+            "High ammeter resistance blows the circuit fuse; low voltmeter resistance overheats the battery",
+            "Negligible ammeter resistance avoids altering the circuit current being measured, while extremely high voltmeter resistance prevents drawing bypass current from the component whose voltage is being measured",
+            "Ammeters measure charge whereas voltmeters measure power",
+            "Both meters work on electromagnetic induction only when wired that way"
+          ],
+          "correctIndex": 1,
+          "hint": "A measuring instrument must not disturb the current or voltage of the circuit it measures.",
+          "explanation": "Low series resistance keeps total circuit current unchanged, and high parallel resistance ensures almost zero current is diverted through the voltmeter.",
+          "chapter": "Electricity",
+          "topic": "Ideal Ammeter & Voltmeter Connections",
+          "studyTip": "An ideal ammeter (series, ~0 Ω) must not impede current; an ideal voltmeter (parallel, ~∞ Ω) must not siphon bypass current."
+        },
+        {
+          "id": 17,
+          "question": "An electric oven rated 2 kW is operated in a domestic 220 V circuit protected by a 5 A fuse. What outcome occurs when the oven is switched on?",
+          "options": [
+            "The oven operates safely at half power",
+            "The oven draws 9.09 A, exceeding the 5 A circuit rating and causing overloading that immediately melts the fuse",
+            "The supply voltage doubles to 440 V",
+            "Only 5 A flows and the oven heats normally"
+          ],
+          "correctIndex": 1,
+          "hint": "Calculate the oven's current demand via I = P / V = 2000 W / 220 V.",
+          "explanation": "Current drawn I = 2000 / 220 ≈ 9.09 A, which exceeds the 5 A safe limit, melting the fuse wire to prevent fire hazards.",
+          "chapter": "Electricity",
+          "topic": "Overloading & Fuse Melt Check",
+          "studyTip": "Compare load current I = P/V against the circuit fuse rating; if I > I_fuse, overloading melts the fuse immediately."
+        },
+        {
+          "id": 18,
+          "question": "Two coplanar concentric circular loops X (radius r) and Y (radius 2r) carry equal steady currents I in opposite directions (X clockwise, Y anticlockwise). What is the direction of the net magnetic field at their common center O?",
+          "options": [
+            "Perpendicularly out of the page toward the viewer",
+            "Perpendicularly into the page away from the viewer",
+            "Zero net magnetic field at the center",
+            "Horizontally to the right"
+          ],
+          "correctIndex": 1,
+          "hint": "Magnetic field at the center of a loop is inversely proportional to its radius (B ∝ I/R), so the smaller inner loop dominates.",
+          "explanation": "Loop X (radius r) generates twice the magnetic field of loop Y (radius 2r). By the right-hand thumb rule, clockwise current in X directs the dominant magnetic field perpendicularly into the page.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Net Field of Opposite Concentric Current Loops",
+          "studyTip": "Because B ∝ I/r, the smaller-radius loop dominates at the center; apply the right-hand thumb rule to that dominant loop."
+        },
+        {
+          "id": 19,
+          "question": "Why is soft iron preferred over hard steel as the core material inside an electromagnet?",
+          "options": [
+            "Soft iron is lighter than aluminium",
+            "Soft iron magnetizes strongly when solenoid current flows and demagnetizes almost completely as soon as current is switched off, whereas steel retains permanent magnetism",
+            "Steel is a non-magnetic insulator",
+            "Soft iron prevents electric current from overheating the copper coil"
+          ],
+          "correctIndex": 1,
+          "hint": "Electromagnets must be able to switch their magnetic attraction on and off rapidly.",
+          "explanation": "Soft iron possesses high magnetic permeability and low retentivity, making it ideal for temporary electromagnets, unlike hard steel which forms permanent magnets.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Why Soft Iron Makes Better Electromagnet Cores",
+          "studyTip": "Soft iron magnetizes intensely and loses magnetism immediately when current stops, whereas hard steel stays permanently magnetized."
+        },
+        {
+          "id": 20,
+          "question": "A straight conductor of length L carrying steady current I is placed in a uniform magnetic field B. Under which two orientations does the wire experience (i) maximum magnetic force and (ii) zero magnetic force?",
+          "options": [
+            "(i) Parallel (0°) to field; (ii) Perpendicular (90°) to field",
+            "(i) Perpendicular (90°) to field; (ii) Parallel (0°) or anti-parallel (180°) to field",
+            "(i) At 45° to field; (ii) Perpendicular (90°) to field",
+            "Force is identical at all angles"
+          ],
+          "correctIndex": 1,
+          "hint": "Magnetic force is maximum when current and field vectors are orthogonal and vanishes when they are collinear.",
+          "explanation": "Experimentally, the deflecting force on a current-carrying wire is greatest at right angles to the magnetic field and drops to zero when aligned parallel or anti-parallel to the field.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Maximum vs Zero Magnetic Force on Conductor",
+          "studyTip": "Force on a current-carrying wire peaks at 90° to the magnetic field and drops to zero when parallel or anti-parallel (0° / 180°)."
+        },
+        {
+          "id": 21,
+          "question": "Two long, parallel straight wires A and B placed side by side carry steady direct currents in the same direction. Using Maxwell's right-hand thumb rule and Fleming's left-hand rule, how do wires A and B interact?",
+          "options": [
+            "They repel each other",
+            "They attract each other",
+            "They exert zero magnetic force on each other",
+            "They rotate perpendicularly to each other"
+          ],
+          "correctIndex": 1,
+          "hint": "Find the direction of wire A's magnetic field at wire B using the right-hand thumb rule, then apply Fleming's left-hand rule to wire B.",
+          "explanation": "Wire A's magnetic field at wire B points into the page; applying Fleming's left-hand rule to wire B's parallel current yields a force directed toward wire A, producing mutual attraction.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Force Between Parallel Like-Current Conductors",
+          "studyTip": "Use right-hand rule from Wire A to locate B_A at Wire B, then Fleming's left-hand rule to verify mutual attraction."
+        },
+        {
+          "id": 22,
+          "question": "An electron enters a uniform magnetic field directed perpendicularly out of the page (toward the viewer) with initial velocity directed horizontally to the right. Because the magnetic force acts continuously perpendicular to the electron's velocity, what trajectory does the electron follow inside the field?",
+          "options": [
+            "A straight line downward",
+            "An anticlockwise circular path curving upward",
+            "A clockwise circular path curving downward",
+            "A parabolic path to the left"
+          ],
+          "correctIndex": 1,
+          "hint": "Conventional current points left (opposite to rightward electron motion), and field points out of the page—apply Fleming's left-hand rule.",
+          "explanation": "Pointing the left forefinger out of the page and middle finger left (conventional current) directs the thumb upward, bending the electron upward into an anticlockwise circular trajectory.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Deflection Path of Electron in Uniform Magnetic Field",
+          "studyTip": "Point middle finger opposite to the electron's velocity (for conventional current) in Fleming's left-hand rule to find initial curvature."
+        },
+        {
+          "id": 23,
+          "question": "Why must an on/off switch and safety fuse always be wired in series with the live wire rather than the neutral wire?",
+          "options": [
+            "Switches do not work on alternating current in the neutral wire",
+            "If placed in the neutral wire, switching off an appliance stops current flow but leaves the appliance's internal circuitry connected to the 220 V live wire, creating a fatal electric shock hazard",
+            "Placing a fuse in the neutral wire doubles electricity consumption",
+            "Neutral wires have higher resistance than live wires"
+          ],
+          "correctIndex": 1,
+          "hint": "Isolating an appliance safely requires disconnecting it from the high-potential live supply.",
+          "explanation": "Wiring switches and fuses in the live line guarantees that opening the circuit completely isolates the appliance from the 220 V potential.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Live-Wire Placement of Switches & Fuses",
+          "studyTip": "Opening a neutral switch stops current but leaves internal wiring live at 220 V; switches and fuses belong exclusively on the live wire."
+        },
+        {
+          "id": 24,
+          "question": "In Indian domestic wiring, two separate parallel circuits are commonly provided: a 15 A power rating circuit and a 5 A lighting rating circuit. Why is this separation necessary?",
+          "options": [
+            "Lighting appliances run on DC while power appliances run on AC",
+            "Heavy appliances (geysers, heaters, irons) draw currents exceeding 5 A and require thicker wires on the 15 A circuit to prevent overheating, whereas low-power bulbs and fans operate safely on the 5 A circuit",
+            "The 5 A circuit operates at 110 V while the 15 A circuit operates at 440 V",
+            "To eliminate the need for an earth wire on lighting circuits"
+          ],
+          "correctIndex": 1,
+          "hint": "Higher current loads require thicker conductors and higher-rated fuses to avoid Joule overheating.",
+          "explanation": "Separating high-current power loads (15 A) from low-current lighting/fan loads (5 A) prevents overloading and matches wire thickness to current demand.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "15 A Power vs 5 A Lighting Domestic Circuits",
+          "studyTip": "Separate 15 A circuits use thicker gauge wire for heavy heating loads so 5 A lighting circuits don't overheat or trip."
+        },
+        {
+          "id": 25,
+          "question": "Twelve identical metallic wires, each of resistance r = 12 Ω, are soldered together to form the edges of a regular cube. What is the equivalent resistance between two diagonally opposite corners (body diagonal) of the cube?",
+          "options": [
+            "6 Ω",
+            "8 Ω",
+            "10 Ω",
+            "12 Ω"
+          ],
+          "correctIndex": 2,
+          "hint": "By symmetry, current entering one corner splits equally into 3 edges (r/3), divides into 6 middle edges (r/6), and reconverges through 3 exit edges (r/3), giving R_eq = 5/6r.",
+          "explanation": "Summing the three symmetric series stages gives R_eq = r/3 + r/6 + r/3 = 5/6r = 5/6 × 12 Ω = 10 Ω.",
+          "chapter": "Electricity",
+          "topic": "Symmetric Cube Diagonal Resistance Network",
+          "studyTip": "Divide the body diagonal into 3 parallel entry edges (r/3), 6 middle edges (r/6), and 3 exit edges (r/3) to get 5r/6."
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "Solid potassium chlorate (KClO₃) decomposes upon heating in the presence of manganese dioxide (MnO₂) catalyst into potassium chloride (KCl) and oxygen gas (O₂). In the balanced chemical equation with smallest whole-number coefficients, what is the sum of all reactant and product coefficients (excluding the catalyst)?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctIndex": 2,
+          "hint": "Balance oxygen atoms first by placing 2 before KClO₃ and 3 before O₂.",
+          "explanation": "The balanced equation is 2KClO₃(s) —[MnO₂]→ 2KCl(s) + 3O₂(g). Summing the stoichiometric coefficients gives 2 + 2 + 3 = 7.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Balancing Catalytic Chlorate Decomposition",
+          "studyTip": "Balance O atoms first (LCM of 3 and 2 = 6), giving 2KClO₃ → 2KCl + 3O₂, and exclude catalysts from stoichiometric sums."
+        },
+        {
+          "id": 2,
+          "question": "During the electrolysis of water using inert electrodes, why is the volume of gas collected over the cathode exactly double the volume of gas collected over the anode, and why are a few drops of dilute H₂SO₄ added beforehand?",
+          "options": [
+            "2H₂O → 2H₂ + O₂ yields 2 volumes of H₂ at the cathode per 1 volume of O₂ at the anode; dilute H₂SO₄ increases electrical conductivity by providing free ions",
+            "Oxygen dissolves completely in water while hydrogen does not; H₂SO₄ cools the water",
+            "O₂ is liberated at the cathode and H₂ at the anode; H₂SO₄ acts as a catalyst",
+            "Hydrogen gas expands twice as fast as oxygen gas at room temperature"
+          ],
+          "correctIndex": 0,
+          "hint": "Look at the 2 : 1 molar ratio of H₂ to O₂ in water's formula (H₂O) and remember pure water is a poor conductor.",
+          "explanation": "Electrolysis splits water into hydrogen (cathode) and oxygen (anode) in a 2 : 1 volume ratio, while dilute sulfuric acid supplies mobile ions so current flows smoothly.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Water Electrolysis Gas Volume Ratio & Electrolyte",
+          "studyTip": "2H₂O → 2H₂ + O₂ gives a 2:1 cathode-to-anode volume ratio; dilute H₂SO₄ adds ions since pure water is poorly conductive."
+        },
+        {
+          "id": 3,
+          "question": "Silver ornaments turn black and copper vessels develop a green coating when exposed to damp air over time. What are the exact chemical formulas of the black tarnish on silver and the green patina on copper respectively?",
+          "options": [
+            "Ag₂O and CuO",
+            "Ag₂S and CuCO₃ · Cu(OH)₂",
+            "AgCl and CuSO₄",
+            "AgNO₃ and Cu₂S"
+          ],
+          "correctIndex": 1,
+          "hint": "Silver reacts with trace sulfur compounds (H₂S) in air, while copper reacts with moist CO₂ and O₂ to form basic copper carbonate.",
+          "explanation": "Silver forms black silver sulfide (Ag₂S), and copper acquires a green coating of basic copper carbonate [CuCO₃ · Cu(OH)₂].",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Tarnish on Silver & Patina on Copper",
+          "studyTip": "Remember black silver tarnish is Ag₂S (from trace H₂S) and green copper patina is basic copper carbonate CuCO₃·Cu(OH)₂."
+        },
+        {
+          "id": 4,
+          "question": "Every precipitation reaction is a double displacement reaction, yet not every double displacement reaction forms a precipitate. Which reaction is a double displacement reaction that produces NO solid precipitate?",
+          "options": [
+            "AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)",
+            "Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s) + 2NaCl(aq)",
+            "NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)",
+            "Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)"
+          ],
+          "correctIndex": 2,
+          "hint": "Neutralization between a strong acid and a strong base exchanges ions to produce soluble salt and liquid water.",
+          "explanation": "In acid-base neutralization, Na⁺ pairs with Cl⁻ (soluble) and H⁺ pairs with OH⁻ to form liquid water (H₂O), involving ion exchange without forming any insoluble precipitate.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Double Displacement Without Precipitation",
+          "studyTip": "Strong acid + strong base neutralization exchanges ions cleanly into soluble salt + liquid H₂O with zero solid precipitate."
+        },
+        {
+          "id": 5,
+          "question": "Heating solid calcium carbonate (CaCO₃) evolves colorless gas 'X'. When gas 'X' is bubbled briefly through lime water, a white precipitate forms, which redissolves to give a clear solution when excess gas 'X' is passed. Identify gas 'X' and the soluble compound in the final clear solution:",
+          "options": [
+            "CO; Ca(OH)₂",
+            "CO₂; Ca(HCO₃)₂",
+            "SO₂; CaSO₃",
+            "O₂; CaO"
+          ],
+          "correctIndex": 1,
+          "hint": "Excess carbon dioxide converts insoluble calcium carbonate into soluble calcium hydrogen carbonate in water.",
+          "explanation": "Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l) causes initial milkiness, and CaCO₃(s) + H₂O(l) + CO₂(g) → Ca(HCO₃)₂(aq) clears the solution.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Lime Water Test & Excess CO₂ Clearing",
+          "studyTip": "Brief CO₂ forms insoluble white CaCO₃; excess CO₂ converts it into soluble calcium hydrogen carbonate Ca(HCO₃)₂."
+        },
+        {
+          "id": 6,
+          "question": "Which group consists exclusively of olfactory indicators (substances whose characteristic odor changes in acidic versus basic media)?",
+          "options": [
+            "Litmus, turmeric, and phenolphthalein",
+            "Vanilla essence, finely chopped onion, and clove oil",
+            "Methyl orange, red cabbage juice, and petunia petals",
+            "Hydrangea petals, geranium, and methyl red"
+          ],
+          "correctIndex": 1,
+          "hint": "Olfactory indicators rely on the sense of smell rather than visual color changes.",
+          "explanation": "Vanilla, onion, and clove oil retain their characteristic smells in acidic solutions but lose their odor when treated with strong bases like NaOH.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Olfactory Acid-Base Indicators",
+          "studyTip": "Vanilla, chopped onion, and clove oil signal bases by losing their characteristic smell rather than changing visual color."
+        },
+        {
+          "id": 7,
+          "question": "When granulated zinc metal is warmed with aqueous sodium hydroxide (NaOH) solution, hydrogen gas is evolved along with a soluble sodium salt. What is the exact chemical formula of this salt?",
+          "options": [
+            "Zn(OH)₂",
+            "Na₂ZnO₂",
+            "NaZnO",
+            "ZnNa₂O₃"
+          ],
+          "correctIndex": 1,
+          "hint": "Write the balanced equation: Zn(s) + 2NaOH(aq) → Salt + H₂(g).",
+          "explanation": "Zinc reacts with hot aqueous sodium hydroxide to form sodium zincate (Na₂ZnO₂) and hydrogen gas.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Reaction of Zinc with Hot Alkali",
+          "studyTip": "Amphoteric zinc reacts with hot NaOH to form soluble sodium zincate (Na₂ZnO₂) plus H₂ gas."
+        },
+        {
+          "id": 8,
+          "question": "Gaseous non-metallic oxides such as carbon dioxide (CO₂) and sulfur dioxide (SO₂) react with aqueous bases like Ca(OH)₂ or NaOH to yield salt and water. What does this behavior establish?",
+          "options": [
+            "Non-metallic oxides are basic in nature",
+            "Non-metallic oxides are acidic in nature",
+            "Non-metallic oxides are neutral salts",
+            "Non-metallic oxides are amphoteric metals"
+          ],
+          "correctIndex": 1,
+          "hint": "Any substance that reacts with a base to produce salt and water behaves as an acid.",
+          "explanation": "Because non-metallic oxides neutralize bases to form salt and water, they are classified as acidic oxides.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Acidic Nature of Non-Metallic Oxides",
+          "studyTip": "Because non-metal oxides like CO₂ and SO₂ neutralize bases to produce salt + water, they behave as acidic oxides."
+        },
+        {
+          "id": 9,
+          "question": "Four beakers contain aqueous solutions of glucose (C₆H₁₂O₆), ethanol (C₂H₅OH), hydrochloric acid (HCl), and calcium hydroxide [Ca(OH)₂], each wired in series with a 6 V battery and an indicator bulb. In which beakers will the bulb glow?",
+          "options": [
+            "All four beakers",
+            "Only the HCl and Ca(OH)₂ beakers",
+            "Only the glucose and ethanol beakers",
+            "Only the HCl beaker"
+          ],
+          "correctIndex": 1,
+          "hint": "Electrical conduction in aqueous solution requires dissociation into free mobile ions.",
+          "explanation": "HCl and Ca(OH)₂ ionize in water to supply mobile ions that carry electric current, whereas glucose and ethanol remain neutral covalent molecules.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Ionization & Conductivity of Aqueous Solutions",
+          "studyTip": "Acids and soluble bases dissociate into free ions to light a bulb, while covalent organics like glucose and ethanol stay non-conducting."
+        },
+        {
+          "id": 10,
+          "question": "A honeybee sting injects acidic methanoic acid into the skin, whereas a wasp sting injects an alkaline venom. Which pair of mild household substances safely relieves a bee sting and a wasp sting respectively?",
+          "options": [
+            "Vinegar for bee sting; baking soda for wasp sting",
+            "Baking soda (NaHCO₃) for bee sting; vinegar (dilute CH₃COOH) for wasp sting",
+            "Concentrated NaOH for bee sting; concentrated HCl for wasp sting",
+            "Common salt for both stings"
+          ],
+          "correctIndex": 1,
+          "hint": "Neutralize an acidic sting with a mild base and an alkaline sting with a mild edible acid.",
+          "explanation": "Mildly basic baking soda neutralizes methanoic acid from a bee sting, while mildly acidic vinegar neutralizes the alkaline venom of a wasp sting.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Neutralizing Acidic Bee & Alkaline Wasp Stings",
+          "studyTip": "Relieve acidic bee stings with mild base (baking soda) and alkaline wasp stings with mild acid (vinegar)."
+        },
+        {
+          "id": 11,
+          "question": "Which common salt contains 10 molecules of water of crystallization per formula unit, and how is it obtained from sodium chloride?",
+          "options": [
+            "Gypsum (CaSO₄ · 2H₂O)",
+            "Washing soda (Na₂CO₃ · 10H₂O); obtained by heating baking soda (NaHCO₃) to form sodium carbonate and recrystallizing from water",
+            "Blue vitriol (CuSO₄ · 5H₂O)",
+            "Baking soda (NaHCO₃ · 10H₂O)"
+          ],
+          "correctIndex": 1,
+          "hint": "Recrystallization of anhydrous sodium carbonate (Na₂CO₃) yields washing soda decahydrate.",
+          "explanation": "Sodium carbonate prepared from NaCl via NaHCO₃ recrystallizes with 10 water molecules to form washing soda (Na₂CO₃ · 10H₂O).",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Washing Soda Decahydrate Preparation",
+          "studyTip": "Thermal decomposition of baking soda gives Na₂CO₃, which recrystallizes from water with 10 H₂O molecules as washing soda."
+        },
+        {
+          "id": 12,
+          "question": "Iron does not react with cold or hot liquid water, but red-hot iron reacts with steam to form a magnetic oxide and hydrogen gas. Which balanced chemical equation represents this reaction?",
+          "options": [
+            "Fe(s) + H₂O(g) → FeO(s) + H₂(g)",
+            "2Fe(s) + 3H₂O(g) → Fe₂O₃(s) + 3H₂(g)",
+            "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)",
+            "2Fe(s) + 2H₂O(g) → 2FeOH(s) + H₂(g)"
+          ],
+          "correctIndex": 2,
+          "hint": "Iron reacts with steam to produce ferrosoferric oxide (Fe₃O₄).",
+          "explanation": "Passing steam over heated iron yields Fe₃O₄ and H₂ gas according to 3Fe + 4H₂O → Fe₃O₄ + 4H₂.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Reaction of Red-Hot Iron with Steam",
+          "studyTip": "Hot iron reacts only with steam (not cold/hot water) to produce magnetic oxide Fe₃O₄ and H₂ gas."
+        },
+        {
+          "id": 13,
+          "question": "Match each exceptional element with its anomalous physical property:\n(i) Gallium and Cesium\n(ii) Graphite\n(iii) Sodium and Potassium\n(iv) Diamond",
+          "options": [
+            "(i) Conduct electricity; (ii) Melt on palm; (iii) Hardest substance; (iv) Cut with a knife",
+            "(i) Metals that melt on the palm of a hand; (ii) Non-metal that conducts electricity; (iii) Metals soft enough to cut with a knife; (iv) Non-metal with the highest known melting point and hardness",
+            "(i) Liquid at 0°C; (ii) Magnetic non-metal; (iii) Highest density metals; (iv) Good electrical conductor",
+            "(i) Brittle non-metals; (ii) Insulator; (iii) High melting point metals; (iv) Liquid allotrope"
+          ],
+          "correctIndex": 1,
+          "hint": "Gallium and cesium have melting points just above room temperature (~302 K and ~301 K).",
+          "explanation": "Gallium and cesium melt from body heat; graphite is a conductive carbon allotrope; alkali metals are soft and low-density; diamond is an ultra-hard carbon allotrope with a very high melting point.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Exceptions to Physical Properties of Metals & Non-Metals",
+          "studyTip": "Drill the NCERT exceptions: Ga/Cs low melting point, graphite conductive, Na/K knife-soft, diamond hardest high-melting non-metal."
+        },
+        {
+          "id": 14,
+          "question": "Element X has atomic number 19 and element Y has atomic number 8. What is the chemical formula of the compound formed between X and Y, and what are its characteristic properties?",
+          "options": [
+            "XY₂; covalent gas at room temperature",
+            "X₂Y; ionic crystalline solid with a high melting point, soluble in water, and conductive in molten/aqueous states",
+            "XY; insoluble metallic alloy",
+            "X₂Y₃; covalent solid with low boiling point"
+          ],
+          "correctIndex": 1,
+          "hint": "X (2,8,8,1) has valency 1 (cation X⁺) and Y (2,6) has valency 2 (anion Y²⁻).",
+          "explanation": "Two atoms of X each transfer 1 electron to one atom of Y, forming ionic compound X₂Y (K₂O) with strong inter-ionic electrostatic attraction.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Ionic Compound Formula from Atomic Numbers",
+          "studyTip": "Find valence shells first: X (2,8,8,1 → X⁺) and Y (2,6 → Y²⁻) balance charges cleanly as X₂Y."
+        },
+        {
+          "id": 15,
+          "question": "Why are carbonate and sulfide ores of moderately reactive metals such as zinc, iron, and lead converted into metal oxides prior to reduction with carbon?",
+          "options": [
+            "Metal oxides are cheaper to transport than sulfide ores",
+            "It is thermodynamically much easier to obtain a free metal by reducing its oxide with carbon than by reducing a metal sulfide or carbonate directly",
+            "Carbon reacts explosively with carbonate ores",
+            "Metal sulfides cannot be heated above 100°C"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the ease of reducing ZnO with carbon versus reducing ZnS or ZnCO₃ directly.",
+          "explanation": "Roasting (for sulfides) and calcination (for carbonates) yield metal oxides, which readily lose oxygen when heated with reducing agents like carbon.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Converting Sulfide & Carbonate Ores to Oxides",
+          "studyTip": "Roast sulfides and calcine carbonates into metal oxides because carbon reduction of oxides is far easier than reducing sulfides/carbonates directly."
+        },
+        {
+          "id": 16,
+          "question": "Aluminium cannot be extracted by heating alumina (Al₂O₃) with carbon because aluminium has a greater affinity for oxygen than carbon. Instead, it is extracted by electrolytic reduction of molten alumina. Where is pure molten aluminium collected, and what is liberated at the other electrode?",
+          "options": [
+            "Collected at the anode; hydrogen gas at the cathode",
+            "Collected at the cathode; oxygen gas at the anode",
+            "Collected at the cathode; chlorine gas at the anode",
+            "Collected at both electrodes equally"
+          ],
+          "correctIndex": 1,
+          "hint": "Positively charged Al³⁺ ions are attracted to the negatively charged electrode (cathode).",
+          "explanation": "Al³⁺ ions gain electrons at the cathode to deposit pure molten aluminium, while O²⁻ ions lose electrons at the anode to form oxygen gas.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Electrolytic Reduction of Molten Alumina",
+          "studyTip": "Al³⁺ ions gain electrons at the cathode to form molten Al, while O²⁻ ions oxidize at the anode into O₂ gas."
+        },
+        {
+          "id": 17,
+          "question": "Which option accurately matches each standard industrial alloy with its exact constituent metals?",
+          "options": [
+            "Brass: Cu + Sn; Bronze: Cu + Zn; Solder: Pb + Fe",
+            "Brass: Cu + Zn; Bronze: Cu + Sn; Solder: Pb + Sn",
+            "Brass: Fe + Zn; Bronze: Cu + Pb; Solder: Sn + Zn",
+            "Brass: Cu + Ni; Bronze: Cu + Al; Solder: Hg + Ag"
+          ],
+          "correctIndex": 1,
+          "hint": "Brass combines copper and zinc; bronze combines copper and tin; solder combines lead and tin.",
+          "explanation": "Brass (Cu + Zn) and bronze (Cu + Sn) are poor electrical conductors compared to pure copper, while solder (Pb + Sn) has a low melting point ideal for joining electrical wires.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Compositions of Brass, Bronze, and Solder",
+          "studyTip": "Match Brass = Cu + Zn, Bronze = Cu + Sn, and low-melting Solder = Pb + Sn."
+        },
+        {
+          "id": 18,
+          "question": "Which two atomic properties of carbon enable it to form millions of stable organic compounds, whereas silicon (directly below carbon in Group 14) forms only reactive chains of 7 or 8 atoms?",
+          "options": [
+            "Radioactivity and metallic bonding",
+            "Catenation (forming strong, stable C-C bonds due to carbon's small atomic size) and tetravalency (valency of 4)",
+            "Ionic crystal formation and low electronegativity",
+            "Ability to form C⁴⁺ ions easily in water"
+          ],
+          "correctIndex": 1,
+          "hint": "Carbon's small nucleus holds shared electron pairs very tightly compared to larger silicon atoms.",
+          "explanation": "Strong self-linking (catenation) enabled by carbon's small atomic radius, combined with tetravalency, allows carbon to build diverse, stable chains, branches, and rings.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Catenation & Tetravalency of Carbon",
+          "studyTip": "Carbon's small atomic size yields uniquely strong C–C bonds (catenation), unlike larger Si atoms whose chains remain unstable."
+        },
+        {
+          "id": 19,
+          "question": "What is the molecular formula of cyclopentane, and how many total single covalent bonds are present in a single molecule of cyclopentane?",
+          "options": [
+            "C₅H₁₂; 16 single bonds",
+            "C₅H₁₀; 15 single bonds",
+            "C₅H₈; 13 single bonds",
+            "C₅H₁₀; 10 single bonds"
+          ],
+          "correctIndex": 1,
+          "hint": "Cyclopentane is a saturated 5-carbon ring where each carbon is bonded to 2 adjacent carbons and 2 hydrogen atoms.",
+          "explanation": "Cyclopentane (C₅H₁₀) contains 5 C-C ring bonds plus 10 C-H bonds, totaling 15 single covalent bonds.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Cyclopentane Formula & Total Covalent Bonds",
+          "studyTip": "In C_n H_{2n} saturated rings, count n C–C bonds plus 2n C–H bonds (5 + 10 = 15 single bonds in cyclopentane)."
+        },
+        {
+          "id": 20,
+          "question": "When the air inlets at the base of a household gas stove become clogged with soot and grease, the flame turns yellow and deposits black soot on the bottom of cooking pots. What causes this?",
+          "options": [
+            "Excess oxygen cools down the burner flame",
+            "Insufficient air supply causes incomplete combustion of hydrocarbons, producing glowing unburnt carbon particles (soot) and wasting fuel",
+            "Soot is formed by complete oxidation of carbon dioxide",
+            "Blocked air holes convert methane into ethanol"
+          ],
+          "correctIndex": 1,
+          "hint": "Clean blue combustion requires adequate oxygen mixing through the burner's air holes.",
+          "explanation": "Restricted air intake starves the flame of oxygen, leading to incomplete combustion that produces a luminous yellow sooty flame.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Clogged Air Inlets & Incomplete Combustion",
+          "studyTip": "Blocking air holes restricts O₂, turning complete blue combustion into incomplete yellow smoky combustion that wastes fuel."
+        },
+        {
+          "id": 21,
+          "question": "Burning fossil fuels such as coal and petroleum releases oxides of sulfur and nitrogen into the atmosphere. How do these gaseous pollutants damage historical marble monuments?",
+          "options": [
+            "They react with sunlight to form solid calcium sulfate dust",
+            "They dissolve in atmospheric moisture to form acid rain (sulfuric and nitric acids), which reacts chemically with calcium carbonate (CaCO₃) in marble",
+            "They freeze water inside marble pores",
+            "They reduce calcium carbonate into metallic calcium"
+          ],
+          "correctIndex": 1,
+          "hint": "Acid rain corrodes basic calcium carbonate stone.",
+          "explanation": "Sulfur and nitrogen oxides form acidic rainwater that reacts with marble (CaCO₃), causing surface erosion known as marble cancer.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Acid Rain Erosion of Marble Monuments",
+          "studyTip": "Sulfur and nitrogen oxides dissolve in rain as H₂SO₄/HNO₃, reacting chemically with CaCO₃ marble."
+        },
+        {
+          "id": 22,
+          "question": "When a small piece of dry sodium metal is dropped into pure ethanol (CH₃CH₂OH), steady bubbles of gas are released. What are the exact chemical products formed?",
+          "options": [
+            "Sodium hydroxide (NaOH) and ethane (C₂H₆)",
+            "Sodium ethoxide (CH₃CH₂ONa) and hydrogen gas (H₂)",
+            "Sodium ethanoate (CH₃COONa) and carbon dioxide (CO₂)",
+            "Ethene (C₂H₄) and sodium hydride (NaH)"
+          ],
+          "correctIndex": 1,
+          "hint": "Sodium replaces the acidic -OH hydrogen atom of ethanol: 2Na + 2CH₃CH₂OH → 2CH₃CH₂ONa + H₂.",
+          "explanation": "Alcohols react with active sodium metal to liberate H₂ gas and form metal alkoxide salts (sodium ethoxide).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Reaction of Ethanol with Sodium Metal",
+          "studyTip": "Active sodium replaces ethanol's hydroxyl hydrogen to liberate H₂ gas and form sodium ethoxide (CH₃CH₂ONa)."
+        },
+        {
+          "id": 23,
+          "question": "Compare the products formed when ethanoic acid (CH₃COOH) reacts with (i) aqueous sodium hydroxide (NaOH) and (ii) solid sodium carbonate (Na₂CO₃):",
+          "options": [
+            "Both reactions produce only sodium ethanoate and hydrogen gas",
+            "Both reactions form sodium ethanoate (CH₃COONa) and water, while reaction (ii) with Na₂CO₃ additionally evolves carbon dioxide gas (CO₂)",
+            "Reaction (i) forms an ester; reaction (ii) forms ethanol",
+            "Reaction (i) evolves CO₂; reaction (ii) forms only water"
+          ],
+          "correctIndex": 1,
+          "hint": "Acid + Base → Salt + Water, whereas Acid + Metal Carbonate → Salt + Water + Carbon dioxide.",
+          "explanation": "Neutralization with NaOH yields CH₃COONa + H₂O, while reaction with Na₂CO₃ yields 2CH₃COONa + H₂O + CO₂↑.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Ethanoic Acid with NaOH vs Na₂CO₃",
+          "studyTip": "Neutralization with NaOH gives salt + water, whereas carbonate reaction adds brisk CO₂ effervescence."
+        },
+        {
+          "id": 24,
+          "question": "What is the correct IUPAC name of the organic compound CH₃-CH₂-CH₂-CO-CH₃?",
+          "options": [
+            "Pentanal",
+            "Pentan-2-one",
+            "Pentan-3-one",
+            "Pentanoic acid"
+          ],
+          "correctIndex": 1,
+          "hint": "Number the 5-carbon chain from the end closer to the -CO- ketone functional group so it receives the lowest locant number.",
+          "explanation": "A 5-carbon chain with a ketone carbonyl group at carbon-2 is named pentan-2-one.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "IUPAC Naming of Ketones",
+          "studyTip": "Number the longest carbon chain from the end nearest the –CO– carbonyl group to give it the lowest locant."
+        },
+        {
+          "id": 25,
+          "question": "Why is mechanical agitation (scrubbing, beating, or churning in a washing machine) essential after soap micelles encapsulate oily dirt particles in water?",
+          "options": [
+            "Agitation breaks covalent bonds inside grease molecules",
+            "Negatively charged ionic heads on the outer surfaces of soap micelles repel one another so oil droplets remain suspended as an emulsion; mechanical agitation dislodges these droplets from fabric fibers so they rinse away cleanly",
+            "Agitation heats the water above 100°C",
+            "Agitation converts hard water into soft water"
+          ],
+          "correctIndex": 1,
+          "hint": "Micelles form a stable colloidal emulsion in water, but physical motion frees the trapped droplets from cloth fibers.",
+          "explanation": "Electrostatic repulsion between charged micelle exteriors prevents oil droplets from coalescing, while agitation detaches the micelle-trapped dirt from the cloth surface.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Micelle Repulsion & Mechanical Agitation",
+          "studyTip": "Ionic micelle heads stabilize emulsified oil droplets by repulsion, while scrubbing/agitation dislodges them from fabric fibers."
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "title": "Biology",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "In the bell-jar photosynthesis experiment, two healthy destarched potted plants are kept under sunlight on glass plates—one beside a watch-glass containing potassium hydroxide (KOH) and the other without KOH. Why does a leaf from the KOH jar fail to turn blue-black when tested with iodine?",
+          "options": [
+            "KOH vapor bleaches chlorophyll pigments directly inside chloroplasts",
+            "KOH absorbs carbon dioxide inside the sealed jar, preventing photosynthetic starch synthesis",
+            "KOH blocks all visible light wavelengths from passing through the glass bell jar",
+            "KOH accelerates cellular respiration so all starch is consumed immediately"
+          ],
+          "correctIndex": 1,
+          "hint": "Potassium hydroxide is a strong alkali that chemically traps acidic CO₂ gas from the enclosed air.",
+          "explanation": "By absorbing CO₂ inside the bell jar, KOH deprives the plant of the raw material needed to synthesize carbohydrates, demonstrating that CO₂ is essential for photosynthesis.",
+          "chapter": "Life Processes",
+          "topic": "KOH Bell-Jar CO₂ Requirement Experiment",
+          "studyTip": "KOH chemically absorbs enclosed CO₂, proving plants cannot synthesize starch without atmospheric carbon dioxide."
+        },
+        {
+          "id": 2,
+          "question": "How do the inner intestinal villi maximize nutrient absorption in humans, and what happens to the absorbed nutrients immediately afterward?",
+          "options": [
+            "Villi secrete hydrochloric acid to dissolve fats; nutrients pass directly into the colon",
+            "Finger-like villi vastly increase absorptive surface area and are richly supplied with blood vessels that transport absorbed food to every cell for energy, tissue building, and repair",
+            "Villi contract peristaltically to pump undigested fiber into the liver",
+            "Villi absorb only water while proteins diffuse through the stomach wall"
+          ],
+          "correctIndex": 1,
+          "hint": "Connect increased surface area and dense capillary networks to cellular assimilation.",
+          "explanation": "Villi expand the surface area of the small intestine and carry absorbed nutrients via their dense blood capillary network to body tissues for energy release, growth, and tissue repair.",
+          "chapter": "Life Processes",
+          "topic": "Small Intestine Villi & Nutrient Assimilation",
+          "studyTip": "Villi expand surface area and feed dense capillaries that distribute absorbed nutrients for energy, growth, and repair."
+        },
+        {
+          "id": 3,
+          "question": "Why does simple diffusion across the general body surface fail to meet the oxygen requirements of large multicellular animals like humans, necessitating specialized respiratory pigments like hemoglobin?",
+          "options": [
+            "Human skin is completely impermeable to all gases",
+            "Diffusion over macroscopic body distances is far too slow (taking years for oxygen to diffuse from lungs to toes), so hemoglobin in RBCs binds O₂ with high affinity for rapid vascular transport",
+            "Carbon dioxide is heavier than oxygen and sinks to the feet",
+            "Cellular mitochondria cannot use dissolved oxygen unless it is bound to iron"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the speed of molecular diffusion over millimeters versus meters.",
+          "explanation": "Because simple diffusion cannot deliver oxygen rapidly across large body volumes, respiratory pigments like hemoglobin pick up O₂ in lung alveoli and carry it via circulating blood to distant tissues.",
+          "chapter": "Life Processes",
+          "topic": "Limits of Diffusion & Role of Hemoglobin",
+          "studyTip": "Diffusion takes years across large animals, so hemoglobin binds O₂ inside RBCs for fast circulatory delivery."
+        },
+        {
+          "id": 4,
+          "question": "If a newborn infant has a congenital ventricular septal defect (an opening in the muscular septum separating the left and right ventricles), what immediate physiological consequence occurs?",
+          "options": [
+            "Deoxygenated blood stops entering the right atrium completely",
+            "Oxygenated blood in the left ventricle mixes with deoxygenated blood in the right ventricle, lowering the oxygen saturation of blood pumped to systemic organs",
+            "Blood flows backward from the aorta into the pulmonary veins",
+            "Lymphatic fluid enters the left atrium directly"
+          ],
+          "correctIndex": 1,
+          "hint": "Complete ventricular separation prevents oxygen-rich and oxygen-poor blood from mixing.",
+          "explanation": "An interventricular opening permits mixing of oxygenated and deoxygenated blood, reducing oxygen delivery efficiency to metabolically demanding body tissues.",
+          "chapter": "Life Processes",
+          "topic": "Consequence of Ventricular Septal Defect",
+          "studyTip": "Mixing oxygenated left-ventricular and deoxygenated right-ventricular blood lowers arterial oxygen delivery to tissues."
+        },
+        {
+          "id": 5,
+          "question": "Which contrast accurately distinguishes transport in xylem vessels/tracheids from translocation in phloem sieve tubes?",
+          "options": [
+            "Xylem uses ATP energy to pump water downward; phloem relies on passive evaporation",
+            "Xylem conducts water and minerals upward via physical forces (root pressure and transpiration pull) through dead hollow conduits, whereas phloem translocates sucrose and amino acids both upward and downward using ATP energy through living sieve tubes",
+            "Both xylem and phloem transport water and sucrose exclusively upward",
+            "Phloem consists of dead lignified cells, whereas xylem consists of living companion cells"
+          ],
+          "correctIndex": 1,
+          "hint": "Contrast passive physical forces in dead xylem elements with ATP-driven bidirectional transport in living phloem.",
+          "explanation": "Xylem relies on physical osmotic and transpirational forces in dead tubes, whereas phloem actively loads sucrose using ATP to drive bidirectional flow via osmotic pressure gradients.",
+          "chapter": "Life Processes",
+          "topic": "Xylem Physical Flow vs Phloem Active Translocation",
+          "studyTip": "Dead xylem moves water upward via physical transpiration pull, whereas living phloem uses ATP to move sucrose bidirectionally."
+        },
+        {
+          "id": 6,
+          "question": "Unlike animals, plants lack specialized excretory organs. How do terrestrial plants eliminate excess water, gaseous metabolic wastes, and non-gaseous waste products?",
+          "options": [
+            "By pumping liquid urea out through root hairs into the soil",
+            "Excess water exits via transpiration; O₂ and CO₂ diffuse through stomata; solid/liquid wastes are stored in cellular vacuoles, shed in falling dead leaves, or stored as resins and gums in old xylem",
+            "By digesting all waste products inside chloroplasts at night",
+            "By excreting uric acid crystals through flower petals"
+          ],
+          "correctIndex": 1,
+          "hint": "Plants use transpiration, stomatal diffusion, vacuolar storage, leaf abscission, and resin/gum deposition.",
+          "explanation": "Plants manage waste through transpiration, stomatal gas exchange, compartmentalization in cell vacuoles, shedding old leaves, and depositing resins and gums in non-functional xylem.",
+          "chapter": "Life Processes",
+          "topic": "Plant Waste Excretion Mechanisms",
+          "studyTip": "Plants lose water by transpiration, gases via stomata, and lock solid wastes in vacuoles, shed leaves, or old xylem resins/gums."
+        },
+        {
+          "id": 7,
+          "question": "Why do nervous systems use chemical neurotransmitters across synapses between neurons rather than direct electrical continuity?",
+          "options": [
+            "Electrical impulses cannot travel along axons longer than 1 millimeter",
+            "Chemical synapses bridge physical gaps between neurons and enable signal integration and regulation from multiple inputs, even though chemical diffusion is slower than electrical conduction",
+            "Neurotransmitters generate heat to warm the spinal cord",
+            "Electrical impulses travel only in muscles, never in nerves"
+          ],
+          "correctIndex": 1,
+          "hint": "Electrical conduction is rapid within a single cell, whereas chemical signaling across gaps permits control and integration.",
+          "explanation": "While electrical impulses travel rapidly along an axon, chemical release at synapses spans intercellular clefts and allows complex modulation across neural networks.",
+          "chapter": "Control and Coordination",
+          "topic": "Role of Chemical Synapses Between Neurons",
+          "studyTip": "Chemical neurotransmitters bridge physical synaptic gaps and enable signal modulation and integration across pathways."
+        },
+        {
+          "id": 8,
+          "question": "Match each physiological response to its primary controlling region in the human central nervous system:\n(i) Salivation upon smelling food\n(ii) Constriction of the pupil in bright light\n(iii) Walking along a straight narrow line\n(iv) Sensation of feeling full after a meal",
+          "options": [
+            "(i) Cerebrum, (ii) Cerebellum, (iii) Medulla, (iv) Midbrain",
+            "(i) Medulla, (ii) Midbrain, (iii) Cerebellum, (iv) Forebrain",
+            "(i) Midbrain, (ii) Forebrain, (iii) Medulla, (iv) Cerebellum",
+            "(i) Cerebellum, (ii) Medulla, (iii) Forebrain, (iv) Midbrain"
+          ],
+          "correctIndex": 1,
+          "hint": "Salivation/vomiting are in the medulla, visual/pupillary reflexes involve the midbrain, balance/posture is in the cerebellum, and hunger/satiety is in the forebrain.",
+          "explanation": "Involuntary salivation is regulated by the hindbrain medulla, pupillary light reflexes by the midbrain, equilibrium and voluntary precision by the cerebellum, and satiety centers by the forebrain.",
+          "chapter": "Control and Coordination",
+          "topic": "Brain Regions: Medulla, Midbrain, Cerebellum, Forebrain",
+          "studyTip": "Map salivation → medulla, pupil reflex → midbrain, walking balance → cerebellum, and satiety → forebrain."
+        },
+        {
+          "id": 9,
+          "question": "Which plant growth response is an example of positive chemotropism, and how do roots and shoots respond oppositely to gravity?",
+          "options": [
+            "Bending of leaves toward sunlight; both roots and shoots show positive geotropism",
+            "Growth of a pollen tube down the style toward chemical attractants in the ovule; roots grow downward (positive geotropism) while shoots grow upward (negative geotropism)",
+            "Coiling of pea tendrils around a support; roots show negative geotropism",
+            "Folding of touch-me-not leaflets; shoots show positive hydrotropism"
+          ],
+          "correctIndex": 1,
+          "hint": "Chemotropism is directional growth in response to a chemical gradient, exemplified during plant fertilization.",
+          "explanation": "Pollen tubes grow toward ovules guided by chemical signals (positive chemotropism), while roots exhibit positive geotropism and shoots exhibit negative geotropism.",
+          "chapter": "Control and Coordination",
+          "topic": "Positive Chemotropism & Root/Shoot Geotropism",
+          "studyTip": "Pollen tube growth toward ovule chemicals illustrates chemotropism, while roots show positive and shoots negative geotropism."
+        },
+        {
+          "id": 10,
+          "question": "Why is the pituitary gland situated at the base of the brain critically important for childhood physical stature, and what disorders result from severe deficiency versus excess of its growth hormone during childhood?",
+          "options": [
+            "It secretes thyroxine; deficiency causes goitre and excess causes diabetes",
+            "It secretes growth hormone regulating body growth and development; childhood deficiency leads to dwarfism while excess leads to gigantism",
+            "It secretes adrenaline; deficiency causes anemia and excess causes hypertension",
+            "It secretes insulin; deficiency causes obesity and excess causes rickets"
+          ],
+          "correctIndex": 1,
+          "hint": "Growth hormone secreted by the pituitary controls bone and tissue elongation during childhood.",
+          "explanation": "Pituitary growth hormone stimulates growth in all organs; under-secretion in childhood results in a very short stature (dwarfism), whereas over-secretion results in abnormally tall stature (gigantism).",
+          "chapter": "Control and Coordination",
+          "topic": "Pituitary Growth Hormone Disorders",
+          "studyTip": "Pituitary growth hormone governs stature: childhood deficiency causes dwarfism, while childhood excess causes gigantism."
+        },
+        {
+          "id": 11,
+          "question": "Aside from regulating gamete maturation, which secondary sexual changes at puberty are driven by testosterone in males and estrogen in females?",
+          "options": [
+            "Testosterone causes breast development; estrogen causes facial hair growth",
+            "Testosterone stimulates thick facial/body hair growth and deepening of the voice; estrogen stimulates breast development, widening of the pelvic region, and regulation of the menstrual cycle",
+            "Both hormones stop bone growth immediately at age 10",
+            "Testosterone triggers ovulation; estrogen triggers spermatogenesis"
+          ],
+          "correctIndex": 1,
+          "hint": "Associate male androgenic changes with testosterone and female pubertal changes with estrogen.",
+          "explanation": "At puberty, testes secrete testosterone to drive male secondary sexual traits, while ovaries secrete estrogen to drive female secondary sexual traits and reproductive cycling.",
+          "chapter": "Control and Coordination",
+          "topic": "Pubertal Roles of Testosterone & Estrogen",
+          "studyTip": "Testosterone drives male secondary traits (voice, facial/body hair), while estrogen drives female traits and menstrual cycling."
+        },
+        {
+          "id": 12,
+          "question": "How does budding in multicellular Hydra differ from budding in unicellular Yeast?",
+          "options": [
+            "Hydra reproduces by spores, whereas Yeast uses binary fission",
+            "In Hydra, regenerative cells divide repeatedly at one site to form a multicellular bud that develops tentacles and detaches as an independent individual; in Yeast, a small outgrowth receives a divided nucleus and may remain attached in chains",
+            "Yeast buds only inside host red blood cells, whereas Hydra buds only on dry land",
+            "Both produce identical haploid gametes during budding"
+          ],
+          "correctIndex": 1,
+          "hint": "Contrast multicellular tissue differentiation in Hydra against single-cell nuclear division and outgrowth in Yeast.",
+          "explanation": "Hydra builds a complete miniature multicellular organism via localized cell proliferation, whereas Yeast forms single-celled buds that often stay linked in chains.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Multicellular Budding in Hydra vs Yeast",
+          "studyTip": "Hydra buds form differentiated multicellular polyps with tentacles that detach, whereas unicellular Yeast buds pinch off after nuclear division."
+        },
+        {
+          "id": 13,
+          "question": "In horticultural tissue culture (micropropagation), tiny tissue pieces are removed from the growing tip of a disease-free parent plant and placed on a sterile nutrient medium. What is the resulting undifferentiated mass of dividing cells called, and what is the major agricultural advantage of this method?",
+          "options": [
+            "Zygote; produces genetically diverse hybrid seeds",
+            "Callus; produces thousands of disease-free, genetically identical plants rapidly from a single parent",
+            "Sporangium; eliminates the need for photosynthesis",
+            "Cotyledon; converts annual crops into perennial trees"
+          ],
+          "correctIndex": 1,
+          "hint": "An unorganized mass of proliferating cells forms first before hormone treatment induces shoot and root formation.",
+          "explanation": "Cells divide rapidly on the nutrient medium to form an undifferentiated callus, which is transferred to hormone-containing media to grow into plantlets—enabling rapid propagation of disease-free ornamental and crop plants.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Callus Formation in Plant Tissue Culture",
+          "studyTip": "Explants form an undifferentiated dividing callus mass first before hormones induce roots and shoots into clonal plantlets."
+        },
+        {
+          "id": 14,
+          "question": "During sexual reproduction, two gametes fuse to form a zygote. If each gamete contained the full somatic DNA amount, DNA content would double every generation. How does sexual reproduction avoid DNA doubling while generating greater genetic diversity than asexual reproduction?",
+          "options": [
+            "Half of the DNA is digested by lysosomes after fertilization",
+            "Specialized reproductive cells undergo meiosis to halve the chromosome and DNA content in gametes, and random fusion of gametes from two distinct individuals combines novel DNA variations",
+            "Gametes contain only mitochondrial DNA without nuclear chromosomes",
+            "Asexual reproduction involves meiosis, whereas sexual reproduction involves only mitosis"
+          ],
+          "correctIndex": 1,
+          "hint": "Connect meiotic reduction division in germ cells with biparental genetic mixing.",
+          "explanation": "Meiosis halves the DNA and chromosome complement in gametes so fertilization restores the species' exact diploid count while combining variations accumulated across two parental lineages.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Meiosis & Biparental Variation",
+          "studyTip": "Meiosis halves DNA in gametes so fertilization keeps species chromosome counts constant while combining two parental gene pools."
+        },
+        {
+          "id": 15,
+          "question": "When wind or insects deposit pollen grains from several different plant species onto the stigma of a hibiscus flower, why does fertilization occur only with hibiscus pollen?",
+          "options": [
+            "Foreign pollen grains are blown off immediately by wind",
+            "Biochemical recognition on the stigma surface allows only compatible conspecific pollen to hydrate and germinate a pollen tube through the style",
+            "Foreign pollen grains lack male germ cells",
+            "The hibiscus ovary physically closes whenever foreign pollen lands"
+          ],
+          "correctIndex": 1,
+          "hint": "Pollen-pistil interaction relies on chemical compatibility between the pollen grain and stigma surface.",
+          "explanation": "Chemical dialogue between the stigma and pollen ensures that only pollen of the same species germinates to send a pollen tube down the style to the ovule.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Stigma-Pollen Biochemical Compatibility",
+          "studyTip": "Chemical recognition on the stigma selects only conspecific compatible pollen to hydrate and grow a pollen tube."
+        },
+        {
+          "id": 16,
+          "question": "Trace the exact path of sperm from their site of synthesis to exit from the human male body, and state the dual purpose of the seminal vesicle and prostate gland secretions:",
+          "options": [
+            "Vas deferens → Testis → Urethra; secretions neutralize stomach acid",
+            "Testis → Vas deferens → Urethra; secretions provide a liquid medium for easy sperm transport and supply fructose/nutrients for motility",
+            "Urethra → Vas deferens → Testis; secretions destroy defective ova",
+            "Testis → Ureter → Bladder; secretions synthesize testosterone"
+          ],
+          "correctIndex": 1,
+          "hint": "Sperm are made in the testes, carried by the vas deferens, and join glandular fluids in the urethra.",
+          "explanation": "Sperm travel from the testes through the vas deferens into the urethra, where fluids from the seminal vesicles and prostate gland lubricate transport and nourish the sperm.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Male Reproductive Tract & Accessory Glands",
+          "studyTip": "Trace sperm flow Testis → Vas deferens → Urethra, aided by seminal vesicle and prostate fluids for transport and nutrition."
+        },
+        {
+          "id": 17,
+          "question": "If both fallopian tubes (oviducts) of a healthy adult woman are surgically blocked (tubectomy), what happens to monthly ovulation and menstruation?",
+          "options": [
+            "Both ovulation and menstruation stop permanently",
+            "Ovulation stops immediately, but menstruation continues normally",
+            "Both ovulation and monthly menstruation continue normally, while sperm are physically prevented from reaching the released egg",
+            "Eggs travel backward through the uterus into the bloodstream"
+          ],
+          "correctIndex": 2,
+          "hint": "Ovaries and the uterus remain intact and hormonally active after tubal ligation.",
+          "explanation": "Tubectomy blocks only the oviduct passage so sperm cannot meet the egg; ovaries continue releasing eggs and hormones, and the unfertilized uterine lining still sheds monthly.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Tubectomy Effects on Ovulation & Menstruation",
+          "studyTip": "Blocking oviducts stops sperm-egg meeting without halting ovarian hormone cycles, ovulation, or monthly menstruation."
+        },
+        {
+          "id": 18,
+          "question": "Why has the Government of India strictly outlawed prenatal sex determination using ultrasound imaging?",
+          "options": [
+            "Ultrasound waves cause mutations in fetal chromosomes",
+            "To prevent selective female foeticide driven by societal bias, which dangerously lowers the female-to-male child sex ratio",
+            "Prenatal ultrasound prevents normal placental attachment",
+            "Sex chromosomes cannot be detected before birth"
+          ],
+          "correctIndex": 1,
+          "hint": "Think of the demographic and ethical consequences of reckless female foeticide.",
+          "explanation": "Legal prohibition of prenatal sex determination protects female fetuses from selective abortion and safeguards a healthy sex ratio in society.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Prohibition of Prenatal Sex Determination",
+          "studyTip": "Banning fetal ultrasound sexing counters selective female foeticide and protects a balanced child sex ratio."
+        },
+        {
+          "id": 19,
+          "question": "In Mendel's monohybrid cross between a pure-breeding violet-flowered pea plant (VV) and a pure-breeding white-flowered pea plant (vv), why do 100% of the F₁ plants produce violet flowers despite carrying the recessive v allele?",
+          "options": [
+            "The v allele is deleted from F₁ somatic cells",
+            "A single copy of the dominant V allele synthesizes enough functional pigment enzyme to produce the violet phenotype, masking the non-functional or less efficient v allele",
+            "White flower color is expressed only at low temperatures",
+            "The V allele converts the v allele into V during mitosis"
+          ],
+          "correctIndex": 1,
+          "hint": "Dominance means one functional allele copy suffices to express the complete trait.",
+          "explanation": "In heterozygous Vv plants, one dominant V allele directs sufficient pigment synthesis for violet coloration, rendering v recessive.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Dominant Allele Enzyme Sufficiency",
+          "studyTip": "One functional dominant copy (V) makes enough pigment enzyme for full expression, masking recessive v in heterozygotes."
+        },
+        {
+          "id": 20,
+          "question": "In Mendel's dihybrid cross (RRYY × rryy), the F₂ generation produces non-parental recombinant phenotypes—round green (R_yy) and wrinkled yellow (rrY_) seeds—alongside the parental phenotypes. What genetic principle does this prove?",
+          "options": [
+            "Law of Dominance only",
+            "Law of Independent Assortment: alleles for seed shape (R/r) and seed color (Y/y) segregate and are inherited independently of one another",
+            "Acquired characters are inherited directly from soil nutrients",
+            "Dominant traits always remain linked together on the same chromosome"
+          ],
+          "correctIndex": 1,
+          "hint": "Seed texture and seed color are inherited as separate, unlinked traits.",
+          "explanation": "The emergence of new trait combinations (3/16 round green and 3/16 wrinkled yellow) proves that the inheritance of seed shape is independent of seed color.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Dihybrid Cross & Independent Assortment",
+          "studyTip": "New recombinant F₂ phenotypes (round green, wrinkled yellow) prove unlinked seed traits assort independently."
+        },
+        {
+          "id": 21,
+          "question": "A couple already has three daughters and is expecting their fourth child. What is the statistical probability that their fourth child will be a boy, and why?",
+          "options": [
+            "100%, because three girls have already been born",
+            "50%, because each fertilization is an independent event in which the father's sperm has an equal 50% chance of carrying an X or a Y chromosome",
+            "25%, because the father has fewer Y-bearing sperm",
+            "75%, due to maternal hormonal balance"
+          ],
+          "correctIndex": 1,
+          "hint": "Past births do not alter the 1 : 1 ratio of X-bearing and Y-bearing sperm in subsequent conceptions.",
+          "explanation": "Every conception is an independent 50–50 event determined by whether an X-bearing or Y-bearing sperm fertilizes the mother's X-bearing ovum.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Independent Probability of Human Sex Determination",
+          "studyTip": "Each conception is an independent 50% event because fathers produce equal proportions of X- and Y-bearing sperm."
+        },
+        {
+          "id": 22,
+          "question": "Why are green plants and photosynthetic cyanobacteria designated as producers (autotrophs) in every ecosystem, and how do they sustain all heterotrophic trophic levels?",
+          "options": [
+            "They decompose dead animals into minerals",
+            "Using chlorophyll and radiant solar energy, they synthesize energy-rich organic carbohydrates from inorganic CO₂ and H₂O, providing the foundational food energy for all consumers and decomposers",
+            "They absorb thermal energy from Earth's core to produce proteins",
+            "They convert atmospheric nitrogen directly into glucose"
+          ],
+          "correctIndex": 1,
+          "hint": "Producers convert inorganic raw materials into organic chemical energy using sunlight.",
+          "explanation": "Autotrophs fix solar energy into organic compounds via photosynthesis, serving as the primary energy source for all heterotrophic organisms.",
+          "chapter": "Our Environment",
+          "topic": "Autotrophic Producers Supporting Ecosystems",
+          "studyTip": "Producers trap solar energy into organic food using chlorophyll, forming the sole energy entry point for all consumers."
+        },
+        {
+          "id": 23,
+          "question": "In a terrestrial food chain (Grass → Rabbit → Snake → Hawk), primary producers store 40,000 J of chemical energy in their biomass from incident sunlight. Applying the 1% solar capture rule and the 10% trophic transfer law, how much energy reaches the hawk, and how much incident solar energy originally fell on the grass?",
+          "options": [
+            "40 J to hawk; 4,000,000 J incident solar energy",
+            "400 J to hawk; 400,000 J incident solar energy",
+            "4 J to hawk; 4,000,000 J incident solar energy",
+            "40 J to hawk; 400,000 J incident solar energy"
+          ],
+          "correctIndex": 0,
+          "hint": "Divide by 10 for each trophic step up to the hawk, and multiply grass biomass energy by 100 to find original incident sunlight.",
+          "explanation": "Grass (40,000 J) → Rabbit (4,000 J) → Snake (400 J) → Hawk (40 J). Since green plants capture 1% of incident sunlight, incident solar energy = 40,000 × 100 = 4,000,000 J.",
+          "chapter": "Our Environment",
+          "topic": "10% Law & 1% Solar Energy Capture Calculation",
+          "studyTip": "Step down by 10× per consumer level to reach the hawk, and multiply producer energy by 100× for incident solar input."
+        },
+        {
+          "id": 24,
+          "question": "Which specific component of solar radiation is absorbed by the stratospheric ozone (O₃) layer, and what severe human health hazard increases if ozone depletion allows this radiation to penetrate to Earth's surface?",
+          "options": [
+            "Infrared radiation; hypothermia",
+            "Ultraviolet (UV) radiation; skin cancer and eye cataracts",
+            "Radio waves; hearing loss",
+            "Visible green light; night blindness"
+          ],
+          "correctIndex": 1,
+          "hint": "High-energy UV photons damage cellular DNA and ocular lenses.",
+          "explanation": "Stratospheric ozone shields Earth's surface from damaging solar UV radiation, which otherwise induces skin cancer, cataracts, and immune damage in humans.",
+          "chapter": "Our Environment",
+          "topic": "Stratospheric Ozone UV Shielding & Health Risk",
+          "studyTip": "Ozone blocks damaging solar UV radiation; thinning increases human skin cancer and cataract risk."
+        },
+        {
+          "id": 25,
+          "question": "Why do synthetic plastics persist virtually unchanged in soil for hundreds of years whereas vegetable peels decompose within a few days?",
+          "options": [
+            "Plastics are denser than soil microbes",
+            "Microbial decomposer enzymes are specific in their action and can break down natural organic compounds in vegetable peels, but cannot digest man-made synthetic plastic polymers",
+            "Vegetable peels contain hydrochloric acid that dissolves them",
+            "Plastics kill all bacteria on contact"
+          ],
+          "correctIndex": 1,
+          "hint": "Enzyme specificity governs what substances bacteria and fungi can biodegrade.",
+          "explanation": "Because biological enzymes target specific natural chemical bonds, synthetic plastics resist microbial breakdown and remain non-biodegradable.",
+          "chapter": "Our Environment",
+          "topic": "Enzyme Specificity & Non-Biodegradable Plastics",
+          "studyTip": "Decomposer enzymes break down natural organic bonds in peels rapidly but cannot act on synthetic plastic polymers."
         }
       ]
     }
