@@ -1,4 +1,4 @@
-// Standard 4 Subject Question Bank - Day 1 to Day 6 (25 Questions each)
+// Standard 4 Subject Question Bank - Day 1 to Day 7 (25 Questions each)
 const DEFAULT_TESTS = [
   {
     "id": "math",
@@ -11407,6 +11407,1636 @@ const TESTS_BY_DAY = {
           "chapter": "Our Environment",
           "topic": "1987 UNEP Montreal Protocol on CFCs",
           "studyTip": "The 1987 Montreal Protocol froze CFC production at 1986 levels globally to protect stratospheric ozone."
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "id": "math",
+      "title": "Mathematics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "If the HCF of 657 and 963 is expressible in the form 657x + 963(-15), what is the value of x?",
+          "options": [
+            "20",
+            "22",
+            "24",
+            "26"
+          ],
+          "correctIndex": 1,
+          "hint": "Use Euclid's Division Algorithm to find HCF(657, 963) first, then equate it to the linear combination.",
+          "explanation": "963 = 657(1) + 306; 657 = 306(2) + 45; 306 = 45(6) + 36; 45 = 36(1) + 9; 36 = 9(4) + 0. Thus, HCF = 9. Setting 657x - 14445 = 9 → 657x = 14454 → x = 22.",
+          "chapter": "Real Numbers",
+          "topic": "HCF Linear Combination via Euclid's Algorithm",
+          "studyTip": "Find HCF(657, 963) = 9 first via Euclid's steps, then solve the single-variable linear equation for x."
+        },
+        {
+          "id": 2,
+          "question": "Let p be a prime number and k be a positive integer. If p divides k², which of the following statements is NOT necessarily true?",
+          "options": [
+            "p divides k",
+            "p² divides k²",
+            "p³ divides k³",
+            "p² divides k"
+          ],
+          "correctIndex": 3,
+          "hint": "Apply the Fundamental Theorem of Arithmetic to the prime factorization of k.",
+          "explanation": "If p | k², then p must appear in the prime factorization of k at least once (p | k). Therefore, p² | k² and p³ | k³ are guaranteed. However, if k = p, p² does not divide k.",
+          "chapter": "Real Numbers",
+          "topic": "Prime Divisibility Theorem on Squares",
+          "studyTip": "If prime p divides k², then p divides k (and pⁿ divides kⁿ), though k = p shows p² need not divide k."
+        },
+        {
+          "id": 3,
+          "question": "If α and β are the zeroes of the quadratic polynomial f(x) = x² - p(x + 1) - c, then what is the value of (α + 1)(β + 1)?",
+          "options": [
+            "1 - c",
+            "c - 1",
+            "1 + c",
+            "-c"
+          ],
+          "correctIndex": 0,
+          "hint": "Rewrite f(x) in standard quadratic form ax² + bx + c = 0 before finding the sum and product of zeroes.",
+          "explanation": "f(x) = x² - px - (p + c). Here, α + β = p and αβ = -(p + c). Expanding (α + 1)(β + 1) = αβ + (α + β) + 1 = -p - c + p + 1 = 1 - c.",
+          "chapter": "Polynomials",
+          "topic": "Expanding Non-Standard Quadratic Coefficients",
+          "studyTip": "Rewrite f(x) = x² - px - (p + c) cleanly before extracting Vieta's sum and product of zeroes."
+        },
+        {
+          "id": 4,
+          "question": "For what value of k does the system of linear equations (k - 3)x + 3y = k and kx + ky = 12 have infinitely many solutions?",
+          "options": [
+            "6",
+            "-6",
+            "3",
+            "0"
+          ],
+          "correctIndex": 0,
+          "hint": "Use the condition a₁/a₂ = b₁/b₂ = c₁/c₂ and verify that k satisfies both resulting equations simultaneously.",
+          "explanation": "(k - 3)/k = 3/k = k/12. From 3/k = k/12 → k² = 36 → k = ± 6. Checking (k - 3)/k = 3/k → k - 3 = 3 → k = 6. (k = -6 gives (-9)/(-6) ≠ 3/(-6)).",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Consistent Verification of Infinite Solutions",
+          "studyTip": "After solving b₁/b₂ = c₁/c₂ for k = ±6, substitute both candidates back into a₁/a₂ to reject k = -6."
+        },
+        {
+          "id": 5,
+          "question": "If the roots of the equation (b - c)x² + (c - a)x + (a - b) = 0 are equal, then which of the following relations holds true?",
+          "options": [
+            "2b = a + c",
+            "b² = ac",
+            "2a = b + c",
+            "a + b + c = 0"
+          ],
+          "correctIndex": 0,
+          "hint": "Notice that x = 1 is always a root of this quadratic equation.",
+          "explanation": "Substituting x = 1 gives (b - c) + (c - a) + (a - b) = 0, so 1 is a root. Since roots are equal, both roots are 1. Product of roots = 1 × 1 = (a - b)/(b - c) → b - c = a - b → 2b = a + c.",
+          "chapter": "Quadratic Equations",
+          "topic": "Unit Root Recognition for Equal Roots",
+          "studyTip": "Notice coefficients (b - c) + (c - a) + (a - b) sum to 0, making x = 1 a root and forcing product c/a = 1."
+        },
+        {
+          "id": 6,
+          "question": "In an Arithmetic Progression, the sum of the first p terms is q and the sum of the first q terms is p (p ≠ q). What is the sum of the first (p + q) terms?",
+          "options": [
+            "p + q",
+            "0",
+            "-(p + q)",
+            "pq"
+          ],
+          "correctIndex": 2,
+          "hint": "Set up two equations using Sₙ = n/2[2a + (n - 1)d] and subtract them to isolate the common difference d.",
+          "explanation": "p/2[2a + (p - 1)d] = q and q/2[2a + (q - 1)d] = p. Subtracting gives 2a(p - q) + d[p² - q² - (p - q)] = 2(q - p). Dividing by (p - q) yields 2a + (p + q - 1)d = -2. Therefore, S_p+q = (p+q)/2[-2] = -(p + q).",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Symmetric Sum Relation S_p = q, S_q = p",
+          "studyTip": "Subtract S_p - S_q and divide by (p - q) to reach 2a + (p + q - 1)d = -2, giving S_{p+q} = -(p + q)."
+        },
+        {
+          "id": 7,
+          "question": "In Δ ABC, D and E are points on sides AB and AC respectively such that DE ∥ BC. If AD = x, DB = x - 2, AE = x + 2, and EC = x - 1, what is the length of AB?",
+          "options": [
+            "4",
+            "6",
+            "8",
+            "10"
+          ],
+          "correctIndex": 1,
+          "hint": "Apply Basic Proportionality Theorem (AD/DB = AE/EC) to solve for x, then add AD + DB.",
+          "explanation": "x/(x - 2) = (x + 2)/(x - 1) → x(x - 1) = (x - 2)(x + 2) → x² - x = x² - 4 → x = 4. Thus, AB = AD + DB = 4 + (4 - 2) = 6.",
+          "chapter": "Triangles",
+          "topic": "Thales' Theorem Segment Length",
+          "studyTip": "Equate AD/DB = AE/EC to find x = 4, then sum AD + DB carefully rather than stopping at x."
+        },
+        {
+          "id": 8,
+          "question": "In Δ ABC and Δ DEF, ∠ B = ∠ E, ∠ F = ∠ C, and AB = 3DE. Then the two triangles are:",
+          "options": [
+            "Congruent but not similar",
+            "Similar but not congruent",
+            "Neither congruent nor similar",
+            "Congruent as well as similar"
+          ],
+          "correctIndex": 1,
+          "hint": "Check the AA similarity criterion first, then compare side ratios for congruence.",
+          "explanation": "By AA criterion, Δ ABC ~ Δ DEF. However, since AB/DE = 3 ≠ 1, the corresponding sides are not equal, so they are not congruent.",
+          "chapter": "Triangles",
+          "topic": "Distinguishing Similarity vs Congruence",
+          "studyTip": "Two matching angles guarantee AA similarity, whereas unequal side ratio AB/DE = 3 rules out congruence."
+        },
+        {
+          "id": 9,
+          "question": "The line segment joining the points A(3, -2) and B(-7, 4) is trisected at points P and Q (P is nearer to A). If P also lies on the line 2x - y + k = 0, find the value of k.",
+          "options": [
+            "-4/3",
+            "2/3",
+            "-2/3",
+            "4/3"
+          ],
+          "correctIndex": 1,
+          "hint": "Point P divides AB internally in the ratio 1:2.",
+          "explanation": "Coordinates of P = ((1(-7) + 2(3))/3, (1(4) + 2(-2))/3) = (-1/3, 0). Substituting into the line equation: 2(-1/3) - 0 + k = 0 → -2/3 + k = 0 → k = 2/3.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Trisection Section Formula & Linear Membership",
+          "studyTip": "Point P nearer A splits AB in ratio 1:2; find P(-1/3, 0) first before plugging into 2x - y + k = 0."
+        },
+        {
+          "id": 10,
+          "question": "If the centroid of a triangle formed by (7, x), (y, -6), and (9, 10) is at (6, 3), what is the value of x + y?",
+          "options": [
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "correctIndex": 1,
+          "hint": "Centroid coordinates are ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3).",
+          "explanation": "(7 + y + 9)/3 = 6 → 16 + y = 18 → y = 2. (x - 6 + 10)/3 = 3 → x + 4 = 9 → x = 5. Thus, x + y = 7.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Missing Vertex Coordinates from Centroid",
+          "studyTip": "Apply centroid averages (x₁ + x₂ + x₃)/3 and (y₁ + y₂ + y₃)/3 independently to find y and x."
+        },
+        {
+          "id": 11,
+          "question": "If sinθ + cosθ = √3, then what is the value of tanθ + cotθ?",
+          "options": [
+            "1",
+            "2",
+            "√3",
+            "3"
+          ],
+          "correctIndex": 0,
+          "hint": "Square both sides of the given equation to find sinθcosθ, then convert tanθ + cotθ into sine and cosine.",
+          "explanation": "Squaring gives sin²θ + cos²θ + 2sinθcosθ = 3 → 1 + 2sinθcosθ = 3 → sinθcosθ = 1. Now, tanθ + cotθ = sinθ/cosθ + cosθ/sinθ = (sin²θ + cos²θ)/sinθcosθ = 1/1 = 1.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Sum-to-Product Trig Ratio Identity",
+          "studyTip": "Square sinθ + cosθ = √3 to extract sinθ cosθ = 1, then convert tanθ + cotθ into 1/(sinθ cosθ)."
+        },
+        {
+          "id": 12,
+          "question": "If secθ + tanθ = p, then sinθ in terms of p is:",
+          "options": [
+            "(p² + 1)/(p² - 1)",
+            "(p² - 1)/(p² + 1)",
+            "2p/(p² + 1)",
+            "(p² - 1)/2p"
+          ],
+          "correctIndex": 1,
+          "hint": "Use the identity sec²θ - tan²θ = 1 to find secθ - tanθ = 1/p.",
+          "explanation": "Adding secθ + tanθ = p and secθ - tanθ = 1/p gives 2secθ = p + 1/p → secθ = (p² + 1)/2p. Subtracting gives 2tanθ = (p² - 1)/p → tanθ = (p² - 1)/2p. Thus, sinθ = tanθ/secθ = (p² - 1)/(p² + 1).",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Solving sinθ from secθ + tanθ = p",
+          "studyTip": "Pair secθ + tanθ = p with secθ - tanθ = 1/p using sec²θ - tan²θ = 1, then compute sinθ = tanθ / secθ."
+        },
+        {
+          "id": 13,
+          "question": "From a point on a bridge across a river, the angles of depression of the banks on opposite sides of the river are 30° and 45° respectively. If the bridge is at a height of 3 m from the banks, what is the width of the river?",
+          "options": [
+            "3(√3 - 1) m",
+            "3(√3 + 1) m",
+            "3√3 m",
+            "6 m"
+          ],
+          "correctIndex": 1,
+          "hint": "The bridge divides the river's width into two right triangles sharing the vertical height of 3 m.",
+          "explanation": "Let the two segments of the river width be x and y. tan 30° = 3/x → x = 3√3. tan 45° = 3/y → y = 3. Total width = x + y = 3(√3 + 1) m.",
+          "chapter": "Applications of Trigonometry",
+          "topic": "River Width from Bridge Depression Angles",
+          "studyTip": "Split river width into two right triangles sharing bridge height 3 m and add 3 cot 30° + 3 cot 45°."
+        },
+        {
+          "id": 14,
+          "question": "Two tangents PA and PB are drawn to a circle with center O from an external point P. If OP is equal to the diameter of the circle, what is the measure of ∠ APB?",
+          "options": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "correctIndex": 2,
+          "hint": "In right Δ OAP, express sin(∠ APO) using the radius r and hypotenuse OP = 2r.",
+          "explanation": "Radius OA = r, and OP = 2r. In right Δ OAP, sin(∠ APO) = OA/OP = r/2r = 1/2 → ∠ APO = 30°. By symmetry, ∠ APB = 2 × 30° = 60°.",
+          "chapter": "Circles",
+          "topic": "External Tangent Angle When OP Equals Diameter",
+          "studyTip": "In right ΔOAP, OP = 2r makes sin(∠APO) = r/(2r) = 1/2 (30°), so ∠APB = 60°."
+        },
+        {
+          "id": 15,
+          "question": "A quadrilateral ABCD is drawn to circumscribe a circle. If AB = 12 cm, BC = 15 cm, and CD = 14 cm, then what is the length of AD?",
+          "options": [
+            "10 cm",
+            "11 cm",
+            "12 cm",
+            "13 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "Opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles and satisfy AB + CD = BC + AD.",
+          "explanation": "Using tangent equality from external vertices: AB + CD = BC + AD → 12 + 14 = 15 + AD → 26 = 15 + AD → AD = 11 cm.",
+          "chapter": "Circles",
+          "topic": "Tangent Sum Property of Circumscribed Quadrilateral",
+          "studyTip": "Equal tangents from each vertex always enforce opposite-side sum balance AB + CD = BC + AD."
+        },
+        {
+          "id": 16,
+          "question": "A chord of a circle of radius 10 cm subtends a right angle at the center. What is the area of the corresponding major segment? (Use π = 3.14)",
+          "options": [
+            "285.5 cm²",
+            "235.5 cm²",
+            "28.5 cm²",
+            "314 cm²"
+          ],
+          "correctIndex": 0,
+          "hint": "Area of major segment = Area of circle - Area of minor segment.",
+          "explanation": "Area of circle = 3.14 × 10² = 314 cm². Area of minor sector = 90/360 × 314 = 78.5 cm². Area of right triangle = 1/2 × 10 × 10 = 50 cm². Area of minor segment = 78.5 - 50 = 28.5 cm². Area of major segment = 314 - 28.5 = 285.5 cm².",
+          "chapter": "Areas Related to Circles",
+          "topic": "Major Segment Area via Complement",
+          "studyTip": "Find minor segment = minor sector - central triangle first, then subtract from total circle area πr²."
+        },
+        {
+          "id": 17,
+          "question": "The hour hand of a clock is 6 cm long. What is the area swept by it between 11:20 AM and 11:55 AM?",
+          "options": [
+            "5.5 cm²",
+            "11 cm²",
+            "16.5 cm²",
+            "22 cm²"
+          ],
+          "correctIndex": 0,
+          "hint": "The hour hand moves 0.5° per minute (360° in 720 minutes).",
+          "explanation": "Time elapsed = 35 minutes. Angle swept θ = 35 × 0.5° = 17.5°. Area = 17.5/360 × 22/7 × 6 × 6 = 17.5/10 × 22/7 = 2.5 × 2.2 = 5.5 cm².",
+          "chapter": "Areas Related to Circles",
+          "topic": "Clock Hand Swept Sector Area",
+          "studyTip": "Remember the hour hand sweeps 360° / 720 min = 0.5° per minute (17.5° in 35 minutes)."
+        },
+        {
+          "id": 18,
+          "question": "A solid metallic sphere of radius 10.5 cm is melted and recast into a number of smaller cones, each of radius 3.5 cm and height 3 cm. How many cones are formed?",
+          "options": [
+            "105",
+            "112",
+            "126",
+            "135"
+          ],
+          "correctIndex": 2,
+          "hint": "Equate the volume of the sphere (4/3π R³) to n times the volume of one cone (1/3π r² h).",
+          "explanation": "n = (4/3π (10.5)³)/(1/3π (3.5)² (3)) = (4 × 10.5 × 10.5 × 10.5)/(3.5 × 3.5 × 3) = (4 × 3 × 3 × 10.5)/3 = 12 × 10.5 = 126.",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Recasting Sphere into Equal Small Cones",
+          "studyTip": "Divide sphere volume (4/3)πR³ by cone volume (1/3)πr²h; π/3 cancels immediately to simplify arithmetic."
+        },
+        {
+          "id": 19,
+          "question": "A hemispherical depression is cut out from one face of a cubical wooden block of edge l such that the diameter of the hemisphere is equal to the edge of the cube. What is the total surface area of the remaining solid?",
+          "options": [
+            "1/4l²(24 + π)",
+            "1/4l²(24 - π)",
+            "l²(6 + π)",
+            "1/2l²(12 + π)"
+          ],
+          "correctIndex": 0,
+          "hint": "Add the curved surface area of the hemisphere to the cube's surface area, then subtract the circular top opening.",
+          "explanation": "Radius r = l/2. TSA = 6l² - π r² + 2π r² = 6l² + π(l/2)² = l²(6 + π/4) = 1/4l²(24 + π).",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Cube with Hemispherical Depression TSA",
+          "studyTip": "Replace the missing circular top patch (-πr²) with the concave hemisphere CSA (+2πr²) for net +πr²."
+        },
+        {
+          "id": 20,
+          "question": "If the difference of Mode and Median of a data set is 24, then what is the difference of Median and Mean?",
+          "options": [
+            "8",
+            "12",
+            "24",
+            "36"
+          ],
+          "correctIndex": 1,
+          "hint": "Use the empirical relationship: Mode = 3Median - 2Mean.",
+          "explanation": "Mode - Median = 2Median - 2Mean = 2(Median - Mean). Given 24 = 2(Median - Mean) → Median - Mean = 12.",
+          "chapter": "Statistics",
+          "topic": "Empirical Relation Between Mean, Median, Mode",
+          "studyTip": "Use Mode - Median = 2(Median - Mean) directly derived from Mode = 3 Median - 2 Mean."
+        },
+        {
+          "id": 21,
+          "question": "Consider the following frequency distribution:\nClass: 0-5, 5-10, 10-15, 15-20, 20-25\nFrequency: 10, 15, 12, 20, 9\nWhat is the sum of the lower limit of the median class and the upper limit of the modal class?",
+          "options": [
+            "25",
+            "30",
+            "35",
+            "40"
+          ],
+          "correctIndex": 1,
+          "hint": "Find N/2 using cumulative frequencies to locate the median class, and identify the highest frequency for the modal class.",
+          "explanation": "N = 10 + 15 + 12 + 20 + 9 = 66 → N/2 = 33. Cumulative frequencies: 10, 25, 37, 57, 66. Thus, median class is 10-15 (lower limit = 10). Highest frequency is 20, so modal class is 15-20 (upper limit = 20). Sum = 10 + 20 = 30.",
+          "chapter": "Statistics",
+          "topic": "Identifying Median & Modal Class Limits",
+          "studyTip": "Use cumulative frequencies to locate N/2 = 33 in 10–15 (lower limit 10) and peak frequency 20 in 15–20 (upper limit 20)."
+        },
+        {
+          "id": 22,
+          "question": "What is the probability that a non-leap year selected at random will contain 53 Sundays?",
+          "options": [
+            "1/7",
+            "2/7",
+            "52/365",
+            "53/365"
+          ],
+          "correctIndex": 0,
+          "hint": "A non-leap year has 365 days, which is 52 full weeks plus 1 extra day.",
+          "explanation": "52 weeks give 52 Sundays. The remaining 1 day can be any of the 7 days of the week. For 53 Sundays, that extra day must be Sunday, giving probability 1/7.",
+          "chapter": "Probability",
+          "topic": "53 Sundays in a Non-Leap Year",
+          "studyTip": "365 days equal 52 complete weeks plus 1 extra weekday, giving a 1/7 chance that extra day is Sunday."
+        },
+        {
+          "id": 23,
+          "question": "Two dice are thrown simultaneously. What is the probability that the product of the numbers appearing on the top of the dice is a prime number?",
+          "options": [
+            "1/6",
+            "5/36",
+            "7/36",
+            "1/9"
+          ],
+          "correctIndex": 0,
+          "hint": "For a product of two positive integers to be prime, one of the numbers must be 1 and the other must be prime.",
+          "explanation": "Total outcomes = 36. Favorable pairs: (1,2), (1,3), (1,5), (2,1), (3,1), (5,1) → 6 outcomes. Probability = 6/36 = 1/6.",
+          "chapter": "Probability",
+          "topic": "Two-Dice Prime Product Outcomes",
+          "studyTip": "Only 1 paired with a prime face (2, 3, 5) produces a prime product: 6 favorable outcomes out of 36."
+        },
+        {
+          "id": 24,
+          "question": "If the sum of the first n terms of an AP is 3n² + 5n and its m-th term is 164, find the value of m.",
+          "options": [
+            "26",
+            "27",
+            "28",
+            "29"
+          ],
+          "correctIndex": 1,
+          "hint": "Use aₙ = Sₙ - Sₙ₋₁ to find the general term of the AP.",
+          "explanation": "a₁ = S₁ = 3(1) + 5(1) = 8. S₂ = 3(4) + 5(2) = 22 → a₂ = 22 - 8 = 14. So a = 8, d = 6. aₘ = 8 + (m - 1)6 = 164 → 6(m - 1) = 156 → m - 1 = 26 → m = 27.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Extracting General Term from Quadratic S_n",
+          "studyTip": "Compute a = S₁ and a₂ = S₂ - S₁ cleanly to determine a and d, then solve a_m = 164."
+        },
+        {
+          "id": 25,
+          "question": "A quadratic equation ax² + bx + c = 0 has no real roots. If a + b + c < 0, then which of the following MUST be true?",
+          "options": [
+            "c = 0",
+            "c > 0",
+            "c < 0",
+            "b > 0"
+          ],
+          "correctIndex": 2,
+          "hint": "Since f(x) = ax² + bx + c has no real roots, f(x) never crosses the x-axis, meaning it keeps the same sign for all real x.",
+          "explanation": "Because f(x) has no real roots, f(x) is either strictly positive or strictly negative for all x ∈ ℝ. Since f(1) = a + b + c < 0, f(x) < 0 for all x. Evaluating at x = 0 gives f(0) = c < 0.",
+          "chapter": "Quadratic Equations",
+          "topic": "Sign Invariance of No-Real-Roots Quadratic",
+          "studyTip": "With no real roots, f(x) cannot change sign; f(1) = a + b + c < 0 forces f(0) = c < 0."
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "An object is placed at a distance of 30 cm in front of a concave mirror of focal length 20 cm. If the object is moved 15 cm closer to the mirror, how does the nature and position of the image change?",
+          "options": [
+            "From real and inverted at -60 cm to virtual and erect at +60 cm",
+            "From real and inverted at -60 cm to real and inverted at -30 cm",
+            "From virtual and erect at +60 cm to real and inverted at -60 cm",
+            "From real and diminished to virtual and diminished"
+          ],
+          "correctIndex": 0,
+          "hint": "Apply the mirror formula 1/f = 1/v + 1/u for u₁ = -30 cm and u₂ = -15 cm with f = -20 cm.",
+          "explanation": "Case 1: 1/v₁ = 1/(-20) - 1/(-30) = -1/60 → v₁ = -60 cm (real, inverted). Case 2: u₂ = -15 cm (between F and P); 1/v₂ = 1/(-20) - 1/(-15) = +1/60 → v₂ = +60 cm (virtual, erect).",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Real-to-Virtual Transition Across Focus of Concave Mirror",
+          "studyTip": "With f = -20 cm, moving from u = -30 cm (outside F) to u = -15 cm (inside F) flips the image from real -60 cm to virtual +60 cm."
+        },
+        {
+          "id": 2,
+          "question": "A ray of light travels from medium A (refractive index nA = 1.5) into medium B (refractive index nB = 2.0). If the speed of light in medium A is 2 × 10⁸ m/s, what is the speed of light in medium B, and how does the ray bend at the interface?",
+          "options": [
+            "1.5 × 10⁸ m/s; bends toward the normal",
+            "2.67 × 10⁸ m/s; bends away from the normal",
+            "1.5 × 10⁸ m/s; bends away from the normal",
+            "3 × 10⁸ m/s; passes undeviated"
+          ],
+          "correctIndex": 0,
+          "hint": "nA vA = nB vB = c; light entering an optically denser medium slows down and bends toward the normal.",
+          "explanation": "c = 1.5 × (2 × 10⁸) = 3 × 10⁸ m/s. Thus, vB = (3 × 10⁸)/2.0 = 1.5 × 10⁸ m/s. Since nB > nA, it bends toward the normal.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Optical Density Speed Scaling & Refraction Bending",
+          "studyTip": "Higher refractive index lowers light speed (n_A v_A = n_B v_B) and bends refracted rays toward the normal."
+        },
+        {
+          "id": 3,
+          "question": "Two thin lenses of powers +4.5 D and -2.0 D are placed in contact coaxially. What is the focal length of the combination, and where should an object be placed to obtain a real image of the exact same size as the object?",
+          "options": [
+            "+40 cm; at 80 cm in front of the combination",
+            "+25 cm; at 50 cm in front of the combination",
+            "-40 cm; at 80 cm in front of the combination",
+            "+40 cm; at 40 cm in front of the combination"
+          ],
+          "correctIndex": 0,
+          "hint": "P_net = P₁ + P₂, f = 100/Pₙet cm, and same-size real image occurs at 2f.",
+          "explanation": "P_net = 4.5 - 2.0 = +2.5 D. f = 100/2.5 = +40 cm (converging). Same-size real image is formed at u = 2f = 80 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Combined Lens Power & 2f Same-Size Object Position",
+          "studyTip": "Sum powers algebraically first (4.5 - 2.0 = +2.5 D → f = +40 cm), then place object at 2f = 80 cm for same-size real image."
+        },
+        {
+          "id": 4,
+          "question": "A person with myopia cannot see objects clearly beyond 1.2 m from their eye. What is the nature and power of the corrective lens required to restore normal distant vision?",
+          "options": [
+            "Convex lens of power +0.83 D",
+            "Concave lens of power -0.83 D",
+            "Concave lens of power -1.20 D",
+            "Convex lens of power +1.20 D"
+          ],
+          "correctIndex": 1,
+          "hint": "The corrective lens must form a virtual image of an object at infinity (u = -∞) at the person's far point (v = -1.2 m).",
+          "explanation": "1/f = 1/(-1.2) - 1/(-∞) = -1/1.2 m⁻¹ → P = -1/1.2 ≈ -0.83 D (concave).",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Myopia Corrective Lens Power from Far Point",
+          "studyTip": "Set concave lens focal length equal to negative far point in meters (-1.2 m) so P = -1/1.2 ≈ -0.83 D."
+        },
+        {
+          "id": 5,
+          "question": "A hypermetropic eye has its near point shifted to 100 cm. What power of spectacle lens is needed for the person to read a book held at the normal near point of 25 cm?",
+          "options": [
+            "+3.0 D",
+            "-3.0 D",
+            "+4.0 D",
+            "+1.0 D"
+          ],
+          "correctIndex": 0,
+          "hint": "Set u = -25 cm = -0.25 m and v = -100 cm = -1.0 m in the lens formula.",
+          "explanation": "P = 1/f = 1/(-1.0) - 1/(-0.25) = -1 + 4 = +3.0 D.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Hypermetropia Corrective Lens Power",
+          "studyTip": "Plug u = -0.25 m (normal near point) and v = -1.0 m (eye's near point) into P = 1/v - 1/u."
+        },
+        {
+          "id": 6,
+          "question": "Why does the Sun appear reddish at sunrise and sunset, whereas the sky directly overhead at noon appears blue?",
+          "options": [
+            "At sunrise/sunset, sunlight travels a much longer atmospheric path, scattering away most shorter blue wavelengths and leaving longer red wavelengths to reach the eye",
+            "Ozone in the upper atmosphere emits red light at low solar angles",
+            "Blue light travels faster than red light in a vacuum",
+            "Dust particles absorb all red light at noon"
+          ],
+          "correctIndex": 0,
+          "hint": "Rayleigh scattering intensity is inversely proportional to the fourth power of wavelength (∝ 1/λ⁴).",
+          "explanation": "Longer atmospheric path near the horizon depletes blue light via scattering, leaving predominantly unscattered red/orange wavelengths.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Rayleigh Scattering Path Length at Horizon vs Noon",
+          "studyTip": "Thick horizon atmosphere scatters short blue waves away, leaving red/orange hues; thin noon path keeps sky blue overhead."
+        },
+        {
+          "id": 7,
+          "question": "When white light passes through an equilateral glass prism, violet light bends more than red light because:",
+          "options": [
+            "Violet light has a longer wavelength and higher speed in glass than red light",
+            "Glass has a higher refractive index for violet light (shorter wavelength, slower speed in glass) than for red light",
+            "Red light undergoes total internal reflection at the first face",
+            "Violet light carries less energy than red light"
+          ],
+          "correctIndex": 1,
+          "hint": "Refractive index of glass increases as wavelength decreases (n_violet > n_red).",
+          "explanation": "Because v_violet < v_red inside glass, n_violet > n_red, causing greater angular deviation for violet.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Prism Dispersion & Wavelength-Dependent Refractive Index",
+          "studyTip": "Shorter-wavelength violet light slows more in glass (higher n_violet > n_red), producing greater bending."
+        },
+        {
+          "id": 8,
+          "question": "A uniform cylindrical wire of resistance R is stretched uniformly until its length becomes 3 times its original length, assuming volume remains constant. What is its new resistance?",
+          "options": [
+            "3R",
+            "6R",
+            "9R",
+            "R/9"
+          ],
+          "correctIndex": 2,
+          "hint": "If length becomes nL at constant volume (V = AL), cross-sectional area becomes A/n.",
+          "explanation": "R' = ρ 3L/A/3 = 9 (ρ L/A) = 9R.",
+          "chapter": "Electricity",
+          "topic": "Resistance Scaling Under 3× Wire Stretching",
+          "studyTip": "Stretching length 3× at constant volume divides area by 3, multiplying resistance by 3² = 9."
+        },
+        {
+          "id": 9,
+          "question": "Three resistors of 2 Ω, 3 Ω, and 6 Ω are available. How should they be connected to obtain a total equivalent resistance of 4 Ω?",
+          "options": [
+            "All three in series",
+            "All three in parallel",
+            "3 Ω and 6 Ω in parallel, connected in series with 2 Ω",
+            "2 Ω and 3 Ω in parallel, connected in series with 6 Ω"
+          ],
+          "correctIndex": 2,
+          "hint": "Check parallel combinations that yield an integer resistance less than 4 Ω.",
+          "explanation": "(3 × 6)/(3 + 6) = 18/9 = 2 Ω. Adding 2 Ω in series gives 2 Ω + 2 Ω = 4 Ω.",
+          "chapter": "Electricity",
+          "topic": "Resistor Network Synthesis for 4 Ω",
+          "studyTip": "Wire 3 Ω and 6 Ω in parallel (2 Ω equivalent), then connect in series with the 2 Ω resistor."
+        },
+        {
+          "id": 10,
+          "question": "Two electric bulbs rated 100 W, 220 V and 60 W, 220 V are connected in series across a 220 V mains supply. Which bulb glows brighter and why?",
+          "options": [
+            "100 W bulb, because it has higher rated power",
+            "60 W bulb, because it has higher electrical resistance and dissipates more power (P = I²R) for the same series current",
+            "Both glow with equal brightness because the supply voltage is 220 V",
+            "Neither bulb glows because series connection blocks AC current"
+          ],
+          "correctIndex": 1,
+          "hint": "Use R = V²/Pᵣated to find which bulb has higher resistance, then compare P_actual = I²R.",
+          "explanation": "R₆₀ = 220²/60 > R₁₀₀ = 220²/100. In series, current I is identical through both, so P = I²R is larger for the higher-resistance 60 W bulb.",
+          "chapter": "Electricity",
+          "topic": "Series Bulb Brightness Comparison via R = V²/P",
+          "studyTip": "Higher-resistance lower-wattage bulbs (60 W > 100 W resistance) dissipate larger P = I²R when wired in series."
+        },
+        {
+          "id": 11,
+          "question": "An electric heater of resistance 20 Ω draws a current of 5 A for 2 minutes. How much heat energy is developed in the heater?",
+          "options": [
+            "60 kJ",
+            "30 kJ",
+            "12 kJ",
+            "1 kJ"
+          ],
+          "correctIndex": 0,
+          "hint": "Convert time to seconds (2 min = 120 s) and apply Joule's law H = I²Rt.",
+          "explanation": "H = (5)² × 20 × 120 = 25 × 20 × 120 = 60,000 J = 60 kJ.",
+          "chapter": "Electricity",
+          "topic": "Joule's Law Thermal Energy Calculation",
+          "studyTip": "Convert time into seconds (120 s) first before multiplying H = I²Rt."
+        },
+        {
+          "id": 12,
+          "question": "A household uses a 2 kW air conditioner for 4 hours daily and five 40 W LED bulbs for 10 hours daily. What is the total electrical energy consumed in a 30-day month in commercial units (kWh)?",
+          "options": [
+            "240 kWh",
+            "300 kWh",
+            "360 kWh",
+            "420 kWh"
+          ],
+          "correctIndex": 1,
+          "hint": "Calculate daily energy in kWh for both appliances, add them, and multiply by 30.",
+          "explanation": "Daily AC energy = 2 kW × 4 h = 8 kWh. Daily bulb energy = (5 × 0.04 kW) × 10 h = 2 kWh. Total daily = 10 kWh. For 30 days = 300 kWh.",
+          "chapter": "Electricity",
+          "topic": "Monthly Household Commercial Energy (kWh)",
+          "studyTip": "Convert watts to kilowatts first (5 × 40 W = 0.2 kW), sum daily kWh, and multiply by 30 days."
+        },
+        {
+          "id": 13,
+          "question": "A straight horizontal wire carries a steady electric current from West to East. According to the Right-Hand Thumb Rule, what is the direction of the magnetic field at a point directly below the wire?",
+          "options": [
+            "Towards North",
+            "Towards South",
+            "Vertically upwards",
+            "Vertically downwards"
+          ],
+          "correctIndex": 0,
+          "hint": "Point your right thumb East (direction of current) and observe the curl of your fingers underneath the wire.",
+          "explanation": "With thumb pointing East, fingers curl downward on the South side, Northward underneath the wire, and upward on the North side.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Right-Hand Thumb Rule Below Horizontal Wire",
+          "studyTip": "Point right thumb East (current); below the wire, curled fingers point horizontally toward North."
+        },
+        {
+          "id": 14,
+          "question": "An electron enters a uniform magnetic field at right angles to it, with the magnetic field pointing into the page and the electron moving horizontally to the right. In which direction is the magnetic force acting on the electron?",
+          "options": [
+            "Upwards (towards the top of the page)",
+            "Downwards (towards the bottom of the page)",
+            "Out of the page",
+            "Into the page"
+          ],
+          "correctIndex": 1,
+          "hint": "Apply Fleming's Left-Hand Rule, remembering that conventional current flows opposite to the motion of a negatively charged electron.",
+          "explanation": "Electron moves right → conventional current points left. Forefinger points into the page (field), middle finger points left (current) → thumb points downwards.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Fleming's Left-Hand Rule on Moving Electron",
+          "studyTip": "Point middle finger Left (opposite to rightward electron motion) and forefinger Into page to find Downward force."
+        },
+        {
+          "id": 15,
+          "question": "Inside a current-carrying long solenoid, the magnetic field lines are parallel straight lines. What does this indicate about the magnetic field inside the solenoid?",
+          "options": [
+            "It is zero along the central axis",
+            "It is uniform (same magnitude and direction at all points inside)",
+            "It increases exponentially from one end to the other",
+            "It alternates direction every centimeter"
+          ],
+          "correctIndex": 1,
+          "hint": "Parallel, equidistant field lines represent a uniform field.",
+          "explanation": "Parallel, equally spaced magnetic field lines indicate a uniform magnetic field throughout the interior of the solenoid.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Uniform Interior Magnetic Field of a Solenoid",
+          "studyTip": "Parallel, evenly spaced magnetic field lines inside a long solenoid signify uniform field magnitude and direction."
+        },
+        {
+          "id": 16,
+          "question": "Why is the earth wire connected to the metallic body of high-power appliances like electric irons and toasters?",
+          "options": [
+            "To double the voltage supplied to the heating element",
+            "To provide a low-resistance conducting path to the ground so that any leakage of current to the metallic casing keeps its potential equal to the earth and trips the fuse/MCB, preventing electric shock",
+            "To step down the AC frequency from 50 Hz to 0 Hz",
+            "To store excess static charge for backup power"
+          ],
+          "correctIndex": 1,
+          "hint": "Think of user safety when live wire insulation fails inside a metal-bodied appliance.",
+          "explanation": "Low-resistance earthing surges fault current to blow the fuse immediately rather than passing lethal current through a person touching the casing.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Safety Role of Earth Wire on Metallic Casings",
+          "studyTip": "Low-resistance earthing diverts live casing faults safely to ground and triggers the fuse/MCB before electric shock occurs."
+        },
+        {
+          "id": 17,
+          "question": "In domestic electric circuits, why are appliances connected in parallel rather than in series?",
+          "options": [
+            "Parallel circuits reduce total current drawn from the mains",
+            "Each appliance receives the full rated mains voltage (220 V) and can be operated independently with its own switch without affecting others",
+            "Parallel wiring requires half as much copper wire",
+            "Series circuits cause alternating current to turn into direct current"
+          ],
+          "correctIndex": 1,
+          "hint": "Consider voltage division and single-bulb failure in series vs. parallel circuits.",
+          "explanation": "Parallel branches maintain constant potential difference across every load and allow independent switching.",
+          "chapter": "Electricity",
+          "topic": "Independent Switching & Full Voltage in Parallel Wiring",
+          "studyTip": "Parallel domestic branches give every appliance full 220 V and independent on/off control."
+        },
+        {
+          "id": 18,
+          "question": "An electric fuse is always connected in series with the live wire and is made of an alloy with:",
+          "options": [
+            "High resistance and high melting point",
+            "Low resistance and high melting point",
+            "Relatively high resistivity and low melting point",
+            "Zero resistance and infinite melting point"
+          ],
+          "correctIndex": 2,
+          "hint": "A fuse must melt quickly via I²Rt heating when current exceeds a safe threshold.",
+          "explanation": "High resistivity generates sufficient Joule heat during overcurrent, and a low melting point ensures the wire melts promptly to break the live circuit.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Properties of Fuse Alloy & Live-Wire Series Connection",
+          "studyTip": "A fuse pairs relatively high resistivity with a low melting point in series with the live wire so fault currents melt it fast."
+        },
+        {
+          "id": 19,
+          "question": "A concave mirror produces a three-times magnified real image of an object placed at 10 cm in front of it. Where is the image located, and what is the focal length of the mirror?",
+          "options": [
+            "v = -30 cm, f = -7.5 cm",
+            "v = +30 cm, f = +7.5 cm",
+            "v = -30 cm, f = -15 cm",
+            "v = -10 cm, f = -5 cm"
+          ],
+          "correctIndex": 0,
+          "hint": "For a real image formed by a mirror, magnification m = -v/u = -3.",
+          "explanation": "m = -3 = -v/(-10) → v = -30 cm. Using mirror formula: 1/f = 1/(-30) + 1/(-10) = -4/30 → f = -7.5 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Concave Mirror Focal Length from Real Magnification",
+          "studyTip": "Use m = -v/u = -3 to get v = 3u = -30 cm before solving 1/f = 1/v + 1/u."
+        },
+        {
+          "id": 20,
+          "question": "A student plots a V-I graph for a nichrome wire at two different temperatures T₁ and T₂ (with V on the y-axis and I on the x-axis). If the slope of the line at T₁ is steeper than at T₂, what can be concluded?",
+          "options": [
+            "T₁ > T₂ because metallic resistance increases with temperature",
+            "T₁ < T₂ because metallic resistance decreases with temperature",
+            "T₁ = T₂",
+            "Nichrome is a superconductor at T₁"
+          ],
+          "correctIndex": 0,
+          "hint": "Slope of a V vs. I graph equals resistance R = V/I.",
+          "explanation": "Steeper V/I slope means higher resistance R₁ > R₂. Since metallic alloys increase in resistance as temperature rises, T₁ > T₂.",
+          "chapter": "Electricity",
+          "topic": "Temperature Dependence of Metallic Resistance on V-I Plot",
+          "studyTip": "Higher V/I slope means higher resistance; since metallic resistance rises with temperature, steeper slope implies higher temperature."
+        },
+        {
+          "id": 21,
+          "question": "If the current flowing through a fixed resistor is increased by 100%, by what percentage will the heat dissipated in the resistor increase (assuming temperature remains constant)?",
+          "options": [
+            "100%",
+            "200%",
+            "300%",
+            "400%"
+          ],
+          "correctIndex": 2,
+          "hint": "Increasing by 100% means doubling the current (I' = 2I). Calculate (H' - H)/H × 100%.",
+          "explanation": "H' = (2I)² R t = 4 I² R t = 4H. Percentage increase = (4H - H)/H × 100% = 300%.",
+          "chapter": "Electricity",
+          "topic": "Percentage Increase in Heat when Current Doubles",
+          "studyTip": "Remember 'increased by 100%' means I' = 2I, making H' = 4H (a 300% increase, not 400%)."
+        },
+        {
+          "id": 22,
+          "question": "What happens to the magnetic field strength at the center of a circular current-carrying coil if the number of turns is doubled, the radius of the coil is halved, and the current is kept constant?",
+          "options": [
+            "It remains unchanged",
+            "It becomes 2 times stronger",
+            "It becomes 4 times stronger",
+            "It becomes 8 times stronger"
+          ],
+          "correctIndex": 2,
+          "hint": "Magnetic field at the center of a circular coil is directly proportional to N and I, and inversely proportional to radius r (B ∝ NI/r).",
+          "explanation": "B' ∝ (2N · I)/r/2 = 4 (NI/r) = 4B.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Circular Coil Center Field Scaling B ∝ NI/r",
+          "studyTip": "Doubling turns N and halving radius r multiplies B by 2 / (1/2) = 4."
+        },
+        {
+          "id": 23,
+          "question": "An object 4 cm in height is placed at 25 cm in front of a concave mirror of focal length 15 cm. At what distance from the mirror should a screen be placed to obtain a sharp image, and what is the height of the image?",
+          "options": [
+            "37.5 cm in front of the mirror; -6 cm (inverted)",
+            "37.5 cm behind the mirror; +6 cm (erect)",
+            "18.75 cm in front of the mirror; -3 cm (inverted)",
+            "37.5 cm in front of the mirror; -2.67 cm (inverted)"
+          ],
+          "correctIndex": 0,
+          "hint": "Use 1/v = 1/f - 1/u with f = -15 cm and u = -25 cm, then h' = -v/u h.",
+          "explanation": "1/v = 1/(-15) - 1/(-25) = (-5 + 3)/75 = -2/75 → v = -37.5 cm. Image height h' = -((-37.5)/(-25)) × 4 = -1.5 × 4 = -6 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Screen Position & Image Height in Concave Mirror",
+          "studyTip": "Solve v = -37.5 cm from 1/f = 1/v + 1/u, then scale height with h' = -(v/u)h."
+        },
+        {
+          "id": 24,
+          "question": "Why do stars twinkle at night while planets do not appear to twinkle?",
+          "options": [
+            "Stars emit pulsed light whereas planets emit continuous light",
+            "Stars act as point-sized sources of light whose apparent position and brightness fluctuate due to atmospheric refraction, whereas planets are extended sources whose variations average out to zero",
+            "Planets are located inside the Earth's stratosphere",
+            "Atmospheric refraction affects only monochromatic starlight"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the angular size of distant stars versus much closer planets.",
+          "explanation": "A planet behaves as a collection of many point-sized sources; random refractive fluctuations across all points average out, keeping total brightness steady.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Why Stars Twinkle While Planets Do Not",
+          "studyTip": "Distant point-source stars flicker under atmospheric refraction shifts, whereas extended-disk planets average those shifts out."
+        },
+        {
+          "id": 25,
+          "question": "Which phenomenon is responsible for the Tyndall effect observed when a fine beam of sunlight enters a smoke-filled room through a small hole?",
+          "options": [
+            "Total internal reflection of light by air molecules",
+            "Scattering of light by colloidal smoke and dust particles suspended in air, making the path of the beam visible",
+            "Dispersion of white light into seven colors by nitrogen gas",
+            "Interference of coherent light waves"
+          ],
+          "correctIndex": 1,
+          "hint": "Colloidal particles are large enough to scatter visible wavelengths.",
+          "explanation": "Suspended smoke/dust particles form a colloidal aerosol that scatters light toward the observer's eye, illuminating the light beam's path.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Tyndall Scattering by Colloidal Aerosol Particles",
+          "studyTip": "Fine smoke and dust particles scatter visible beam light sideways, making sunbeams visible in a smoky room."
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "Balance the following chemical equation and find the ratio of stoichiometric coefficients (a : b : c : d):\n\n a FeS₂ + b O₂ → c Fe₂O₃ + d SO₂",
+          "options": [
+            "2 : 5 : 1 : 4",
+            "4 : 11 : 2 : 8",
+            "4 : 7 : 2 : 4",
+            "2 : 11 : 1 : 8"
+          ],
+          "correctIndex": 1,
+          "hint": "Balance Fe and S first, then count total oxygen atoms on the right side.",
+          "explanation": "Setting c = 2 gives 4 Fe (a = 4) and 8 S (d = 8). Right-hand oxygen atoms = 2(3) + 8(2) = 22, requiring b = 11 O₂. Ratio is 4 : 11 : 2 : 8.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Balancing Pyrite Roasting Stoichiometry",
+          "studyTip": "Fix Fe and S first (c = 2 → a = 4, d = 8), then count right-hand oxygen atoms (6 + 16 = 22 → b = 11)."
+        },
+        {
+          "id": 2,
+          "question": "When lead(II) nitrate powder is heated strongly in a dry boiling tube, brown fumes are evolved and a yellow residue remains. Which statement is INCORRECT regarding this reaction?",
+          "options": [
+            "It is a thermal decomposition reaction",
+            "The brown fumes consist of nitrogen dioxide (NO₂) gas",
+            "The yellow residue is lead(II) oxide (PbO)",
+            "Oxygen gas is absorbed from the atmosphere during heating"
+          ],
+          "correctIndex": 3,
+          "hint": "Write out the complete thermal decomposition equation for Pb(NO₃)₂.",
+          "explanation": "2Pb(NO₃)₂(s) —[Δ]→ 2PbO(s) + 4NO₂(g) + O₂(g). Oxygen is evolved as a product, not absorbed.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Thermal Decomposition of Lead(II) Nitrate",
+          "studyTip": "2Pb(NO₃)₂ → 2PbO (yellow) + 4NO₂ (brown fumes) + O₂ evolves oxygen rather than absorbing it."
+        },
+        {
+          "id": 3,
+          "question": "Identify the oxidizing agent and the substance oxidized in the following redox reaction:\n\n MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂",
+          "options": [
+            "Oxidizing agent: HCl; Substance oxidized: MnO₂",
+            "Oxidizing agent: MnO₂; Substance oxidized: HCl",
+            "Oxidizing agent: MnCl₂; Substance oxidized: Cl₂",
+            "Oxidizing agent: H₂O; Substance oxidized: HCl"
+          ],
+          "correctIndex": 1,
+          "hint": "The oxidizing agent gets reduced (loses oxygen/gains electrons), while the oxidized substance loses hydrogen/electrons.",
+          "explanation": "MnO₂ loses oxygen to become MnCl₂ (reduced, so it is the oxidizing agent). HCl loses hydrogen to form Cl₂ (oxidized).",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Redox Identification with MnO₂ + HCl",
+          "studyTip": "MnO₂ loses oxygen to MnCl₂ (oxidizing agent reduced), while HCl loses hydrogen to Cl₂ (oxidized)."
+        },
+        {
+          "id": 4,
+          "question": "Four aqueous solutions P, Q, R, and S have pH values of 2, 6, 8, and 13 respectively. Which pair of solutions, when mixed in appropriate proportions, can produce a neutral salt solution with pH = 7, and which solution has the highest concentration of OH⁻ ions?",
+          "options": [
+            "P and S; highest [OH⁻] is S",
+            "Q and R; highest [OH⁻] is P",
+            "P and Q; highest [OH⁻] is S",
+            "R and S; highest [OH⁻] is R"
+          ],
+          "correctIndex": 0,
+          "hint": "A strong acid (pH = 2) and a strong base (pH = 13) neutralize each other completely; higher pH means higher [OH⁻].",
+          "explanation": "P (pH 2, strong acid) and S (pH 13, strong base) neutralize to pH 7. Solution S has the highest pH, hence the highest hydroxide ion concentration.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Strong Acid-Base Neutralization & [OH⁻] Rank",
+          "studyTip": "Pair strong acid (pH 2) with strong base (pH 13) for pH 7 neutralization; highest pH holds highest [OH⁻]."
+        },
+        {
+          "id": 5,
+          "question": "Why does dry HCl gas fail to change the color of dry blue litmus paper, whereas aqueous hydrochloric acid turns it red?",
+          "options": [
+            "Dry HCl is an ionic solid",
+            "Hydrogen ions (H⁺) cannot dissociate from HCl molecules in the absence of water to form hydronium (H₃O⁺) ions",
+            "Blue litmus paper only reacts with chlorine gas",
+            "Dry HCl has a pH greater than 7"
+          ],
+          "correctIndex": 1,
+          "hint": "Acids exhibit acidic behavior only in aqueous solutions.",
+          "explanation": "Ionization of covalent HCl requires water molecules to solvate H⁺ into H₃O⁺. Without water, no free H⁺ ions exist.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Aqueous Ionization Requirement for Acid Behavior",
+          "studyTip": "Dry covalent HCl gas produces no free H₃O⁺ ions without water, so dry litmus stays unchanged."
+        },
+        {
+          "id": 6,
+          "question": "A white chemical compound X is used by doctors to support fractured bones in the right position. On mixing with water, it sets into a hard solid mass Y. If X is heated above 373 K, it forms an anhydrous substance Z known as dead burnt plaster. Identify X, Y, and Z.",
+          "options": [
+            "X = CaSO₄ · 2H₂O, Y = CaSO₄ · 1/2H₂O, Z = CaO",
+            "X = CaSO₄ · 1/2H₂O, Y = CaSO₄ · 2H₂O, Z = CaSO₄",
+            "X = CaCO₃, Y = Ca(OH)₂, Z = CaO",
+            "X = NaHCO₃, Y = Na₂CO₃, Z = Na₂O"
+          ],
+          "correctIndex": 1,
+          "hint": "Plaster of Paris is calcium sulfate hemihydrate, which rehydrates into gypsum.",
+          "explanation": "Plaster of Paris (CaSO₄ · 1/2H₂O) reacts with 1.5 H₂O to form hard gypsum (CaSO₄ · 2H₂O). Overheating drives off all water of crystallization, leaving anhydrous CaSO₄.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Plaster of Paris, Gypsum & Dead Burnt Plaster",
+          "studyTip": "Remember hemihydrate (½H₂O) sets to dihydrate gypsum (2H₂O), while overheating (>373 K) leaves anhydrous CaSO₄."
+        },
+        {
+          "id": 7,
+          "question": "During the chlor-alkali process, brine is electrolyzed. Which products are formed at the cathode, at the anode, and near the cathode respectively?",
+          "options": [
+            "Cl₂, H₂, NaOH",
+            "H₂, Cl₂, NaOH",
+            "NaOH, Cl₂, H₂",
+            "O₂, H₂, NaClO"
+          ],
+          "correctIndex": 1,
+          "hint": "Cations (H⁺) migrate to the negative cathode, while anions (Cl⁻) migrate to the positive anode.",
+          "explanation": "2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) + H₂(g). H₂ is liberated at the cathode, Cl₂ at the anode, and NaOH forms in solution near the cathode.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Chlor-Alkali Products & Electrode Locations",
+          "studyTip": "Electrolysis of brine liberates H₂ at cathode, Cl₂ at anode, and forms NaOH solution near the cathode."
+        },
+        {
+          "id": 8,
+          "question": "An element M reacts with oxygen to form an oxide M₂O₃ which reacts with both HCl and NaOH to produce salt and water. Which of the following metals could M be?",
+          "options": [
+            "Sodium (Na)",
+            "Magnesium (Mg)",
+            "Aluminium (Al)",
+            "Calcium (Ca)"
+          ],
+          "correctIndex": 2,
+          "hint": "An oxide that reacts with both acids and bases is amphoteric.",
+          "explanation": "Aluminium forms Al₂O₃, an amphoteric oxide (Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O and Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O).",
+          "chapter": "Metals and Non-metals",
+          "topic": "Amphoteric Aluminium Oxide M₂O₃",
+          "studyTip": "Aluminium forms Al₂O₃, which neutralizes both HCl and NaOH to produce salt and water."
+        },
+        {
+          "id": 9,
+          "question": "Why is concentrated nitric acid (HNO₃) NOT used to prepare hydrogen gas by reaction with zinc metal, whereas dilute H₂SO₄ is?",
+          "options": [
+            "Zinc does not react with nitric acid at all",
+            "HNO₃ is a strong oxidizing agent that oxidizes the produced H₂ into water and itself gets reduced to nitrogen oxides (NO, NO₂, N₂O)",
+            "Zinc forms an insoluble passive layer of zinc sulfate",
+            "HNO₃ decomposes into ammonia gas upon touching zinc"
+          ],
+          "correctIndex": 1,
+          "hint": "Only very dilute HNO₃ with Mg or Mn evolves H₂.",
+          "explanation": "Nitric acid oxidizes nascent hydrogen to H₂O, preventing H₂ gas evolution.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Why Nitric Acid Oxidizes Nascent H₂ to Water",
+          "studyTip": "Strong oxidizing HNO₃ oxidizes evolved hydrogen to H₂O while reducing itself to nitrogen oxides."
+        },
+        {
+          "id": 10,
+          "question": "In the electrolytic refining of impure copper, what are the cathode, anode, and electrolyte made of, and where do precious metals like gold and silver collect?",
+          "options": [
+            "Cathode: impure copper; Anode: pure copper; Electrolyte: CuO; Precious metals: dissolved in solution",
+            "Cathode: thin strip of pure copper; Anode: thick block of impure copper; Electrolyte: acidified CuSO₄ solution; Precious metals: anode mud",
+            "Cathode: graphite; Anode: impure copper; Electrolyte: CuCl₂; Precious metals: cathode mud",
+            "Cathode: pure copper; Anode: zinc; Electrolyte: CuSO₄; Precious metals: floating scum"
+          ],
+          "correctIndex": 1,
+          "hint": "Pure metal deposits on the cathode from the electrolyte, while the anode dissolves.",
+          "explanation": "Impure copper oxidizes at the anode into Cu²⁺ ions, which reduce onto the pure copper cathode. Less reactive impurities (Au, Ag) settle beneath the anode as anode mud.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Electrolytic Refining of Copper & Anode Mud",
+          "studyTip": "Pure Cu cathode + impure Cu anode in acidified CuSO₄ deposits pure Cu while noble metals settle as anode mud."
+        },
+        {
+          "id": 11,
+          "question": "Which of the following pairs of metals are extracted exclusively by electrolytic reduction of their molten chlorides/oxides because carbon cannot reduce their oxides?",
+          "options": [
+            "Fe and Zn",
+            "Cu and Ag",
+            "Na and Al",
+            "Pb and Sn"
+          ],
+          "correctIndex": 2,
+          "hint": "Metals high in the reactivity series have a higher affinity for oxygen than carbon does.",
+          "explanation": "Highly reactive metals like sodium, magnesium, calcium, and aluminium cannot be reduced by carbon and require electrolysis of molten salts/oxides.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Electrolytic Extraction of Highly Reactive Metals",
+          "studyTip": "Top-activity metals like Na and Al bind oxygen tighter than carbon and must be extracted electrolytically."
+        },
+        {
+          "id": 12,
+          "question": "Galvanization protects iron from rusting even if the zinc coating is scratched and the underlying iron is exposed. Why?",
+          "options": [
+            "Zinc forms a waterproof plastic polymer over the scratch",
+            "Zinc is more reactive than iron and undergoes preferential oxidation (sacrificial protection), preventing iron from losing electrons",
+            "Iron becomes chemically inert when touching zinc",
+            "Zinc reacts with nitrogen in the air to seal the scratch"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the positions of zinc and iron in the reactivity series.",
+          "explanation": "Because Zn is higher than Fe in the reactivity series, Zn oxidizes first even when broken, cathodically protecting the exposed iron.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Sacrificial Galvanization When Scratched",
+          "studyTip": "More reactive zinc preferentially oxidizes instead of exposed iron, protecting iron even across scratches."
+        },
+        {
+          "id": 13,
+          "question": "How many structural isomers are possible for pentane (C₅H₁₂), and what is the total number of covalent bonds present in a single molecule of pentane?",
+          "options": [
+            "2 isomers; 15 covalent bonds",
+            "3 isomers; 16 covalent bonds",
+            "3 isomers; 17 covalent bonds",
+            "4 isomers; 16 covalent bonds"
+          ],
+          "correctIndex": 1,
+          "hint": "Count n-pentane, isopentane, and neopentane; sum all C-C and C-H single bonds.",
+          "explanation": "The 3 isomers are n-pentane, 2-methylbutane, and 2,2-dimethylpropane. Each has 4 C-C bonds and 12 C-H bonds = 16 covalent bonds.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Pentane Structural Isomers & Covalent Bond Count",
+          "studyTip": "Pentane has 3 isomers (n-, iso-, neo-pentane), each holding 4 C–C + 12 C–H = 16 single covalent bonds."
+        },
+        {
+          "id": 14,
+          "question": "An organic compound A (C₂H₆O) on heating with excess concentrated H₂SO₄ at 443 K gives an unsaturated hydrocarbon B (C₂H₄). Compound B reacts with 1 mole of H₂ in the presence of nickel catalyst to form C (C₂H₆). What happens when A reacts with sodium metal?",
+          "options": [
+            "Carbon dioxide gas is evolved",
+            "Hydrogen gas is evolved along with sodium ethoxide (CH₃CH₂ONa)",
+            "Ethene gas is liberated at room temperature",
+            "No reaction occurs"
+          ],
+          "correctIndex": 1,
+          "hint": "A is ethanol, B is ethene, and C is ethane.",
+          "explanation": "2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Ethanol Dehydration, Hydrogenation & Sodium Reaction",
+          "studyTip": "C₂H₆O heated with conc. H₂SO₄ at 443 K is ethanol; ethanol reacts with Na to evolve H₂ + CH₃CH₂ONa."
+        },
+        {
+          "id": 15,
+          "question": "A sweet-smelling ester X (CH₃COOC₂H₅) is refluxed with aqueous NaOH to form sodium ethanoate and ethanol. What is this specific reaction called, and why is it industrially significant?",
+          "options": [
+            "Esterification; used to manufacture synthetic perfumes",
+            "Saponification; used in the preparation of soap",
+            "Hydrogenation; used to convert vegetable oils into vanaspati ghee",
+            "Fermentation; used to brew industrial alcohol"
+          ],
+          "correctIndex": 1,
+          "hint": "Alkaline hydrolysis of esters yields soap when applied to long-chain triglycerides.",
+          "explanation": "Alkaline hydrolysis of an ester (RCOOR' + NaOH → RCOONa + R'OH) is called saponification and is the basis of soap making.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Saponification of Ethyl Ethanoate",
+          "studyTip": "Alkaline hydrolysis of esters with NaOH produces soap carboxylate salts and alcohol (saponification)."
+        },
+        {
+          "id": 16,
+          "question": "Why do soaps fail to form lather in hard water and instead produce an insoluble white curdy precipitate (scum)?",
+          "options": [
+            "Soap molecules decompose into hydrochloric acid in hard water",
+            "Calcium (Ca²⁺) and magnesium (Mg²⁺) ions in hard water react with sodium/potassium salts of fatty acids to form insoluble calcium/magnesium precipitates",
+            "Hard water contains excess ethanol which dissolves soap micelles",
+            "High temperature of hard water destroys the hydrocarbon tail of soap"
+          ],
+          "correctIndex": 1,
+          "hint": "Hard water contains dissolved bicarbonates, chlorides, and sulfates of Ca and Mg.",
+          "explanation": "Ca²⁺ and Mg²⁺ displace Na⁺ from soap, precipitating insoluble calcium/magnesium stearate until all hardness ions are consumed.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Hard Water Scum Formation by Ca²⁺ and Mg²⁺",
+          "studyTip": "Ca²⁺ and Mg²⁺ ions precipitate long-chain fatty acid anions as insoluble scum before lather forms."
+        },
+        {
+          "id": 17,
+          "question": "Which of the following hydrocarbons will decolorize bromine water AND give a sooty yellow flame on combustion in air?",
+          "options": [
+            "C₃H₈",
+            "C₄H₁₀",
+            "C₃H₆",
+            "CH₄"
+          ],
+          "correctIndex": 2,
+          "hint": "Unsaturated hydrocarbons (CₙH₂ₙ or CₙH₂ₙ₋₂) undergo addition with bromine water and burn with a sooty flame due to higher carbon percentage.",
+          "explanation": "Propene (C₃H₆) is an alkene (unsaturated), so it undergoes addition across its double bond with Br₂ water and burns incompletely with a sooty flame.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Unsaturated Alkene Bromine Water & Sooty Flame",
+          "studyTip": "Propene (C₃H₆, double bond) decolorizes bromine water by addition and burns with a yellow sooty flame."
+        },
+        {
+          "id": 18,
+          "question": "Consider the following reaction:\n\n CH₃CH₂OH —[Alkaline KMnO₄ + Δ]→ CH₃COOH \n\nWhat is the role of alkaline KMnO₄ in this reaction?",
+          "options": [
+            "Dehydrating agent",
+            "Reducing agent",
+            "Oxidizing agent",
+            "Catalyst that remains completely unconsumed without supplying oxygen"
+          ],
+          "correctIndex": 2,
+          "hint": "Ethanol gains one oxygen atom and loses two hydrogen atoms to become ethanoic acid.",
+          "explanation": "Alkaline potassium permanganate adds oxygen to primary alcohols, oxidizing ethanol to ethanoic acid.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Alkaline KMnO₄ Oxidation of Ethanol",
+          "studyTip": "Potassium permanganate supplies oxygen to convert ethanol into ethanoic acid as an oxidizing agent."
+        },
+        {
+          "id": 19,
+          "question": "Two elements X (atomic number 12) and Y (atomic number 17) combine chemically. What is the formula of the compound formed, the nature of its chemical bond, and its electrical conductivity in the solid state vs. molten state?",
+          "options": [
+            "XY₂; covalent; non-conductor in both states",
+            "XY₂; ionic; non-conductor in solid state, good conductor in molten state",
+            "X₂Y; ionic; good conductor in solid state, non-conductor in molten state",
+            "XY; covalent; good conductor in aqueous state only"
+          ],
+          "correctIndex": 1,
+          "hint": "X is Mg (2,8,2) and Y is Cl (2,8,7).",
+          "explanation": "Mg donates 2 electrons to two Cl atoms forming ionic MgCl₂. Rigid crystal lattice locks ions in the solid state, while molten state frees ions to conduct electricity.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Ionic MgCl₂ Formation & Molten Conductivity",
+          "studyTip": "Mg (2,8,2) and Cl (2,8,7) form ionic MgCl₂: rigid insulator as solid crystal, conductive once molten."
+        },
+        {
+          "id": 20,
+          "question": "A reddish-brown metal X on heating in air turns black due to the formation of compound Y. When hydrogen gas is passed over heated Y, the reddish-brown metal X is regenerated. Identify X and Y.",
+          "options": [
+            "X = Fe, Y = Fe₂O₃",
+            "X = Cu, Y = CuO",
+            "X = Ag, Y = Ag₂S",
+            "X = Al, Y = Al₂O₃"
+          ],
+          "correctIndex": 1,
+          "hint": "Copper forms a black oxide layer when heated in oxygen.",
+          "explanation": "2Cu + O₂ —[Δ]→ 2CuO (black). Then CuO + H₂ —[Δ]→ Cu + H₂O.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Copper Oxidation to Black CuO & Hydrogen Reduction",
+          "studyTip": "Reddish-brown Cu oxidizes in air to black CuO, and H₂ reduces hot CuO back to metallic Cu."
+        },
+        {
+          "id": 21,
+          "question": "Which of the following salts will produce an aqueous solution with a pH LESS than 7?",
+          "options": [
+            "Sodium carbonate (Na₂CO₃)",
+            "Ammonium chloride (NH₄Cl)",
+            "Sodium acetate (CH₃COONa)",
+            "Potassium sulfate (K₂SO₄)"
+          ],
+          "correctIndex": 1,
+          "hint": "Salts of a strong acid and a weak base hydrolyze to produce acidic solutions.",
+          "explanation": "NH₄Cl is formed from strong acid (HCl) and weak base (NH₄OH), giving an acidic solution (pH < 7).",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Acidic Hydrolysis of Strong-Acid/Weak-Base Salts",
+          "studyTip": "Salts from strong acid HCl + weak base NH₄OH (like NH₄Cl) yield acidic aqueous solutions (pH < 7)."
+        },
+        {
+          "id": 22,
+          "question": "In the thermite reaction used to join cracked railway tracks:\n\n Fe₂O₃(s) + 2Al(s) → 2Fe(l) + Al₂O₃(s) + Heat \n\nWhy is iron obtained in the molten state?",
+          "options": [
+            "Because the reaction is strongly endothermic and requires external furnace heating",
+            "Because the displacement reaction is so highly exothermic that the heat evolved exceeds the melting point of iron",
+            "Because aluminium lowers the melting point of iron to room temperature",
+            "Because Fe₂O₃ is a liquid at standard pressure"
+          ],
+          "correctIndex": 1,
+          "hint": "Displacement of a less reactive metal by a much more reactive metal releases massive thermal energy.",
+          "explanation": "The intense exothermic heat melts the newly reduced iron, allowing it to flow into track gaps and solidify.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Exothermic Heat in Thermite Railway Welding",
+          "studyTip": "More reactive Al reduces Fe₂O₃ so exothermically that released heat melts the reduced iron."
+        },
+        {
+          "id": 23,
+          "question": "What is the IUPAC name of the compound CH₃-CH₂-CO-CH₃, and to which homologous series does it belong?",
+          "options": [
+            "Butanal; Aldehyde",
+            "Butanone; Ketone",
+            "Butanoic acid; Carboxylic acid",
+            "Butanol; Alcohol"
+          ],
+          "correctIndex": 1,
+          "hint": "The -CO- functional group is situated between two carbon atoms.",
+          "explanation": "A 4-carbon chain containing an internal carbonyl (>C=O) group is a ketone named butan-2-one (butanone).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "IUPAC Naming of 4-Carbon Ketone",
+          "studyTip": "Internal >C=O on a 4-carbon chain defines the ketone butanone (butan-2-one)."
+        },
+        {
+          "id": 24,
+          "question": "When bleaching powder (CaOCl₂) is exposed to air, it gradually loses its chlorine smell and effectiveness because it reacts with atmospheric:",
+          "options": [
+            "Nitrogen to form calcium nitride",
+            "Carbon dioxide to form calcium carbonate and chlorine gas",
+            "Argon to form an inert complex",
+            "Hydrogen to form calcium hydride"
+          ],
+          "correctIndex": 1,
+          "hint": "Atmospheric CO₂ is an acidic oxide that displaces chlorine from bleaching powder.",
+          "explanation": "CaOCl₂ + CO₂ → CaCO₃ + Cl₂↑, slowly releasing chlorine gas into the air.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Reaction of Bleaching Powder with Atmospheric CO₂",
+          "studyTip": "CO₂ slowly displaces Cl₂ from CaOCl₂ forming CaCO₃, gradually weakening exposed bleaching powder."
+        },
+        {
+          "id": 25,
+          "question": "Which of the following statements about diamond and graphite is TRUE?",
+          "options": [
+            "Both diamond and graphite have tetrahedral 3D rigid networks and conduct electricity",
+            "In diamond, each carbon is bonded to 4 other carbons; in graphite, each carbon is bonded to 3 other carbons with one delocalized electron per atom",
+            "Graphite is harder than diamond because of weak van der Waals forces between layers",
+            "Diamond has a higher electrical conductivity than graphite due to compact packing"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the bonding valency of carbon (4 vs. 3) in these two allotropes.",
+          "explanation": "Diamond uses all 4 valence electrons in rigid C-C bonds (insulator, hardest); graphite forms hexagonal sheets with 3 bonds per carbon and 1 free electron (conductor, slippery).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Diamond vs Graphite Bonding Contrast",
+          "studyTip": "4-bonded 3D diamond locks every valence electron (hard insulator); 3-bonded layered graphite retains mobile electrons."
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "title": "Biology",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "During cellular respiration in human skeletal muscles under acute oxygen debt, pyruvate is converted into lactic acid. How many net ATP molecules are generated per glucose molecule in this specific pathway, and where does the conversion occur?",
+          "options": [
+            "2 ATP, mitochondrial matrix",
+            "2 ATP, cytoplasm",
+            "38 ATP, cytoplasm",
+            "0 ATP, mitochondrial cristae"
+          ],
+          "correctIndex": 1,
+          "hint": "Anaerobic glycolysis does not enter the mitochondria.",
+          "explanation": "Glycolysis occurs in the cytoplasm, yielding a net gain of 2 ATP and 2 pyruvate molecules. Under anaerobic conditions in muscle cells, pyruvate is reduced to lactic acid in the cytoplasm without producing additional ATP.",
+          "chapter": "Life Processes",
+          "topic": "Anaerobic Muscle Respiration ATP Yield & Site",
+          "studyTip": "Muscle glycolysis in the cytoplasm converts glucose to lactic acid with a net yield of only 2 ATP."
+        },
+        {
+          "id": 2,
+          "question": "Which of the following events would happen first if the hepatic portal vein in a mammal were completely blocked?",
+          "options": [
+            "Blood glucose levels in the systemic circulation would surge uncontrollably",
+            "Absorbed nutrients from the small intestine would fail to reach the liver directly for processing",
+            "Deoxygenated blood from the kidneys would fail to reach the inferior vena cava",
+            "Bile secretion into the duodenum would immediately cease"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the specific anatomical connection mediated by the hepatic portal system.",
+          "explanation": "The hepatic portal vein transports nutrient-rich blood directly from the gastrointestinal tract (small intestine) to the liver before it enters general systemic circulation.",
+          "chapter": "Life Processes",
+          "topic": "Hepatic Portal Vein Nutrient Transport Role",
+          "studyTip": "The hepatic portal vein carries absorbed small-intestine nutrients directly to the liver before general circulation."
+        },
+        {
+          "id": 3,
+          "question": "In a nephron, if the afferent arteriole constricts while the efferent arteriole dilates, what is the immediate effect on the Glomerular Filtration Rate (GFR)?",
+          "options": [
+            "GFR increases due to higher hydrostatic pressure",
+            "GFR decreases due to reduced glomerular hydrostatic pressure",
+            "GFR remains unchanged due to tubular secretion",
+            "Urine output doubles immediately"
+          ],
+          "correctIndex": 1,
+          "hint": "Filtration in Bowman's capsule relies on high blood pressure inside the glomerulus.",
+          "explanation": "Narrowing the incoming vessel (afferent) and widening the outgoing vessel (efferent) drops blood pressure inside the glomerular capillaries, lowering filtration pressure and reducing GFR.",
+          "chapter": "Life Processes",
+          "topic": "Glomerular Filtration Pressure & Vessel Diameter",
+          "studyTip": "Constricting the afferent inlet and dilating the efferent outlet drops glomerular blood pressure and lowers GFR."
+        },
+        {
+          "id": 4,
+          "question": "Guard cells regulate stomatal opening. Which physiological change directly causes stomata to close during midday water stress?",
+          "options": [
+            "Active influx of K⁺ ions into guard cells",
+            "Efflux of water from guard cells making them flaccid",
+            "Increase in turgor pressure inside guard cells",
+            "Thickening of the outer thin wall of guard cells"
+          ],
+          "correctIndex": 1,
+          "hint": "Stomatal pore geometry depends on osmotic water movement and differential cell wall thickness.",
+          "explanation": "Under water stress (mediated by abscisic acid), ions leave guard cells, causing water to exit by osmosis. Guard cells become flaccid, and their thick inner walls straighten to close the pore.",
+          "chapter": "Life Processes",
+          "topic": "Osmotic Efflux & Flaccidity Closing Stomata",
+          "studyTip": "Water exit drops guard-cell turgor so thick inner walls relax together, closing the stomatal pore."
+        },
+        {
+          "id": 5,
+          "question": "A patient suffers damage to the medulla oblongata while the cerebrum and cerebellum remain intact. Which of the following functions will be most severely impaired?",
+          "options": [
+            "Memory recall and voluntary motor coordination",
+            "Maintenance of body posture and equilibrium",
+            "Involuntary regulation of blood pressure, salivation, and vomiting",
+            "Visual perception and auditory processing"
+          ],
+          "correctIndex": 2,
+          "hint": "Distinguish between hindbrain components: cerebellum vs. medulla.",
+          "explanation": "The medulla oblongata controls vital involuntary autonomic functions including heart rate, breathing, blood pressure, salivation, and vomiting.",
+          "chapter": "Control and Coordination",
+          "topic": "Medulla Autonomic Control vs Cortical/Cerebellar Roles",
+          "studyTip": "Medulla oblongata governs involuntary blood pressure, salivation, vomiting, and breathing reflexes."
+        },
+        {
+          "id": 6,
+          "question": "Why does a tendril of a pea plant coil around a support when it comes in contact with it?",
+          "options": [
+            "Auxin accumulates on the side in contact with the support, stimulating faster cell elongation there",
+            "Auxin diffuses away from the side of contact, causing faster cell elongation on the opposite side",
+            "Gibberellins destroy cells on the contact side",
+            "Cytokinins trigger rapid cell division exclusively on the inner curve"
+          ],
+          "correctIndex": 1,
+          "hint": "Think of thigmotropism in terms of asymmetric growth caused by auxin redistribution.",
+          "explanation": "Contact inhibits auxin on the touching side; higher auxin concentration on the free side stimulates greater cell elongation, bending the tendril around the support.",
+          "chapter": "Control and Coordination",
+          "topic": "Auxin-Driven Thigmotropism in Plant Tendrils",
+          "studyTip": "Touch lowers auxin on the contact side; faster elongation on the outer free side curls the tendril around supports."
+        },
+        {
+          "id": 7,
+          "question": "Which endocrine gland secretes a hormone that requires iodine for its synthesis, and what is the direct metabolic consequence of its hyposecretion in adults?",
+          "options": [
+            "Pituitary gland; gigantism",
+            "Thyroid gland; reduced basal metabolic rate (BMR) and goitre",
+            "Adrenal cortex; elevated blood glucose",
+            "Parathyroid gland; muscle tetany"
+          ],
+          "correctIndex": 1,
+          "hint": "This gland regulates carbohydrate, protein, and fat metabolism.",
+          "explanation": "The thyroid gland synthesizes thyroxine using iodine. Hyposecretion slows overall metabolism (low BMR) and causes thyroid enlargement (goitre).",
+          "chapter": "Control and Coordination",
+          "topic": "Thyroid Iodine Requirement & Hypothyroidism Effects",
+          "studyTip": "Iodine is mandatory for thyroxine synthesis; deficiency lowers basal metabolic rate and causes goitre."
+        },
+        {
+          "id": 8,
+          "question": "Identify the correct sequence of events during double fertilization in angiosperms:",
+          "options": [
+            "Syngamy → Pollen tube entry into synergid → Triple fusion",
+            "Pollen tube entry into ovule → Release of two male gametes → Syngamy and triple fusion",
+            "Triple fusion → Pollination → Formation of diploid endosperm",
+            "Formation of zygote → Germination of pollen grain → Degeneration of antipodals"
+          ],
+          "correctIndex": 1,
+          "hint": "One male gamete fuses with the egg cell, and the other fuses with the diploid secondary nucleus.",
+          "explanation": "After pollen tube growth through the style into the embryo sac, two male gametes are discharged: one fuses with the egg (syngamy → diploid zygote) and the other fuses with two polar nuclei (triple fusion → triploid primary endosperm nucleus).",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Sequence of Double Fertilization Events",
+          "studyTip": "Pollen tube discharges two male gametes into the embryo sac: syngamy (zygote) + triple fusion (endosperm)."
+        },
+        {
+          "id": 9,
+          "question": "Why is the surgical removal of ovaries (oophorectomy) in a human female followed by the cessation of menstruation, even if the uterus remains completely healthy?",
+          "options": [
+            "The pituitary gland stops producing all hormones",
+            "Ovarian follicles and corpus luteum are the source of estrogen and progesterone needed to build and maintain the endometrium",
+            "Ovulation continues inside the fallopian tubes without shedding",
+            "The uterine lining becomes permanently calcified"
+          ],
+          "correctIndex": 1,
+          "hint": "Menstruation is the shedding of a thickened endometrial lining built up by ovarian steroids.",
+          "explanation": "Without ovaries, estrogen and progesterone are not secreted, so the uterine endometrium never proliferates or thickens, halting the menstrual cycle.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Ovarian Hormones Sustaining Endometrial Menstrual Cycling",
+          "studyTip": "Without ovarian estrogen and progesterone after oophorectomy, the endometrium never thickens or sheds."
+        },
+        {
+          "id": 10,
+          "question": "Which contraceptive method alters the hormonal balance of the body to prevent ovulation AND carries zero protection against Sexually Transmitted Diseases (STDs)?",
+          "options": [
+            "Copper-T (IUCD)",
+            "Oral contraceptive pills",
+            "Male latex condoms",
+            "Tubectomy"
+          ],
+          "correctIndex": 1,
+          "hint": "Distinguish between mechanical barriers, intrauterine devices, surgical sterilization, and systemic hormonal methods.",
+          "explanation": "Oral pills contain synthetic estrogen/progesterone that inhibit FSH/LH release, blocking ovulation, but offer no physical barrier against pathogens.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Hormonal Oral Pills vs STD Protection",
+          "studyTip": "Oral pills suppress ovulation hormonally but provide no physical barrier against sexually transmitted infections."
+        },
+        {
+          "id": 11,
+          "question": "In a Mendelian dihybrid cross between a homozygous round-yellow pea plant (RRYY) and a homozygous wrinkled-green pea plant (rryy), what proportion of the F₂ progeny will be phenotypically round-green AND genotypically homozygous for both traits?",
+          "options": [
+            "3/16",
+            "1/16",
+            "9/16",
+            "2/16"
+          ],
+          "correctIndex": 1,
+          "hint": "Phenotypically round-green corresponds to R_yy; check how many out of 16 are specifically RRyy.",
+          "explanation": "Out of 16 F₂ combinations, 3 are round-green (1 RRyy + 2 Rryy). Only 1/16 is homozygous for both traits (RRyy).",
+          "chapter": "Heredity and Evolution",
+          "topic": "Counting Double-Homozygous Recombinant in F₂",
+          "studyTip": "Out of 3/16 round-green seeds in dihybrid F₂, only 1/16 has the homozygous RRyy genotype."
+        },
+        {
+          "id": 12,
+          "question": "A man with blood group A marries a woman with blood group B. Their first child has blood group O. What is the probability that their second child will have blood group AB?",
+          "options": [
+            "0%",
+            "25%",
+            "50%",
+            "75%"
+          ],
+          "correctIndex": 1,
+          "hint": "Having a child with blood group O (ii) proves both parents are heterozygous.",
+          "explanation": "Father's genotype is Iᴬ i and mother's genotype is Iᴮ i. The possible offspring genotypes are Iᴬ Iᴮ (AB), Iᴬ i (A), Iᴮ i (B), and ii (O), each with a 25% (1/4) probability.",
+          "chapter": "Heredity and Evolution",
+          "topic": "ABO Blood Group Heterozygous Cross Probability",
+          "studyTip": "A child with blood group O (ii) proves parents are Iᴬi × Iᴮi, giving 25% (1/4) probability of IᴬIᴮ (AB)."
+        },
+        {
+          "id": 13,
+          "question": "In human beings, why is the statistical probability of a child being a boy or a girl strictly 50% at each conception?",
+          "options": [
+            "Females produce two types of ova (X and Y) in equal proportions",
+            "Males produce 50% X-bearing sperm and 50% Y-bearing sperm, and fertilization is random",
+            "The Y chromosome is dominant over two X chromosomes",
+            "Environmental temperature inside the uterus determines sex"
+          ],
+          "correctIndex": 1,
+          "hint": "Humans exhibit XX-XY male heterogamety.",
+          "explanation": "Mothers always contribute an X chromosome, while fathers produce equal numbers of X and Y gametes during meiosis.",
+          "chapter": "Heredity and Evolution",
+          "topic": "XY Male Heterogamety & 50% Sex Ratio",
+          "studyTip": "Fathers produce 50% X-sperm and 50% Y-sperm, making each conception an independent 50–50 event."
+        },
+        {
+          "id": 14,
+          "question": "Which of the following correctly explains why variation is beneficial to a species over evolutionary time even if it may not immediately benefit an individual?",
+          "options": [
+            "Variations always increase the reproductive rate of every individual",
+            "If an environmental niche drastically changes, a subset of individuals with pre-existing adaptive variations can survive and prevent species extinction",
+            "Variations prevent mutations from occurring in DNA",
+            "All variations are acquired during an organism's lifetime and passed directly to offspring"
+          ],
+          "correctIndex": 1,
+          "hint": "Think of bacterial resistance to sudden heatwaves or antibiotics.",
+          "explanation": "Pre-existing genetic variation acts as an evolutionary buffer against sudden environmental shifts, ensuring population survival.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Evolutionary Survival Value of Pre-Existing Variation",
+          "studyTip": "Pre-existing genetic diversity ensures some variants survive abrupt environmental shifts to save the species."
+        },
+        {
+          "id": 15,
+          "question": "In a terrestrial ecosystem, green plants capture about 1% of the solar energy falling on their leaves. If 10,000 J of solar energy strikes the leaves of plants in a food chain: Plant → Deer → Tiger, how much energy will be available to the tiger?",
+          "options": [
+            "100 J",
+            "10 J",
+            "1 J",
+            "0.1 J"
+          ],
+          "correctIndex": 2,
+          "hint": "Apply the 1% solar capture rule at the producer level, then the 10% law for each subsequent trophic transfer.",
+          "explanation": "Plants capture 1% of 10,000 J = 100 J. Deer gets 10% of 100 J = 10 J. Tiger gets 10% of 10 J = 1 J.",
+          "chapter": "Our Environment",
+          "topic": "1% Solar Capture & 10% Trophic Energy Calculation",
+          "studyTip": "Apply 1% at producer level (10,000 → 100 J), then 10% per trophic transfer (100 → 10 → 1 J)."
+        },
+        {
+          "id": 16,
+          "question": "Why are food chains in nature generally restricted to only 3 or 4 trophic levels?",
+          "options": [
+            "Top carnivores cannot digest plant cellulose",
+            "Due to the 10% law of energy transfer, very little usable energy remains after 3 or 4 steps to support another trophic level",
+            "Decomposers consume all energy at the third trophic level",
+            "Solar radiation is completely absorbed by primary consumers"
+          ],
+          "correctIndex": 1,
+          "hint": "Energy flow is unidirectional and suffers massive respiratory heat loss at each step.",
+          "explanation": "Roughly 90% of energy is lost as heat and metabolic work at each trophic transfer, leaving insufficient energy beyond the fourth level.",
+          "chapter": "Our Environment",
+          "topic": "Why Food Chains Rarely Exceed 3–4 Trophic Levels",
+          "studyTip": "~90% energy dissipates as metabolic heat per transfer, leaving too little usable energy beyond level 4."
+        },
+        {
+          "id": 17,
+          "question": "Which chemical reaction accurately represents the formation of ozone in the stratosphere?",
+          "options": [
+            "O₂ —[UV]→ O + O; followed by O + O₂ → O₃",
+            "3CO₂ —[UV]→ 2O₃ + 3C",
+            "CFC + O₂ —[UV]→ O₃ + Cl",
+            "2H₂O —[UV]→ O₃ + 2H₂"
+          ],
+          "correctIndex": 0,
+          "hint": "High-energy UV radiation splits molecular oxygen into free oxygen atoms.",
+          "explanation": "UV radiation splits O₂ into free oxygen atoms (O), which combine with intact O₂ molecules to form ozone (O₃).",
+          "chapter": "Our Environment",
+          "topic": "UV-Driven Stratospheric Ozone Synthesis",
+          "studyTip": "Solar UV splits O₂ into free O atoms that combine with O₂ molecules to generate stratospheric O₃."
+        },
+        {
+          "id": 18,
+          "question": "Biomagnification of DDT in an aquatic food chain (Phytoplankton → Zooplankton → Small Fish → Fish-eating Bird) occurs primarily because DDT is:",
+          "options": [
+            "Rapidly excreted through gills and kidneys",
+            "Non-biodegradable and fat-soluble, accumulating in tissues at progressively higher trophic levels",
+            "Synthesized naturally by phytoplankton",
+            "Converted into glucose by decomposers"
+          ],
+          "correctIndex": 1,
+          "hint": "Think of why persistent synthetic chemicals cannot be metabolized or excreted.",
+          "explanation": "Because DDT is neither metabolized nor excreted, its concentration multiplies as organisms at each higher level consume large biomass from the lower level.",
+          "chapter": "Our Environment",
+          "topic": "DDT Fat-Solubility & Biological Magnification",
+          "studyTip": "Non-biodegradable fat-soluble toxins resist breakdown/excretion and concentrate at higher trophic levels."
+        },
+        {
+          "id": 19,
+          "question": "What happens during the light-independent phase (dark reaction) of photosynthesis in plants?",
+          "options": [
+            "Splitting of water molecules into hydrogen and oxygen using solar photons",
+            "Reduction of carbon dioxide to carbohydrates using ATP and NADPH produced during the light reaction",
+            "Excitation of chlorophyll electrons by red and blue light",
+            "Opening of lenticels for nocturnal transpiration"
+          ],
+          "correctIndex": 1,
+          "hint": "The dark reaction does not require direct light, only the chemical energy carriers formed in the light reaction.",
+          "explanation": "Photolysis of water and chlorophyll excitation occur in the light reaction; CO₂ reduction into glucose occurs in the stroma via chemical energy from ATP/NADPH.",
+          "chapter": "Life Processes",
+          "topic": "Light-Independent CO₂ Reduction Using ATP/NADPH",
+          "studyTip": "The stroma dark reaction reduces CO₂ into carbohydrates using chemical energy stored by light reactions."
+        },
+        {
+          "id": 20,
+          "question": "In human digestion, why is it essential for the acidic chyme entering the duodenum from the stomach to be made alkaline?",
+          "options": [
+            "To activate salivary amylase",
+            "Because pancreatic enzymes like trypsin and lipase function optimally only in an alkaline medium",
+            "To prevent the emulsification of fats by bile salts",
+            "To kill anaerobic bacteria in the large intestine"
+          ],
+          "correctIndex": 1,
+          "hint": "Pepsin requires acidic pH, whereas pancreatic juice enzymes require basic pH.",
+          "explanation": "Bile juice and pancreatic bicarbonate neutralize gastric HCl so trypsin and pancreatic lipase can act efficiently in an alkaline environment.",
+          "chapter": "Life Processes",
+          "topic": "Bile Alkalinization for Pancreatic Enzymes",
+          "studyTip": "Bile salts and bicarbonate neutralize acidic chyme so pancreatic trypsin and lipase act in alkaline pH."
+        },
+        {
+          "id": 21,
+          "question": "Which chamber of the human heart has the thickest muscular wall, and why?",
+          "options": [
+            "Right atrium, because it receives blood from the entire body",
+            "Right ventricle, because it pumps blood to the lungs against high resistance",
+            "Left ventricle, because it pumps oxygenated blood into the aorta to reach all systemic organs at high pressure",
+            "Left atrium, because it receives oxygenated blood from four pulmonary veins"
+          ],
+          "correctIndex": 2,
+          "hint": "Compare the distance and vascular resistance of pulmonary circulation versus systemic circulation.",
+          "explanation": "Systemic circulation spans the entire body and requires significantly higher pressure than pulmonary circulation to the nearby lungs.",
+          "chapter": "Life Processes",
+          "topic": "Why the Left Ventricle Wall Is Thickest",
+          "studyTip": "The left ventricle drives oxygenated blood through high-resistance systemic arteries to the whole body."
+        },
+        {
+          "id": 22,
+          "question": "In vegetative propagation by grafting, the rooted plant is called the stock and the stem cutting grafted onto it is called the scion. Which traits will the fruits produced on the scion branches exhibit?",
+          "options": [
+            "Exclusively the genetic traits of the stock",
+            "Exclusively the genetic traits of the scion",
+            "A 50:50 genetic hybrid of stock and scion",
+            "Seedless sterile traits due to chromosome doubling"
+          ],
+          "correctIndex": 1,
+          "hint": "Grafting joins tissues without sexual fusion of gametes.",
+          "explanation": "The stock provides water, minerals, and anchorage, while the scion retains its original genotype and produces flowers and fruits true to the scion variety.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Stock Support vs Scion Genetic Fruit Traits",
+          "studyTip": "Rooted stock supplies water and minerals, while scion tissues dictate the genetic variety of fruits produced."
+        },
+        {
+          "id": 23,
+          "question": "What is the role of the prostate gland and seminal vesicles in the human male reproductive system?",
+          "options": [
+            "Production of testosterone and maturation of spermatids",
+            "Secretion of fluid that provides nutrition (fructose) and a liquid medium for easy transport of sperms",
+            "Filtration of urine before ejaculation",
+            "Meiotic division of spermatogonia"
+          ],
+          "correctIndex": 1,
+          "hint": "Sperms are produced in the testes, whereas accessory glands contribute seminal plasma.",
+          "explanation": "Along the vas deferens, seminal vesicles and the prostate add secretions forming semen, supplying energy and motility fluid for sperm.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Accessory Gland Secretions in Male Semen",
+          "studyTip": "Prostate and seminal vesicles add nutrient-rich fluid supporting sperm energy and transport along the urethra."
+        },
+        {
+          "id": 24,
+          "question": "If a plant species reproduces exclusively via asexual spores for thousands of generations in a stable environment, what is its primary evolutionary disadvantage compared to a sexually reproducing species?",
+          "options": [
+            "Inability to colonize new habitats rapidly",
+            "Extremely low genetic diversity, making the entire population vulnerable to a single novel pathogen or climate shift",
+            "High energy expenditure in finding mates",
+            "Loss of photosynthetic pigments"
+          ],
+          "correctIndex": 1,
+          "hint": "Asexual spores are produced mitotically and are genetically identical clones.",
+          "explanation": "Without meiosis and gametic fusion, genetic recombination is absent, leaving the uniform population defenseless against new selective pressures.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Clonal Asexual Spores & Pathogen Vulnerability",
+          "studyTip": "Zero meiotic recombination yields genetically uniform clones vulnerable to any new disease or climate stress."
+        },
+        {
+          "id": 25,
+          "question": "Which of the following pathways correctly traces a reflex arc when a person accidentally touches a hot iron?",
+          "options": [
+            "Thermoreceptor → Motor neuron → Spinal cord → Sensory neuron → Effector muscle",
+            "Thermoreceptor → Sensory neuron → Relay neuron (spinal cord) → Motor neuron → Effector muscle",
+            "Effector muscle → Sensory neuron → Cerebrum → Motor neuron → Thermoreceptor",
+            "Thermoreceptor → Relay neuron → Cerebellum → Motor neuron → Effector muscle"
+          ],
+          "correctIndex": 1,
+          "hint": "Sensory (afferent) fibers carry impulses to the CNS, and motor (efferent) fibers carry commands away from the CNS.",
+          "explanation": "Heat receptors trigger an impulse along a sensory neuron to the spinal cord interneuron (relay neuron), which immediately signals a motor neuron to contract the arm muscle.",
+          "chapter": "Control and Coordination",
+          "topic": "Complete Reflex Arc Receptor-to-Effector Pathway",
+          "studyTip": "Trace direction: thermoreceptor → sensory neuron → spinal relay neuron → motor neuron → effector muscle."
         }
       ]
     }
