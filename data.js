@@ -1,4 +1,4 @@
-// Standard 4 Subject Question Bank - Day 1 to Day 5 (25 Questions each)
+// Standard 4 Subject Question Bank - Day 1 to Day 6 (25 Questions each)
 const DEFAULT_TESTS = [
   {
     "id": "math",
@@ -9777,6 +9777,1636 @@ const TESTS_BY_DAY = {
           "chapter": "Our Environment",
           "topic": "Enzyme Specificity & Non-Biodegradable Plastics",
           "studyTip": "Decomposer enzymes break down natural organic bonds in peels rapidly but cannot act on synthetic plastic polymers."
+        }
+      ]
+    }
+  ],
+  "6": [
+    {
+      "id": "math",
+      "title": "Mathematics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "Two positive integers x and y (with x > y) satisfy HCF(x, y) = 18 and x + y = 216. How many such ordered pairs (x, y) exist?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "correctIndex": 1,
+          "hint": "Express x = 18a and y = 18b where a and b are coprime positive integers with a > b, and count valid pairs (a, b) summing to 216 / 18.",
+          "explanation": "Let x = 18a and y = 18b with gcd(a, b) = 1 and a > b. Then 18(a + b) = 216 → a + b = 12. The positive integer pairs (a, b) with a > b summing to 12 are (11, 1), (10, 2), (9, 3), (8, 4), and (7, 5). Of these, only (11, 1) and (7, 5) are coprime, yielding 2 ordered pairs: (198, 18) and (126, 90).",
+          "chapter": "Real Numbers",
+          "topic": "Counting Coprime Pairs from Fixed HCF & Sum",
+          "studyTip": "Write x = ha and y = hb with gcd(a, b) = 1; count strictly ordered pairs (a > b) summing to Sum/HCF that share no common factor."
+        },
+        {
+          "id": 2,
+          "question": "In a proof by contradiction that √3 + √5 is irrational, one assumes √3 + √5 = r, where r is a non-zero rational number. Squaring both sides isolates which irrational radical in terms of r?",
+          "options": [
+            "√3 = (r² - 8)/2",
+            "√15 = (r² - 8)/2",
+            "√15 = (r² + 8)/2",
+            "√8 = r² - 15"
+          ],
+          "correctIndex": 1,
+          "hint": "Expand (√3 + √5)² = r² using (a + b)² = a² + b² + 2ab and solve for √15.",
+          "explanation": "Squaring √3 + √5 = r gives 3 + 5 + 2√15 = r² → 8 + 2√15 = r² → √15 = (r² - 8)/2, which contradicts the irrationality of √15 because the right-hand side is rational.",
+          "chapter": "Real Numbers",
+          "topic": "Contradiction Proof for Sum of Two Square Roots",
+          "studyTip": "Square √3 + √5 = r cleanly to isolate the single radical 2√15 = r² - 8 and expose the rational-vs-irrational contradiction."
+        },
+        {
+          "id": 3,
+          "question": "If α and β are the non-zero zeroes of the quadratic polynomial f(x) = x² - px + q, what is the quadratic polynomial whose zeroes are α/β and β/α?",
+          "options": [
+            "qx² - (p² - 2q)x + q",
+            "qx² + (p² - 2q)x + q",
+            "px² - (q² - 2p)x + p",
+            "qx² - (p² + 2q)x + q"
+          ],
+          "correctIndex": 0,
+          "hint": "Compute the new sum α/β + β/α = ((α + β)² - 2αβ)/αβ and new product α/β · β/α = 1.",
+          "explanation": "Here α + β = p and αβ = q. Sum of new zeroes = (α² + β²)/αβ = (p² - 2q)/q, and product = 1. Substituting into q[x² - (sum)x + (product)] gives qx² - (p² - 2q)x + q.",
+          "chapter": "Polynomials",
+          "topic": "Symmetric Rational Zeroes α/β and β/α",
+          "studyTip": "Compute sum (α² + β²)/(αβ) = ((α + β)² - 2αβ)/(αβ) and product 1 before rebuilding q[x² - (sum)x + product]."
+        },
+        {
+          "id": 4,
+          "question": "The zeroes α and β (with α > β) of the quadratic polynomial f(x) = x² - 5x + k satisfy α - β = 1. If α is also a zero of g(x) = 2x² + mx - 3, what is the value of k + m?",
+          "options": [
+            "-1",
+            "1",
+            "5",
+            "11"
+          ],
+          "correctIndex": 1,
+          "hint": "Solve α + β = 5 and α - β = 1 simultaneously to find α and β, compute k = αβ, and substitute x = α into g(x) = 0.",
+          "explanation": "Solving α + β = 5 and α - β = 1 gives α = 3 and β = 2, so k = 3 × 2 = 6. Since g(3) = 0, 2(3)² + 3m - 3 = 0 → 15 + 3m = 0 → m = -5. Therefore, k + m = 6 + (-5) = 1.",
+          "chapter": "Polynomials",
+          "topic": "Combining Sum & Difference of Zeroes",
+          "studyTip": "Pair α + β = -b/a with the given α - β = 1 to solve α and β individually, then evaluate g(α) = 0."
+        },
+        {
+          "id": 5,
+          "question": "A two-digit number is obtained either by multiplying the sum of its digits by 8 and subtracting 5, or by multiplying the difference of its digits by 16 and adding 3. If the tens digit exceeds the units digit, what is the number?",
+          "options": [
+            "38",
+            "74",
+            "83",
+            "92"
+          ],
+          "correctIndex": 2,
+          "hint": "Let the two-digit number be 10x + y with x > y, and set up 10x + y = 8(x + y) - 5 and 10x + y = 16(x - y) + 3.",
+          "explanation": "Simplifying the two equations gives 2x - 7y = -5 and 6x - 17y = -3. Multiplying the first by 3 gives 6x - 21y = -15; subtracting from the second yields 4y = 12 → y = 3, and 2x = 21 - 5 = 16 → x = 8. The number is 83.",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Two-Digit Number Digit Sum & Difference System",
+          "studyTip": "Represent the two-digit number as 10x + y with x > y, expand both relations into ax + by = c, and eliminate cleanly."
+        },
+        {
+          "id": 6,
+          "question": "A person invested one sum at 12% simple interest per annum and another sum at 10% simple interest per annum, receiving a total annual interest of ₹130. Had the invested amounts been interchanged, the annual interest would have been ₹4 more. How much money was invested at 12%?",
+          "options": [
+            "₹400",
+            "₹500",
+            "₹600",
+            "₹700"
+          ],
+          "correctIndex": 1,
+          "hint": "Set up 0.12x + 0.10y = 130 and 0.10x + 0.12y = 134, then add and subtract the equations to solve for x and y.",
+          "explanation": "Multiplying by 100 gives 12x + 10y = 13000 and 10x + 12y = 13400. Adding both gives 22(x + y) = 26400 → x + y = 1200; subtracting gives 2(y - x) = 400 → y - x = 200. Solving gives x = ₹500 and y = ₹700.",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Interchanged Simple Interest Coefficient System",
+          "studyTip": "When coefficients swap (12x + 10y, 10x + 12y), add and subtract the equations first to obtain x + y and y - x rapidly."
+        },
+        {
+          "id": 7,
+          "question": "A train covers a distance of 360 km at a uniform speed. Had its speed been 5 km/h greater, it would have taken 48 minutes less for the same journey. What is the original uniform speed of the train?",
+          "options": [
+            "40 km/h",
+            "45 km/h",
+            "50 km/h",
+            "60 km/h"
+          ],
+          "correctIndex": 1,
+          "hint": "Convert 48 minutes to 4/5 hours and solve 360/x - 360/(x + 5) = 4/5.",
+          "explanation": "(360(x + 5 - x))/(x(x + 5)) = 4/5 → 1800 × 5 = 4(x² + 5x) → x² + 5x - 2250 = 0 → (x + 50)(x - 45) = 0. Since speed is positive, x = 45 km/h.",
+          "chapter": "Quadratic Equations",
+          "topic": "Time-Speed Difference Quadratic Equation",
+          "studyTip": "Convert minutes to hours cleanly (48/60 = 4/5) before solving D/x - D/(x + Δv) = Δt."
+        },
+        {
+          "id": 8,
+          "question": "If -5 is a root of the quadratic equation 2x² + px - 15 = 0 and the quadratic equation p(x² + x) + k = 0 has real and equal roots, what is the value of k?",
+          "options": [
+            "4/7",
+            "7/4",
+            "7/2",
+            "49/4"
+          ],
+          "correctIndex": 1,
+          "hint": "Substitute x = -5 into the first equation to find p, then set the discriminant D = 0 in px² + px + k = 0.",
+          "explanation": "Substituting x = -5 gives 2(25) - 5p - 15 = 0 → 35 = 5p → p = 7. For 7x² + 7x + k = 0 to have equal roots, D = 7² - 4(7)(k) = 0 → 49 = 28k → k = 7/4.",
+          "chapter": "Quadratic Equations",
+          "topic": "Shared Root & Equal Roots Discriminant",
+          "studyTip": "Plug the known root x = -5 into the first equation to determine p first, then set b² - 4ac = 0 in p(x² + x) + k = 0."
+        },
+        {
+          "id": 9,
+          "question": "If the ratio of the 11th term of an Arithmetic Progression (AP) to its 18th term is 2 : 3, what is the ratio of the sum of its first 5 terms to the sum of its first 21 terms (S₅ : S₂₁)?",
+          "options": [
+            "5 : 21",
+            "5 : 49",
+            "10 : 63",
+            "15 : 98"
+          ],
+          "correctIndex": 1,
+          "hint": "Use (a + 10d)/(a + 17d) = 2/3 to express a in terms of d, then substitute into S₅ and S₂₁.",
+          "explanation": "Cross-multiplying (a + 10d)/(a + 17d) = 2/3 gives 3a + 30d = 2a + 34d → a = 4d. Now S₅ = 5/2[2(4d) + 4d] = 30d and S₂₁ = 21/2[2(4d) + 20d] = 294d. Hence, S₅ : S₂₁ = 30 : 294 = 5 : 49.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Term Ratio Determining Prefix Sum Ratio S_m : S_n",
+          "studyTip": "Express a in terms of d using a_11 / a_18 = 2/3, then substitute into S_5 and S_21 so d cancels cleanly."
+        },
+        {
+          "id": 10,
+          "question": "A spiral is formed by successive semicircles with centers alternately at A and B, starting at A, of radii 0.5 cm, 1.0 cm, 1.5 cm, 2.0 cm, … What is the total length of a spiral made of 13 consecutive semicircles? (Use π = 22/7)",
+          "options": [
+            "121 cm",
+            "132 cm",
+            "143 cm",
+            "286 cm"
+          ],
+          "correctIndex": 2,
+          "hint": "The length of the n-th semicircle is π rₙ = π (0.5n); sum the AP from n = 1 to n = 13.",
+          "explanation": "Total length L = π(0.5 + 1.0 + 1.5 + … + 6.5) = 22/7 × 13/2[2(0.5) + 12(0.5)] = 11/7 × 13 × 7 = 143 cm.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Total Arc Length of Semicircular Spiral",
+          "studyTip": "Notice semicircle circumferences πr_n form an AP; factor π outside before summing 0.5 + 1.0 + … + 6.5."
+        },
+        {
+          "id": 11,
+          "question": "In Δ ABC, ∠ B = ∠ C, and points D and E lie on sides AB and AC respectively such that BD = CE. If AD : DB = 3 : 2, what is the ratio DE : BC?",
+          "options": [
+            "2 : 3",
+            "3 : 2",
+            "3 : 5",
+            "9 : 25"
+          ],
+          "correctIndex": 2,
+          "hint": "Since ∠ B = ∠ C, AB = AC; subtracting BD = CE yields AD = AE, so DE ∥ BC by the converse of BPT.",
+          "explanation": "From AB = AC and BD = CE, we get AD = AE, meaning AD/DB = AE/EC = 3/2 and DE ∥ BC. Thus Δ ADE ~ Δ ABC, so DE/BC = AD/AB = 3/(3 + 2) = 3/5.",
+          "chapter": "Triangles",
+          "topic": "Isosceles Sides & Converse of Basic Proportionality Theorem",
+          "studyTip": "Equal base angles give AB = AC; subtracting BD = CE forces AD/DB = AE/EC, making DE ∥ BC and ΔADE ~ ΔABC."
+        },
+        {
+          "id": 12,
+          "question": "Two vertical poles of heights a meters and b meters stand on level horizontal ground at a distance p meters apart. What is the height above the ground of the intersection point of the straight lines joining the top of each pole to the foot of the opposite pole?",
+          "options": [
+            "(a + b)/2",
+            "√ab",
+            "ab/(a + b)",
+            "ab/p"
+          ],
+          "correctIndex": 2,
+          "hint": "Let the intersection height be h dividing the horizontal span p into segments x and p - x, and add the two similar-triangle ratios h/a + h/b.",
+          "explanation": "By AA similarity of right triangles, h/a = x/p and h/b = (p - x)/p. Adding both equations gives h(1/a + 1/b) = (x + p - x)/p = 1 → h = ab/(a + b).",
+          "chapter": "Triangles",
+          "topic": "Harmonic Height of Crossed Pole Lines",
+          "studyTip": "Apply AA similarity from each pole vertically to get h/a + h/b = 1, giving the harmonic height h = ab/(a + b)."
+        },
+        {
+          "id": 13,
+          "question": "Point P on the y-axis is equidistant from A(-5, -2) and B(3, 2). What is the area of Δ PAB?",
+          "options": [
+            "5 sq. units",
+            "10 sq. units",
+            "15 sq. units",
+            "20 sq. units"
+          ],
+          "correctIndex": 1,
+          "hint": "Set P = (0, y), equate PA² = PB² to find y, then compute the area of Δ PAB.",
+          "explanation": "Equating (-5 - 0)² + (-2 - y)² = (3 - 0)² + (2 - y)² gives 25 + 4 + 4y + y² = 9 + 4 - 4y + y² → 8y = -16 → y = -2, so P = (0, -2). Using the area formula for vertices (0, -2), (-5, -2), (3, 2): Area = 1/2|0(-2 - 2) + (-5)(2 - (-2)) + 3(-2 - (-2))| = 1/2|-20| = 10 sq. units.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Equidistant Y-Axis Point & Triangle Area",
+          "studyTip": "Set P = (0, y), equate squared distances PA² = PB² to find y = -2, then compute ΔPAB area with the determinant formula."
+        },
+        {
+          "id": 14,
+          "question": "For what value(s) of k are the three points A(k + 1, 2k), B(3k, 2k + 3), and C(5k - 1, 5k) collinear?",
+          "options": [
+            "k = 2 only",
+            "k = 1/2 only",
+            "k = 2 or k = 1/2",
+            "k = -2 or k = 1/2"
+          ],
+          "correctIndex": 2,
+          "hint": "Set up the collinearity condition (y₂ - y₁)(x₃ - x₂) = (y₃ - y₂)(x₂ - x₁) without dividing out (2k - 1) prematurely.",
+          "explanation": "Equating cross-products gives 3(2k - 1) = (3k - 3)(2k - 1) → (2k - 1)(3k - 6) = 0 → k = 1/2 or k = 2. At k = 1/2, all three points have x = 3/2 (a vertical line); at k = 2, the points are (3, 4), (6, 7), (9, 10) on y = x + 1.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Collinearity Including Vertical-Line Case",
+          "studyTip": "Never divide out common factor (2k - 1) in collinearity equations—keep both roots k = 1/2 (vertical line) and k = 2."
+        },
+        {
+          "id": 15,
+          "question": "If tan θ + sin θ = m and tan θ - sin θ = n, which expression equals m² - n²?",
+          "options": [
+            "4mn",
+            "4√mn",
+            "2√mn",
+            "√mn"
+          ],
+          "correctIndex": 1,
+          "hint": "Compute m² - n² = 4tanθ sinθ and simplify mn = tan²θ - sin²θ using tanθ = sinθ/cosθ.",
+          "explanation": "m² - n² = (tanθ + sinθ)² - (tanθ - sinθ)² = 4tanθsinθ. Meanwhile, mn = tan²θ - sin²θ = sin²θ(sec²θ - 1) = sin²θtan²θ → √mn = tanθsinθ, so m² - n² = 4√mn.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Product-Difference Identity (tan θ ± sin θ)",
+          "studyTip": "Compute m² - n² = 4 tan θ sin θ and show mn = tan²θ - sin²θ = tan²θ sin²θ so √(mn) = tan θ sin θ."
+        },
+        {
+          "id": 16,
+          "question": "If sec θ = x + 1/4x (where x > 0), what are the possible values of sec θ + tan θ?",
+          "options": [
+            "2x or 1/2x",
+            "x or 1/4x",
+            "4x or 1/x",
+            "2x only"
+          ],
+          "correctIndex": 0,
+          "hint": "Calculate tan²θ = sec²θ - 1 as a perfect square (x - 1/4x)², and remember tanθ can take either sign.",
+          "explanation": "tan²θ = (x + 1/4x)² - 1 = x² - 1/2 + 1/16x² = (x - 1/4x)², so tanθ = ±(x - 1/4x). Adding to secθ yields 2x or 1/2x.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Signed Square Root in sec²θ - 1 = tan²θ",
+          "studyTip": "Factor tan²θ = (x - 1/(4x))² carefully and preserve both + and - signs for tan θ when finding sec θ + tan θ."
+        },
+        {
+          "id": 17,
+          "question": "Evaluate: (cos 58°)/(sin 32°) + (sin 22°)/(cos 68°) - (cos 38° cosec 52°)/(tan 18° tan 35° tan 60° tan 72° tan 55°).",
+          "options": [
+            "(6 - √3)/3",
+            "(2 - √3)/3",
+            "2 - √3",
+            "(3 - √3)/3"
+          ],
+          "correctIndex": 0,
+          "hint": "Use complementary angle identities (sin 32° = cos 58°, cos 68° = sin 22°, cosec 52° = sec 38°, and tan(90° - θ) = cotθ).",
+          "explanation": "The first two terms each equal 1. In the third term, numerator = cos 38° sec 38° = 1, and denominator = (tan 18° cot 18°)(tan 35° cot 35°)tan 60° = √3. Total = 1 + 1 - 1/√3 = (6 - √3)/3.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Complementary Trig Ratios & tan 60° Product",
+          "studyTip": "Match complementary pairs summing to 90° so cos/sin and tan·cot simplify to 1, leaving only 1 + 1 - 1/√3."
+        },
+        {
+          "id": 18,
+          "question": "A ladder rests against a vertical wall at an inclination α to the horizontal ground. Its foot is pulled away from the wall by a distance p, causing its top to slide down the wall by a distance q and reducing its inclination with the ground to β. What is the ratio p/q?",
+          "options": [
+            "(sinα - sinβ)/(cosβ - cosα)",
+            "(cosβ - cosα)/(sinα - sinβ)",
+            "(cosα - cosβ)/(sinβ - sinα)",
+            "(tanα - tanβ)/(1 + tanαtanβ)"
+          ],
+          "correctIndex": 1,
+          "hint": "Let L be the constant length of the ladder; express p as the increase in horizontal base and q as the decrease in vertical wall height.",
+          "explanation": "Horizontal shift p = Lcosβ - Lcosα = L(cosβ - cosα), and vertical drop q = Lsinα - Lsinβ = L(sinα - sinβ). Dividing gives p/q = (cosβ - cosα)/(sinα - sinβ).",
+          "chapter": "Applications of Trigonometry",
+          "topic": "Sliding Ladder Base Shift vs Vertical Drop",
+          "studyTip": "Express horizontal base L cos θ and vertical height L sin θ at both angles α and β using constant ladder length L."
+        },
+        {
+          "id": 19,
+          "question": "An aeroplane flying horizontally at a constant height of 1 km above the ground is observed at an angle of elevation of 60°. After 10 seconds, its angle of elevation from the same observation point becomes 30°. What is the uniform speed of the aeroplane? (Use √3 = 1.732)",
+          "options": [
+            "207.84 km/h",
+            "360.00 km/h",
+            "415.68 km/h",
+            "720.00 km/h"
+          ],
+          "correctIndex": 2,
+          "hint": "Find horizontal distances 1/tan 60° and 1/tan 30°, subtract them to find the distance traveled in 10 s, and divide by 10/3600 h.",
+          "explanation": "Distance covered = √3 - 1/√3 = 2/√3 km in 10/3600 h. Speed = 2/√3/1/360 = 720/√3 = 240√3 ≈ 415.68 km/h.",
+          "chapter": "Applications of Trigonometry",
+          "topic": "Speed of Flying Plane from Elevation Drop",
+          "studyTip": "Convert time into hours (10/3600 h) and keep altitude 1 km consistent with km/h when subtracting horizontal cot distances."
+        },
+        {
+          "id": 20,
+          "question": "Two circles of radii 5 cm and 3 cm intersect at two distinct points, and the distance between their centers is 4 cm. What is the exact length of their common chord?",
+          "options": [
+            "3 cm",
+            "4.8 cm",
+            "6 cm",
+            "8 cm"
+          ],
+          "correctIndex": 2,
+          "hint": "Notice that 3² + 4² = 5², meaning the line of centers is perpendicular to the radius of the smaller circle at the intersection points.",
+          "explanation": "Since 3² + 4² = 5², the triangle formed by the two centers and an intersection point has a right angle at the center of the 3 cm circle. Thus, the common chord passes through the center of the smaller circle as its diameter, giving length 2 × 3 = 6 cm.",
+          "chapter": "Circles",
+          "topic": "Pythagorean Triple & Common Chord of Intersecting Circles",
+          "studyTip": "Spot 3-4-5 right triangle immediately: the common chord passes perpendicularly through the smaller circle's center as its full diameter."
+        },
+        {
+          "id": 21,
+          "question": "A quadrilateral ABCD is drawn to circumscribe a circle, with ∠ A = ∠ D = 90°. If AB = 12 cm, BC = 15 cm, and CD = 14 cm, what is the radius of the inscribed circle?",
+          "options": [
+            "4.5 cm",
+            "5.5 cm",
+            "6.0 cm",
+            "7.5 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "Use AB + CD = BC + AD to find AD, and note that because ∠ A = ∠ D = 90°, side AD is perpendicular to both parallel tangents AB and CD.",
+          "explanation": "For a circumscribed quadrilateral, AB + CD = BC + AD → 12 + 14 = 15 + AD → AD = 11 cm. Since ∠ A = ∠ D = 90°, AD equals the diameter of the circle (2r = 11 cm), so r = 5.5 cm.",
+          "chapter": "Circles",
+          "topic": "Circumscribed Quadrilateral Opposite Sides Sum",
+          "studyTip": "Use AB + CD = BC + AD for tangent quadrilaterals; parallel perpendicular tangents at 90° corners force AD = 2r."
+        },
+        {
+          "id": 22,
+          "question": "In a circle of radius 21 cm, a chord subtends an angle of 60° at the center. What is the exact area of the minor segment cut off by this chord? (Use π = 22/7)",
+          "options": [
+            "(231 - 441√3/4) cm²",
+            "(231 - 441√3/2) cm²",
+            "(462 - 441√3/4) cm²",
+            "(132 - 441√3/4) cm²"
+          ],
+          "correctIndex": 0,
+          "hint": "Subtract the area of the central equilateral triangle (√3/4r²) from the area of the 60° sector.",
+          "explanation": "Sector area = 60/360 × 22/7 × 21² = 231 cm². Since the central angle is 60°, the triangle is equilateral with area √3/4(21)² = 441√3/4 cm². Subtracting gives the minor segment area.",
+          "chapter": "Areas Related to Circles",
+          "topic": "Area of 60° Minor Circular Segment",
+          "studyTip": "A 60° central angle makes ΔOAB equilateral (area √3/4 r²); subtract it cleanly from the 1/6 circle sector area."
+        },
+        {
+          "id": 23,
+          "question": "A solid right circular cylinder has base radius 7 cm and height 24 cm. A conical cavity of the exact same height (24 cm) and base radius (7 cm) is hollowed out from one flat end. What is the total surface area of the remaining solid? (Use π = 22/7)",
+          "options": [
+            "1210 cm²",
+            "1606 cm²",
+            "1760 cm²",
+            "1914 cm²"
+          ],
+          "correctIndex": 2,
+          "hint": "Compute the cone's slant height l = √(7² + 24²) = 25 cm, and add outer cylinder CSA, one circular base, and inner conical CSA.",
+          "explanation": "Total surface area = 2π r h + π r² + π r l = π r(2h + r + l) = 22/7 × 7 × (48 + 7 + 25) = 22 × 80 = 1760 cm².",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Cylinder with Conical Cavity Total Surface Area",
+          "studyTip": "Sum exposed surfaces carefully: outer cylinder CSA (2πrh) + closed bottom base (πr²) + inner cone CSA (πrl)."
+        },
+        {
+          "id": 24,
+          "question": "The mode of the following grouped frequency distribution is 36, and the total frequency is 104:\nClass intervals: 0–10 (8), 10–20 (12), 20–30 (f₁), 30–40 (30), 40–50 (f₂), 50–60 (14).\nWhat are the missing frequencies f₁ and f₂?",
+          "options": [
+            "f₁ = 16, f₂ = 24",
+            "f₁ = 18, f₂ = 22",
+            "f₁ = 20, f₂ = 20",
+            "f₁ = 22, f₂ = 18"
+          ],
+          "correctIndex": 1,
+          "hint": "Use f₁ + f₂ = 104 - 64 = 40 and substitute into Mode = 30 + ((30 - f₁)/(60 - f₁ - f₂)) × 10 = 36.",
+          "explanation": "From f₁ + f₂ = 40, the denominator in the mode formula is 60 - 40 = 20. Setting 36 = 30 + (10(30 - f₁))/20 gives 6 = (30 - f₁)/2 → 12 = 30 - f₁ → f₁ = 18, and f₂ = 40 - 18 = 22.",
+          "chapter": "Statistics",
+          "topic": "Grouped Mode Formula with Two Missing Frequencies",
+          "studyTip": "Notice (2f_m - f_1 - f_2) in the mode denominator uses (f_1 + f_2) directly from total N before solving for f_1 individually."
+        },
+        {
+          "id": 25,
+          "question": "All red face cards (Jacks, Queens, and Kings of Hearts and Diamonds) are removed from a standard 52-card deck. One card is then drawn at random from the remaining cards. What is the probability that the drawn card is either a black Queen or a number card bearing a prime number?",
+          "options": [
+            "9/23",
+            "10/23",
+            "9/26",
+            "4/23"
+          ],
+          "correctIndex": 0,
+          "hint": "Six red face cards are removed leaving 46 cards; count the 2 black Queens plus all four suits of prime-numbered cards (2, 3, 5, 7).",
+          "explanation": "Remaining cards = 52 - 6 = 46. Favorable cards include 2 black Queens (Spade, Club) plus 16 prime-number cards (2, 3, 5, and 7 across all 4 suits), totaling 18 cards. Probability = 18 / 46 = 9 / 23.",
+          "chapter": "Probability",
+          "topic": "Deck Probability After Removing Red Face Cards",
+          "studyTip": "Subtract the 6 removed red face cards (N = 46 remaining) before counting 2 black Queens and 16 prime number cards (2, 3, 5, 7)."
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "A concave mirror of focal length 18 cm produces an image that is 3 times the size of a real object. What is the distance between the two possible object positions that yield this magnification?",
+          "options": [
+            "6 cm",
+            "12 cm",
+            "18 cm",
+            "36 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "Solve the mirror formula separately for m = -3 (real image, v = 3u) and m = +3 (virtual image, v = -3u) with f = -18 cm, then subtract |u₁| - |u₂|.",
+          "explanation": "For real image (m = -3, v = 3u): 1/(-18) = 1/(3u) + 1/u = 4/(3u) → u₁ = -24 cm. For virtual image (m = +3, v = -3u): 1/(-18) = -1/(3u) + 1/u = 2/(3u) → u₂ = -12 cm. Separation = 24 - 12 = 12 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Distance Between Real & Virtual Mirror Object Positions",
+          "studyTip": "Solve mirror formula for both m = -3 (u = -24 cm) and m = +3 (u = -12 cm), then subtract their magnitudes."
+        },
+        {
+          "id": 2,
+          "question": "For a spherical mirror, a straight-line graph is plotted with 1/v on the y-axis and 1/u on the x-axis using standard Cartesian sign conventions. What are the slope of this line and the physical meaning of its x-intercept?",
+          "options": [
+            "Slope = +1; x-intercept = f",
+            "Slope = -1; x-intercept = 1/f",
+            "Slope = -1; x-intercept = -1/f",
+            "Slope = 0; x-intercept = 2f"
+          ],
+          "correctIndex": 1,
+          "hint": "Rearrange the mirror formula 1/v + 1/u = 1/f into linear form y = mx + c.",
+          "explanation": "Rewriting 1/v = (-1)1/u + 1/f shows slope m = -1, and setting 1/v = 0 gives the x-intercept 1/u = 1/f.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Linear Graph of 1/v vs 1/u for Mirrors",
+          "studyTip": "Rewrite 1/v = (-1)(1/u) + 1/f directly as y = mx + c to read slope -1 and intercepts 1/f."
+        },
+        {
+          "id": 3,
+          "question": "When a monochromatic ray of light passes obliquely through a parallel-sided rectangular glass slab, which set of three independent modifications will all increase the lateral displacement of the emergent ray?",
+          "options": [
+            "Decreasing slab thickness, decreasing angle of incidence, and decreasing refractive index",
+            "Increasing slab thickness, increasing angle of incidence, and increasing refractive index of the slab material",
+            "Increasing slab thickness, decreasing angle of incidence, and immersing the slab in glass of identical refractive index",
+            "Lateral displacement is a fixed constant independent of slab thickness and incidence angle"
+          ],
+          "correctIndex": 1,
+          "hint": "Lateral shift grows wider when the ray travels a longer oblique path inside a more strongly refracting slab.",
+          "explanation": "Greater slab thickness, steeper angle of incidence, and higher refractive index each increase the perpendicular offset between the incident and emergent ray paths.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Factors Increasing Lateral Displacement in Glass Slab",
+          "studyTip": "Thicker glass slab, steeper angle of incidence, and higher refractive index all lengthen transverse ray offset."
+        },
+        {
+          "id": 4,
+          "question": "A light ray in air (n₁ = 1.0) enters a horizontal layer of oil (n₂ = 1.4) floating on water (n₃ = 1.33), and finally enters a flat glass plate (n₄ = 1.5) at the bottom. If the angle of incidence in air is i and the angle of refraction inside the glass is r₄, which equation holds true?",
+          "options": [
+            "sin i = 1.4 sin r₄",
+            "sin i = 1.33 sin r₄",
+            "sin i = 1.5 sin r₄",
+            "sin i = (1.4 × 1.33 × 1.5)sin r₄"
+          ],
+          "correctIndex": 2,
+          "hint": "Apply Snell's law sequentially across parallel boundaries: n₁ sin i = n₂ sin r₂ = n₃ sin r₃ = n₄ sin r₄.",
+          "explanation": "Across parallel interfaces, intermediate refractive indices cancel out in the Snell's law chain, leaving 1.0 sin i = 1.5 sin r₄.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Snell's Law Through Multi-Layer Parallel Media",
+          "studyTip": "Across parallel flat layers, n_1 sin i_1 = n_2 sin r_2 = ... skips intermediate media directly to n_4 sin r_4."
+        },
+        {
+          "id": 5,
+          "question": "A converging convex lens of focal length 24 cm forms a real image magnified 2 times (m = -2). If the object is moved toward the lens until a virtual image magnified 2 times (m = +2) is formed, by what distance and in which direction was the object shifted?",
+          "options": [
+            "12 cm toward the lens",
+            "24 cm toward the lens",
+            "24 cm away from the lens",
+            "36 cm toward the lens"
+          ],
+          "correctIndex": 1,
+          "hint": "Solve 1/f = 1/v - 1/u with f = +24 cm first for v = -2u and then for v = +2u.",
+          "explanation": "For m = -2 (v = -2u₁): 1/24 = -1/(2u₁) - 1/u₁ = -3/(2u₁) → u₁ = -36 cm. For m = +2 (v = +2u₂): 1/24 = 1/(2u₂) - 1/u₂ = -1/(2u₂) → u₂ = -12 cm. The object moved 36 - 12 = 24 cm toward the lens.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Shifting Convex Lens from Real to Virtual Magnification",
+          "studyTip": "Solve 1/f = 1/v - 1/u at m = -2 (u = -36 cm) and m = +2 (u = -12 cm) carefully with sign conventions."
+        },
+        {
+          "id": 6,
+          "question": "A converging lens of focal length +40 cm is placed in direct contact with an unknown lens, and the combination behaves as a diverging lens of focal length -200 cm. What is the focal length of the unknown lens?",
+          "options": [
+            "-33.33 cm",
+            "-50.00 cm",
+            "+33.33 cm",
+            "-160.00 cm"
+          ],
+          "correctIndex": 0,
+          "hint": "Convert focal lengths to dioptres (P = 100 / f_cm) and use P_net = P₁ + P₂.",
+          "explanation": "P₁ = 100 / 40 = +2.5 D and P_net = 100 / (-200) = -0.5 D. Thus P₂ = -0.5 - 2.5 = -3.0 D, giving f₂ = 100 / (-3.0) = -33.33 cm.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Unknown Lens in Diverging Contact Combination",
+          "studyTip": "Sum optical powers P_1 + P_2 = P_net in dioptres first, then convert P_2 back to focal length f = 100/P."
+        },
+        {
+          "id": 7,
+          "question": "An object placed in front of a convex mirror of focal length 20 cm is moved from u₁ = -60 cm to u₂ = -20 cm. By what distance does its virtual image shift behind the mirror?",
+          "options": [
+            "5 cm toward the mirror",
+            "5 cm away from the mirror",
+            "10 cm toward the mirror",
+            "15 cm away from the mirror"
+          ],
+          "correctIndex": 0,
+          "hint": "Calculate v₁ and v₂ using 1/f = 1/v + 1/u with f = +20 cm, and take |v₁ - v₂|.",
+          "explanation": "At u₁ = -60 cm, 1/v₁ = 1/20 + 1/60 = 4/60 → v₁ = +15 cm. At u₂ = -20 cm, 1/v₂ = 1/20 + 1/20 = 2/20 → v₂ = +10 cm. The virtual image moves 15 - 10 = 5 cm closer to the pole.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Virtual Image Shift in a Convex Mirror",
+          "studyTip": "Compute v = uf/(u - f) carefully with f = +20 cm at u = -60 cm and u = -20 cm to track virtual image motion toward pole."
+        },
+        {
+          "id": 8,
+          "question": "A myopic student wears spectacles of power -2.0 D to view distant objects clearly. When the spectacles are taken off, what is the maximum distance (far point) at which this student can see objects distinctly?",
+          "options": [
+            "20 cm",
+            "50 cm",
+            "100 cm",
+            "200 cm"
+          ],
+          "correctIndex": 1,
+          "hint": "The corrective lens forms a virtual image of an object at infinity (u = -∞) right at the eye's far point (v = f).",
+          "explanation": "f = 1 / (-2.0 D) = -0.5 m = -50 cm, so the uncorrected far point of the myopic eye is 50 cm.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Finding Myopic Far Point from Spectacle Power",
+          "studyTip": "For a myopic lens, focal length f = 1/P in meters equals the negative of the student's uncorrected far point."
+        },
+        {
+          "id": 9,
+          "question": "A hypermetropic person wears reading spectacles of power +2.5 D to read a book held at the normal near point of 25 cm. Without spectacles, what is the nearest distance (near point) at which this person can read clearly?",
+          "options": [
+            "40.0 cm",
+            "50.0 cm",
+            "66.7 cm",
+            "100.0 cm"
+          ],
+          "correctIndex": 2,
+          "hint": "Use 1/f = 1/v - 1/u with 1/f = +2.5 m⁻¹ and u = -0.25 m to solve for the eye's uncorrected near point v.",
+          "explanation": "1/v = +2.5 + 1/(-0.25) = 2.5 - 4.0 = -1.5 m⁻¹ → v = -1 / 1.5 m = -66.7 cm, so the near point is 66.7 cm.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Finding Hypermetropic Near Point from Reading Power",
+          "studyTip": "Plug 1/f = +2.5 m⁻¹ and u = -0.25 m into 1/f = 1/v - 1/u to recover the eye's actual near point v."
+        },
+        {
+          "id": 10,
+          "question": "When a monochromatic ray of light passes symmetrically through an equilateral glass prism (A = 60°) at the angle of minimum deviation (Dₘ = 30°), what are the angle of incidence i and the refractive index n of the prism glass?",
+          "options": [
+            "i = 45° and n = √2 ≈ 1.414",
+            "i = 30° and n = √3 ≈ 1.732",
+            "i = 45° and n = 1.50",
+            "i = 60° and n = √2 ≈ 1.414"
+          ],
+          "correctIndex": 0,
+          "hint": "At minimum deviation, i = e = (A + Dₘ)/2 and internal angle of refraction r = A/2; apply n = sin i / sin r.",
+          "explanation": "i = (60° + 30°)/2 = 45° and r = 60° / 2 = 30°. Snell's law gives n = (sin 45°)/(sin 30°) = 1/√2/1/2 = √2 ≈ 1.414.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Prism Refractive Index at Minimum Deviation",
+          "studyTip": "At symmetric minimum deviation, use i = (A + D_m)/2 and r = A/2 inside Snell's law n = sin i / sin r."
+        },
+        {
+          "id": 11,
+          "question": "Why can age-related cataract NOT be corrected by prescribing concave, convex, or bifocal spectacle lenses?",
+          "options": [
+            "Cataract is caused by extreme elongation of the eyeball beyond 5 cm",
+            "In cataract, the crystalline lens becomes milky and cloudy, physically scattering and blocking light rather than merely shifting the focal plane relative to the retina",
+            "Spectacle glass reacts chemically with tear fluid in cataract patients",
+            "Cataract destroys the optic nerve behind the retina"
+          ],
+          "correctIndex": 1,
+          "hint": "Lenses only bend light rays to adjust focus; they cannot clear an opaque or cloudy biological lens.",
+          "explanation": "Because a cataract clouds the crystalline lens itself, restoring clear vision requires surgical removal/replacement of the opaque lens rather than external refractive glasses.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Why Spectacles Cannot Correct Cataract",
+          "studyTip": "Cataract clouds the biological lens itself, blocking/scattering light rather than mis-focusing it—surgery is needed."
+        },
+        {
+          "id": 12,
+          "question": "A steady electric current of 1.6 A flows through a copper conductor. How many electrons pass through any cross-section of the wire in 2.5 minutes? (Charge on one electron = 1.6 × 10⁻¹⁹ C)",
+          "options": [
+            "1.5 × 10¹⁹",
+            "2.5 × 10²⁰",
+            "1.5 × 10²¹",
+            "2.4 × 10²¹"
+          ],
+          "correctIndex": 2,
+          "hint": "Convert 2.5 minutes to 150 seconds, compute Q = I × t, and divide by e = 1.6 × 10⁻¹⁹ C.",
+          "explanation": "Total charge Q = 1.6 A × 150 s = 240 C. Number of electrons n = 240/(1.6 × 10⁻¹⁹) = 1.5 × 10²¹.",
+          "chapter": "Electricity",
+          "topic": "Calculating Electron Flow Count Over Time",
+          "studyTip": "Convert minutes to seconds (2.5 min = 150 s), calculate total charge Q = It, and divide by e = 1.6 × 10⁻¹⁹ C."
+        },
+        {
+          "id": 13,
+          "question": "A uniform cylindrical metallic wire of resistance R is melted and drawn into a thinner uniform wire whose diameter is halved (at constant volume and temperature). What is the new electrical resistance of the wire?",
+          "options": [
+            "2R",
+            "4R",
+            "8R",
+            "16R"
+          ],
+          "correctIndex": 3,
+          "hint": "Halving diameter reduces cross-sectional area A = π r² to A/4, which quadruples the length L at constant volume V = L · A.",
+          "explanation": "With A' = A/4 and L' = 4L, new resistance R' = (ρ (4L))/A/4 = 16((ρ L)/A) = 16R.",
+          "chapter": "Electricity",
+          "topic": "Resistance Scaling When Wire Diameter Is Halved",
+          "studyTip": "At constant volume, halving diameter cuts area to A/4 and stretches length to 4L, multiplying R by 4 × 4 = 16."
+        },
+        {
+          "id": 14,
+          "question": "Given three individual resistors of resistances 2 Ω, 3 Ω, and 6 Ω, how must they be connected to obtain an exact equivalent resistance of 4 Ω?",
+          "options": [
+            "All three connected in series",
+            "All three connected in parallel",
+            "3 Ω and 6 Ω connected in parallel, and this combination connected in series with 2 Ω",
+            "2 Ω and 3 Ω connected in parallel, and this combination connected in series with 6 Ω"
+          ],
+          "correctIndex": 2,
+          "hint": "Calculate the parallel resistance of 3 Ω and 6 Ω first, then add 2 Ω.",
+          "explanation": "Rₚ = (3 × 6)/(3 + 6) = 2 Ω; adding the 2 Ω resistor in series gives R_eq = 2 Ω + 2 Ω = 4 Ω.",
+          "chapter": "Electricity",
+          "topic": "Targeting Equivalent Resistance 4 Ω from 2, 3, 6 Ω",
+          "studyTip": "Combine 3 Ω ∥ 6 Ω = 2 Ω first, then wire that parallel block in series with the remaining 2 Ω resistor."
+        },
+        {
+          "id": 15,
+          "question": "A uniform wire of total resistance 24 Ω is bent into a closed regular hexagon. What is the equivalent resistance between two adjacent corners of the hexagon?",
+          "options": [
+            "3.33 Ω",
+            "4.00 Ω",
+            "6.00 Ω",
+            "12.00 Ω"
+          ],
+          "correctIndex": 0,
+          "hint": "Each of the 6 sides has resistance 24 / 6 = 4 Ω; between adjacent corners, 1 side (4 Ω) is in parallel with the remaining 5 sides in series (20 Ω).",
+          "explanation": "Connecting 4 Ω and 20 Ω in parallel gives R_eq = (4 × 20)/(4 + 20) = 80/24 = 10/3 Ω ≈ 3.33 Ω.",
+          "chapter": "Electricity",
+          "topic": "Equivalent Resistance Across Adjacent Hexagon Corners",
+          "studyTip": "Divide total wire resistance 24 Ω equally into six 4 Ω sides; adjacent nodes put 4 Ω in parallel with 5 × 4 = 20 Ω."
+        },
+        {
+          "id": 16,
+          "question": "Two resistors rated (10 Ω, 40 W) and (20 Ω, 20 W) are connected in series across a variable DC supply. What is the maximum safe voltage that can be applied across the series combination without exceeding the power rating of either resistor?",
+          "options": [
+            "20 V",
+            "30 V",
+            "40 V",
+            "60 V"
+          ],
+          "correctIndex": 1,
+          "hint": "Compute each resistor's maximum safe current via I_max = √(P / R), take the smaller current limit for the series chain, and multiply by R_series.",
+          "explanation": "For the 10 Ω resistor, I₁ = √(40 / 10) = 2 A; for the 20 Ω resistor, I₂ = √(20 / 20) = 1 A. The series current cannot exceed 1 A, so V_max = 1 A × (10 Ω + 20 Ω) = 30 V.",
+          "chapter": "Electricity",
+          "topic": "Maximum Safe Voltage for Rated Series Resistors",
+          "studyTip": "Find each resistor's current cap √(P/R) individually, then multiply the lower limiting current by total series R."
+        },
+        {
+          "id": 17,
+          "question": "Why is a domestic safety fuse made of an alloy (such as tin-lead) with a low melting point and higher resistivity rather than a thick piece of pure copper wire?",
+          "options": [
+            "Pure copper is a magnetic insulator that blocks alternating current",
+            "Pure copper has very low resistance and a high melting point (1085°C), so excessive fault current would overheat wall wiring and start a fire long before the copper wire melts",
+            "Alloys conduct electricity only in one direction",
+            "Thick copper wire melts at 40°C in summer"
+          ],
+          "correctIndex": 1,
+          "hint": "A fuse must melt and break the circuit before household copper wiring overheats.",
+          "explanation": "Low-melting-point fuse alloys rapidly reach their melting temperature via I²Rt heating during overloads or short circuits, breaking the circuit safely.",
+          "chapter": "Electricity",
+          "topic": "Why Fuse Alloys Beat Copper Wire",
+          "studyTip": "A fuse must have high enough resistivity and low melting point to blow before copper house wires overheat and ignite."
+        },
+        {
+          "id": 18,
+          "question": "Two bulbs rated (220 V, 60 W) and (220 V, 100 W) are connected in parallel across a 220 V domestic mains supply. Which bulb glows brighter, and what is the ratio of power consumed by the 60 W bulb to that consumed by the 100 W bulb?",
+          "options": [
+            "The 60 W bulb; ratio 5 : 3",
+            "The 100 W bulb; ratio 3 : 5",
+            "Both glow equally; ratio 1 : 1",
+            "The 100 W bulb; ratio 9 : 25"
+          ],
+          "correctIndex": 1,
+          "hint": "In parallel across their rated 220 V voltage, each bulb operates at its exact nameplate wattage.",
+          "explanation": "Across 220 V in parallel, the 100 W bulb dissipates 100 W and the 60 W bulb dissipates 60 W, so the 100 W bulb glows brighter and the power ratio is 60 : 100 = 3 : 5.",
+          "chapter": "Electricity",
+          "topic": "Bulbs in Parallel Brightness & Power Ratio",
+          "studyTip": "In parallel at rated voltage 220 V, each bulb consumes its exact rated wattage—higher wattage always glows brighter."
+        },
+        {
+          "id": 19,
+          "question": "What is the exact geometry of the magnetic field line passing directly through the center of a circular current-carrying wire loop?",
+          "options": [
+            "A tiny closed circle lying in the plane of the loop",
+            "A straight line perpendicular to the plane of the loop",
+            "A spiral hugging the wire circumference",
+            "Magnetic field is zero at the exact center of the loop"
+          ],
+          "correctIndex": 1,
+          "hint": "Every small arc of the circular wire produces magnetic field lines pointing in the exact same axial direction through the center.",
+          "explanation": "Near the wire, field lines are concentric circles, but as they reach the center of the loop, the arcs straighten out into a straight line perpendicular to the loop plane.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Field Line Geometry at Center of Circular Loop",
+          "studyTip": "Symmetry merges circular wire field loops into a straight perpendicular line right through the loop center."
+        },
+        {
+          "id": 20,
+          "question": "Which set of three modifications will all increase the magnetic field strength inside a current-carrying solenoid?",
+          "options": [
+            "Decreasing current, reducing number of turns, and removing the iron core",
+            "Increasing electric current, increasing number of turns per unit length, and inserting a soft iron core",
+            "Reversing battery polarity, stretching the coils apart, and inserting a wooden rod",
+            "Using thinner insulation and lowering supply voltage"
+          ],
+          "correctIndex": 1,
+          "hint": "Solenoid field strength scales directly with current I, turn density n, and core magnetic permeability.",
+          "explanation": "Raising current or turn density increases the solenoid's magnetizing field, while a soft iron core strongly concentrates magnetic flux.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Strengthening a Current-Carrying Solenoid",
+          "studyTip": "Boost internal solenoid magnetic field by raising current, packing more turns per unit length, and inserting a soft iron core."
+        },
+        {
+          "id": 21,
+          "question": "A vertical straight conductor carries steady direct current vertically downward. A positively charged proton moving horizontally toward North passes directly due South of the wire. In which direction is the proton deflected at that instant?",
+          "options": [
+            "Vertically upward",
+            "Vertically downward",
+            "Horizontally toward East",
+            "Horizontally toward West"
+          ],
+          "correctIndex": 0,
+          "hint": "Use Maxwell's right-hand thumb rule (thumb downward) to find the wire's field direction at a point South of the wire (West), then apply Fleming's left-hand rule to the Northward-moving proton.",
+          "explanation": "With thumb pointing downward, fingers curl clockwise from above, so the magnetic field at a point due South of the wire points toward West. Pointing the left forefinger West (field) and middle finger North (current/proton velocity) directs the thumb vertically upward.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Right-Hand Rule + Fleming Left-Hand Rule Chain",
+          "studyTip": "Find B direction at the proton's position with right-hand thumb rule first, then apply Fleming's left-hand rule for force."
+        },
+        {
+          "id": 22,
+          "question": "Why does a freely suspended magnetic compass needle align itself along the geographic North–South direction, and where is Earth's magnetic South pole located?",
+          "options": [
+            "Earth's magnetic South pole lies near the geographic North pole, attracting the North pole of the compass needle",
+            "Earth's magnetic South pole lies near the geographic South pole",
+            "Earth's magnetic poles lie on the geographic equator",
+            "Solar wind pushes compass needles toward North"
+          ],
+          "correctIndex": 0,
+          "hint": "Opposite magnetic poles attract: the North-seeking pole of a compass is attracted toward Earth's magnetic South pole.",
+          "explanation": "Because unlike magnetic poles attract, the North pole of a freely pivoted magnet points toward geographic North, where Earth's magnetic South pole is situated.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Earth's Magnetic Poles vs Compass Alignment",
+          "studyTip": "Opposite magnetic poles attract: the compass North pole points geographically North toward Earth's magnetic South pole."
+        },
+        {
+          "id": 23,
+          "question": "A 220 V domestic power circuit protected by a 15 A fuse already has a 2000 W heater and a 500 W refrigerator operating continuously. What is the maximum number of 100 W bulbs that can be switched on simultaneously in parallel on the same circuit without blowing the fuse?",
+          "options": [
+            "5 bulbs",
+            "8 bulbs",
+            "10 bulbs",
+            "15 bulbs"
+          ],
+          "correctIndex": 1,
+          "hint": "Compute maximum safe circuit power P_max = 220 V × 15 A = 3300 W, subtract existing loads, and divide by 100 W.",
+          "explanation": "Total safe power capacity = 220 × 15 = 3300 W. Remaining power available = 3300 - (2000 + 500) = 800 W, supporting 800 / 100 = 8 bulbs of 100 W each.",
+          "chapter": "Electricity",
+          "topic": "Maximum Parallel Bulbs Before Tripping 15 A Fuse",
+          "studyTip": "Calculate total safe circuit wattage 220 V × 15 A = 3300 W, subtract running loads, and divide leftover capacity by 100 W."
+        },
+        {
+          "id": 24,
+          "question": "Inside a metal-bodied washing machine, the live wire insulation wears away and touches the outer steel casing. Contrast what happens if (Case 1) the machine is properly earthed via a three-pin plug versus (Case 2) the earth wire is disconnected:",
+          "options": [
+            "Case 1: User gets a mild shock; Case 2: Fuse blows immediately",
+            "Case 1: Low-resistance earth path draws a large current surge that melts the live fuse and disconnects power; Case 2: The casing remains at 220 V potential and gives a severe electric shock to anyone touching it",
+            "Both cases are completely harmless because steel does not conduct AC",
+            "Case 1 doubles the motor speed; Case 2 stops the motor"
+          ],
+          "correctIndex": 1,
+          "hint": "The earth wire provides a low-resistance conducting path to ground that keeps the casing at earth potential and trips the fuse during a live fault.",
+          "explanation": "Earthing prevents electric shock by routing fault current directly to the ground, triggering fuse blow-out instead of letting current pass through a human body.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Earthing Protection on Metal-Bodied Appliances",
+          "studyTip": "A grounded three-pin casing keeps the shell at 0 V potential and triggers a fuse-blowing surge on live fault instead of shocking users."
+        },
+        {
+          "id": 25,
+          "question": "Why are heating elements of electric toasters and standard resistance coils made of alloys such as nichrome or constantan rather than pure metals like copper?",
+          "options": [
+            "Alloys have zero resistivity and never heat up",
+            "Alloys possess higher electrical resistivity than pure metals, exhibit minimal change in resistance with temperature, and do not oxidize (burn) readily at high red-hot temperatures",
+            "Pure metals cannot conduct alternating current",
+            "Alloys melt at room temperature to absorb excess heat"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the resistivity and high-temperature oxidation resistance of alloys versus pure metals.",
+          "explanation": "Higher resistivity generates effective I²Rt heat, while resistance to oxidation prevents the coil from burning out in air when red-hot.",
+          "chapter": "Electricity",
+          "topic": "Why Heating Coils Use Nichrome Alloys",
+          "studyTip": "Alloys like nichrome combine higher resistivity for strong heating with high-temperature resistance against oxidation."
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "In the balanced chemical equation for the complete combustion of propane gas (C₃H₈ + xO₂ → yCO₂ + zH₂O), what are the smallest whole-number values of x, y, and z?",
+          "options": [
+            "x = 4, y = 3, z = 4",
+            "x = 5, y = 3, z = 4",
+            "x = 5, y = 3, z = 8",
+            "x = 7, y = 3, z = 4"
+          ],
+          "correctIndex": 1,
+          "hint": "Balance carbon (y) and hydrogen (z) atoms first, then count total oxygen atoms on the product side to find x.",
+          "explanation": "Three carbon atoms give 3CO₂ (y = 3), and eight hydrogen atoms give 4H₂O (z = 4). Total oxygen atoms on the right = 3(2) + 4(1) = 10, requiring 5O₂ (x = 5).",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Balancing Hydrocarbon Combustion Equations",
+          "studyTip": "Always balance C and H atoms first on the product side, then sum oxygen atoms cleanly to fix O₂."
+        },
+        {
+          "id": 2,
+          "question": "Combination reactions such as burning coal or slaking quicklime are frequently exothermic, whereas decomposition reactions are almost universally endothermic. Why?",
+          "options": [
+            "Decomposition reactions occur only in liquid nitrogen",
+            "Breaking chemical bonds inside a single reactant compound requires absorbing external energy in the form of heat, light, or electricity",
+            "Decomposition reactions always form ionic solids",
+            "Products of decomposition always have lower energy than reactants"
+          ],
+          "correctIndex": 1,
+          "hint": "Bond formation releases energy, whereas bond cleavage requires energy input.",
+          "explanation": "Splitting a compound into simpler substances requires continuous energy input (thermal, photolytic, or electrolytic) to overcome the chemical bonds holding the reactant together.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Why Decomposition Reactions Are Endothermic",
+          "studyTip": "Separating bonded atoms inside a single compound requires sustained external heat, light, or electrical energy input."
+        },
+        {
+          "id": 3,
+          "question": "When a clean iron nail is dipped into blue aqueous copper(II) sulfate (CuSO₄) solution, the blue color fades to pale green and a reddish-brown layer deposits on the nail. Why does no reaction occur when a copper strip is placed into pale green aqueous ferrous sulfate (FeSO₄)?",
+          "options": [
+            "Iron sulfate is insoluble in cold water",
+            "Iron is more reactive than copper and displaces Cu²⁺ ions from solution, whereas less reactive copper cannot displace Fe²⁺ ions from FeSO₄",
+            "Copper forms an unreactive layer of copper hydride",
+            "Ferrous sulfate reacts only with non-metals"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the positions of iron and copper in the electrochemical reactivity series.",
+          "explanation": "Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s) proceeds because iron lies above copper in the reactivity series; the reverse displacement cannot occur.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Activity Series Control in Displacement Reactions",
+          "studyTip": "More reactive iron displaces Cu²⁺ from CuSO₄, whereas less reactive copper cannot displace Fe²⁺ from FeSO₄."
+        },
+        {
+          "id": 4,
+          "question": "In the metallurgical reduction reaction ZnO(s) + C(s) → Zn(s) + CO(g), which pair accurately identifies the substance reduced and the reducing agent?",
+          "options": [
+            "C is reduced; ZnO is the reducing agent",
+            "ZnO is reduced; C is the reducing agent",
+            "Zn is reduced; CO is the reducing agent",
+            "CO is reduced; C is the reducing agent"
+          ],
+          "correctIndex": 1,
+          "hint": "Losing oxygen is reduction, and the reactant that removes oxygen (getting oxidized itself) is the reducing agent.",
+          "explanation": "ZnO loses oxygen to form metallic Zn (reduction), while carbon (C) gains oxygen to form CO (oxidation) and thus acts as the reducing agent.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Identifying Reduced Substance & Reducing Agent",
+          "studyTip": "Oxygen loss marks reduction (ZnO → Zn), while the oxygen-gaining partner (C → CO) acts as the reducing agent."
+        },
+        {
+          "id": 5,
+          "question": "Which combination of three practical measures effectively prevents or retards rancidity in fat- and oil-containing foods?",
+          "options": [
+            "Exposing food to bright sunlight, adding water, and storing in open bowls",
+            "Adding chemical antioxidants, storing food in airtight containers, and refrigerating at low temperatures",
+            "Bubbling oxygen gas through cooking oil and heating continuously",
+            "Mixing dilute hydrochloric acid with fried snacks"
+          ],
+          "correctIndex": 1,
+          "hint": "Rancidity is aerial oxidation of fats and oils; blocking oxygen, adding antioxidants, and cooling slow the reaction.",
+          "explanation": "Antioxidants inhibit oxidation, airtight packaging restricts oxygen access, and low temperatures reduce the rate of lipid oxidation.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Three Practical Ways to Prevent Rancidity",
+          "studyTip": "Slow down fat/oil oxidation by adding antioxidants, sealing in airtight containers, and refrigerating."
+        },
+        {
+          "id": 6,
+          "question": "Five aqueous solutions A, B, C, D, and E tested with universal indicator exhibit pH values of 4, 1, 11, 7, and 9 respectively. Which option arranges these solutions in increasing order of hydrogen ion concentration [H⁺] (from lowest [H⁺] to highest [H⁺])?",
+          "options": [
+            "B < A < D < E < C",
+            "C < E < D < A < B",
+            "D < A < B < E < C",
+            "C < D < E < A < B"
+          ],
+          "correctIndex": 1,
+          "hint": "Remember that higher pH corresponds to lower [H⁺] concentration, and lower pH corresponds to higher [H⁺] concentration.",
+          "explanation": "Strongly basic C (pH 11) has the lowest [H⁺], followed by weakly basic E (pH 9), neutral D (pH 7), weakly acidic A (pH 4), and strongly acidic B (pH 1) with the highest [H⁺].",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Ordering Solutions by [H⁺] from pH Values",
+          "studyTip": "Lower pH means higher [H⁺]; sort from highest pH (lowest [H⁺]) down to lowest pH (highest [H⁺])."
+        },
+        {
+          "id": 7,
+          "question": "Which option correctly matches all three products of the industrial chlor-alkali process with their primary commercial uses?",
+          "options": [
+            "Cl₂: water treatment and PVC; H₂: fuels, margarine, and ammonia for fertilizers; NaOH: soaps, detergents, and paper making",
+            "Cl₂: margarine hydrogenation; H₂: swimming pool disinfection; NaOH: bleaching cotton",
+            "Cl₂: rocket fuel; H₂: PVC manufacture; NaOH: glass etching",
+            "Cl₂: fertilizer nitrogen; H₂: degreasing metals; NaOH: water chlorination"
+          ],
+          "correctIndex": 0,
+          "hint": "Match chlorine to disinfection/PVC, hydrogen to fuel/hydrogenation/ammonia, and caustic soda to soaps/paper.",
+          "explanation": "Electrolysis of brine yields Cl₂ (disinfectants, PVC), H₂ (fuels, ammonia synthesis, vegetable oil hydrogenation), and NaOH (soaps, detergents, paper, artificial fibers).",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Industrial Uses of Chlor-Alkali Products",
+          "studyTip": "Connect Cl₂ to disinfectants/PVC, H₂ to fuel/margarine/ammonia, and NaOH to soaps/paper."
+        },
+        {
+          "id": 8,
+          "question": "How is bleaching powder (CaOCl₂) synthesized commercially using chlorine gas obtained from the chlor-alkali process?",
+          "options": [
+            "By bubbling chlorine gas through molten calcium chloride",
+            "By the action of chlorine gas on dry slaked lime [Ca(OH)₂]",
+            "By heating limestone (CaCO₃) with hydrochloric acid",
+            "By electrolyzing aqueous calcium sulfate"
+          ],
+          "correctIndex": 1,
+          "hint": "Write the equation: Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O.",
+          "explanation": "Passing chlorine gas over dry calcium hydroxide (slaked lime) yields calcium oxychloride (bleaching powder) and water.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Commercial Synthesis of Bleaching Powder",
+          "studyTip": "Dry slaked lime Ca(OH)₂ absorbs chlorine gas cleanly to produce bleaching powder CaOCl₂ + H₂O."
+        },
+        {
+          "id": 9,
+          "question": "Why is magnesium hydroxide [Mg(OH)₂, Milk of Magnesia] used as an oral antacid to relieve excess gastric acidity rather than sodium hydroxide (NaOH)?",
+          "options": [
+            "Mg(OH)₂ is an acid that dissolves stomach ulcers",
+            "Mg(OH)₂ is a mild, sparingly soluble weak base that safely neutralizes excess stomach HCl without damaging delicate tissues, whereas NaOH is a strongly corrosive caustic alkali",
+            "NaOH does not react with hydrochloric acid",
+            "Mg(OH)₂ converts stomach acid into oxygen gas"
+          ],
+          "correctIndex": 1,
+          "hint": "Antacids must be mild bases safe for internal ingestion, not strong corrosive alkalis.",
+          "explanation": "Mild bases such as magnesium hydroxide neutralize excess gastric acid gently without causing chemical burns to the esophagus or stomach lining.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Why Antacids Use Mild Bases Like Mg(OH)₂",
+          "studyTip": "Milk of magnesia gently neutralizes excess HCl in the stomach, unlike corrosive strong alkalis like NaOH."
+        },
+        {
+          "id": 10,
+          "question": "Soil testing reveals that a farmer's field has become strongly acidic (pH 4.8), severely stunting crop growth. Which soil amendment should the farmer apply to restore a healthy neutral pH?",
+          "options": [
+            "Ammonium sulfate or dilute sulfuric acid",
+            "Quicklime (CaO), slaked lime [Ca(OH)₂], or chalk (CaCO₃)",
+            "Common salt (NaCl)",
+            "Sulfur powder"
+          ],
+          "correctIndex": 1,
+          "hint": "Neutralizing acidic soil requires adding a basic calcium compound.",
+          "explanation": "Basic calcium compounds (calcium oxide, calcium hydroxide, or calcium carbonate) neutralize excess soil acids to optimize pH for plant growth.",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Treating Acidic Agricultural Soil",
+          "studyTip": "Apply basic calcium amendments (CaO, Ca(OH)₂, or CaCO₃) to neutralize acidic soil back near pH 7."
+        },
+        {
+          "id": 11,
+          "question": "How many molecules of water react with two formula units of Plaster of Paris (2[CaSO₄ · 1/2H₂O]) to harden into solid gypsum (2[CaSO₄ · 2H₂O])?",
+          "options": [
+            "1 molecule",
+            "2 molecules",
+            "3 molecules",
+            "4 molecules"
+          ],
+          "correctIndex": 2,
+          "hint": "Balance the equation 2(CaSO₄ · 1/2H₂O) + xH₂O → 2(CaSO₄ · 2H₂O).",
+          "explanation": "Two formula units of Plaster of Paris already contain 2 × 1/2 = 1 water molecule and require 3 additional H₂O molecules to reach the 4 water molecules present in 2(CaSO₄ · 2H₂O).",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Stoichiometry of Plaster of Paris Setting to Gypsum",
+          "studyTip": "Count half-hydrates carefully: 2 formula units need 3 additional H₂O molecules to convert 1 H₂O total into 4 H₂O."
+        },
+        {
+          "id": 12,
+          "question": "Why does freshly prepared aqua regia dissolve gold and platinum completely even though concentrated HCl alone or concentrated HNO₃ alone has zero visible effect on them?",
+          "options": [
+            "Aqua regia boils at 500°C and melts gold physically",
+            "Concentrated HNO₃ acts as a powerful oxidizing agent while excess concentrated HCl supplies chloride ions that form stable soluble chloro-complexes with the metal ions",
+            "Hydrochloric acid reduces gold into soluble gold hydride",
+            "Nitric acid converts platinum into platinum carbonate"
+          ],
+          "correctIndex": 1,
+          "hint": "It is a synergistic action between a strong oxidizer (HNO₃) and a complexing chloride source (HCl) in a 1 : 3 volume ratio.",
+          "explanation": "The 3 : 1 mixture of conc. HCl and conc. HNO₃ combines strong oxidation with chloride complexation to dissolve noble metals like gold and platinum.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Synergistic Dissolution of Gold in Aqua Regia",
+          "studyTip": "Nitric acid oxidizes while 3 parts HCl supply Cl⁻ ligands to lock noble metals into soluble chloro-complexes."
+        },
+        {
+          "id": 13,
+          "question": "Moderately reactive metals such as zinc and iron are reduced industrially from their oxides using carbon (coke), whereas manganese dioxide (MnO₂) and iron(III) oxide (Fe₂O₃) in welding are reduced using aluminium powder. Why is aluminium effective here?",
+          "options": [
+            "Aluminium has a lower melting point than carbon monoxide",
+            "Aluminium lies higher in the reactivity series and acts as a powerful reducing agent, displacing less reactive metals in highly exothermic reactions",
+            "Aluminium forms gaseous aluminium oxide that escapes easily",
+            "Carbon cannot react with any metal oxide above 200°C"
+          ],
+          "correctIndex": 1,
+          "hint": "Highly reactive metals like aluminium can displace less reactive metals from their oxides.",
+          "explanation": "Because aluminium is more reactive than manganese and iron, it strips oxygen from MnO₂ and Fe₂O₃ while releasing large amounts of heat.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Aluminium as Thermite Reducing Agent",
+          "studyTip": "More reactive aluminium displaces Mn and Fe from their oxides in intensely exothermic reactions."
+        },
+        {
+          "id": 14,
+          "question": "Mercury is extracted from its sulfide ore cinnabar (HgS) simply by heating in air without needing carbon as a reducing agent. Which two-step chemical sequence represents this extraction?",
+          "options": [
+            "2HgS + 3O₂ —[heat]→ 2HgO + 2SO₂, followed by 2HgO —[heat]→ 2Hg + O₂",
+            "HgS + H₂ → Hg + H₂S, followed by Hg + O₂ → HgO₂",
+            "HgS + 2O₂ → HgSO₄, followed by HgSO₄ + C → Hg + SO₂ + CO₂",
+            "2HgS —[heat, no air]→ 2Hg + S₂"
+          ],
+          "correctIndex": 0,
+          "hint": "Low-reactivity metal oxides such as HgO decompose directly into free metal and oxygen upon strong heating.",
+          "explanation": "Roasting converts cinnabar (HgS) into mercuric oxide (HgO), which thermally decomposes upon further heating into liquid mercury and oxygen gas.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Extracting Mercury from Cinnabar Ore",
+          "studyTip": "Roast HgS in air to HgO, which then decomposes on simple heating into liquid Hg and O₂ without carbon."
+        },
+        {
+          "id": 15,
+          "question": "Match the four metals Sodium (Na), Magnesium (Mg), Iron (Fe), and Copper (Cu) with their exact reactivity behavior toward water:",
+          "options": [
+            "Na: reacts only with steam; Mg: reacts with cold water; Fe: no reaction; Cu: reacts with hot water",
+            "Na: reacts violently with cold water; Mg: reacts with hot water; Fe: reacts only with steam; Cu: does not react with water at all",
+            "Na: reacts with hot water; Mg: reacts with cold water; Fe: reacts with cold water; Cu: reacts with steam",
+            "All four metals react vigorously with cold water to release hydrogen"
+          ],
+          "correctIndex": 1,
+          "hint": "Reactivity with water decreases down the activity series from cold water → hot water → steam → no reaction.",
+          "explanation": "Sodium reacts explosively with cold water, magnesium reacts with hot water (and floats due to H₂ bubbles), iron requires red-hot steam, and copper is unreactive toward water.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Comparing Metal Reactivity Toward Water",
+          "studyTip": "Trace reactivity series downward: Na (cold water) → Mg (hot water) → Fe (steam) → Cu (no reaction)."
+        },
+        {
+          "id": 16,
+          "question": "Why are ionic compounds such as NaCl and MgCl₂ generally soluble in water, yet completely insoluble in non-polar organic solvents like kerosene or petrol?",
+          "options": [
+            "Kerosene reacts chemically with sodium ions to precipitate metallic sodium",
+            "Polar water molecules interact strongly with Na⁺ and Cl⁻ ions to overcome electrostatic lattice forces, whereas non-polar kerosene cannot separate the ions",
+            "Ionic compounds form covalent bonds with water molecules",
+            "Water has a higher boiling point than petrol"
+          ],
+          "correctIndex": 1,
+          "hint": "Polar solvents stabilize separated cations and anions; non-polar hydrocarbons cannot.",
+          "explanation": "Solvation by polar water molecules overcomes the strong inter-ionic attraction in the crystal lattice, whereas non-polar solvents lack dipoles to stabilize ions.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Polar vs Non-Polar Solubility of Ionic Salts",
+          "studyTip": "Polar water stabilizes separated Na⁺ and Cl⁻ ions, while non-polar kerosene/petrol cannot overcome ionic lattice energy."
+        },
+        {
+          "id": 17,
+          "question": "Pure iron is soft when hot and rusts rapidly in damp air. Which metals are alloyed with iron (along with a tiny trace of carbon) to produce hard, rust-proof stainless steel?",
+          "options": [
+            "Copper and Zinc",
+            "Nickel and Chromium",
+            "Lead and Tin",
+            "Aluminium and Magnesium"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the exact composition of stainless steel given in NCERT Class 10 Chapter 3 (Metals and Non-metals).",
+          "explanation": "Mixing iron with nickel (Ni) and chromium (Cr) produces stainless steel, which is hard and resistant to corrosion.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Alloy Elements of Stainless Steel",
+          "studyTip": "Nickel and chromium alloyed with iron (plus trace carbon) impart hardness and corrosion resistance."
+        },
+        {
+          "id": 18,
+          "question": "How many shared electron pairs (covalent bonds) and how many unshared valence electron pairs (lone pairs) exist in a diatomic nitrogen molecule (N₂) versus a diatomic oxygen molecule (O₂)?",
+          "options": [
+            "N₂: 3 shared pairs and 2 lone pairs; O₂: 2 shared pairs and 4 lone pairs",
+            "N₂: 2 shared pairs and 4 lone pairs; O₂: 3 shared pairs and 2 lone pairs",
+            "N₂: 3 shared pairs and 4 lone pairs; O₂: 2 shared pairs and 2 lone pairs",
+            "N₂: 1 shared pair and 6 lone pairs; O₂: 2 shared pairs and 4 lone pairs"
+          ],
+          "correctIndex": 0,
+          "hint": "Nitrogen (atomic number 7, 5 valence electrons) forms a triple bond (N≡N); oxygen (atomic number 8, 6 valence electrons) forms a double bond (O=O).",
+          "explanation": "Each N atom shares 3 electrons (3 shared pairs) and retains 1 lone pair (2 lone pairs total); each O atom shares 2 electrons (2 shared pairs) and retains 2 lone pairs (4 lone pairs total).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Bonding & Lone Pairs in N₂ vs O₂ Molecules",
+          "studyTip": "Draw Lewis structures: N≡N shares 3 pairs leaving 2 lone pairs; O=O shares 2 pairs leaving 4 lone pairs."
+        },
+        {
+          "id": 19,
+          "question": "What is the systematic IUPAC name of the branched alcohol CH₃-CH(CH₃)-CH₂-OH?",
+          "options": [
+            "Butan-1-ol",
+            "Butan-2-ol",
+            "2-methylpropan-1-ol",
+            "2-methylpropan-2-ol"
+          ],
+          "correctIndex": 2,
+          "hint": "Identify the longest continuous carbon chain containing the -OH carbon (3 carbons = propane) and number from the -OH end.",
+          "explanation": "Numbering from the -CH₂OH carbon gives a 3-carbon parent chain (propan-1-ol) with a methyl branch at carbon-2: 2-methylpropan-1-ol.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "IUPAC Naming of Branched Alcohols",
+          "studyTip": "Start numbering the longest carbon chain containing –OH from the –CH₂OH end so –OH gets locant 1."
+        },
+        {
+          "id": 20,
+          "question": "Which option accurately matches the general formulas of open-chain alkanes, alkenes, alkynes, and monocyclic cycloalkanes (for n ≥ 3)?",
+          "options": [
+            "Alkane: CₙH₂ₙ₊₂; Alkene: CₙH₂ₙ; Alkyne: CₙH₂ₙ₋₂; Cycloalkane: CₙH₂ₙ",
+            "Alkane: CₙH₂ₙ; Alkene: CₙH₂ₙ₋₂; Alkyne: CₙH₂ₙ₋₄; Cycloalkane: CₙH₂ₙ₊₂",
+            "Alkane: CₙH₂ₙ₊₂; Alkene: CₙH₂ₙ₋₂; Alkyne: CₙH₂ₙ; Cycloalkane: CₙH₂ₙ₋₂",
+            "Alkane: CₙH₂ₙ₊₁; Alkene: CₙH₂ₙ; Alkyne: CₙH₂ₙ₋₁; Cycloalkane: CₙH₂ₙ"
+          ],
+          "correctIndex": 0,
+          "hint": "Forming one ring removes 2 hydrogens from an alkane, giving cycloalkanes the exact same general formula as alkenes.",
+          "explanation": "Open-chain alkanes follow CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂, and single-ring saturated cycloalkanes CₙH₂ₙ (e.g., cyclopropane C₃H₆ and propene C₃H₆).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "General Formulas of Hydrocarbons & Cycloalkanes",
+          "studyTip": "Closed saturated rings drop 2 H atoms from alkanes, sharing general formula CₙH₂ₙ with open-chain alkenes."
+        },
+        {
+          "id": 21,
+          "question": "Why is ethanol (CH₃CH₂OH) blended with petrol as a cleaner motor fuel additive?",
+          "options": [
+            "Ethanol releases pure hydrogen gas from the exhaust pipe",
+            "Ethanol undergoes clean complete combustion in sufficient air to yield only harmless carbon dioxide and water without producing soot or sulfur oxides",
+            "Ethanol cools engine cylinders below 0°C",
+            "Ethanol converts carbon monoxide into solid graphite inside the engine"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the clean combustion equation CH₃CH₂OH + 3O₂ → 2CO₂ + 3H₂O + Heat and light.",
+          "explanation": "Because ethanol burns cleanly to CO₂ and H₂O in adequate oxygen, blending it with petrol reduces particulate soot and toxic emissions.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Clean Combustion of Ethanol Fuel Blends",
+          "studyTip": "Adequate oxygen oxidizes ethanol completely into CO₂ and H₂O without soot or sulfur emissions."
+        },
+        {
+          "id": 22,
+          "question": "In the esterification reaction between ethanoic acid and ethanol, a few drops of concentrated sulfuric acid (H₂SO₄) are added. What dual chemical role does concentrated H₂SO₄ play?",
+          "options": [
+            "It acts as an oxidizing agent and a base",
+            "It acts both as an acid catalyst to accelerate the reaction and as a dehydrating agent that removes water (H₂O) to drive ester formation forward",
+            "It neutralizes ethanoic acid into sodium ethanoate",
+            "It supplies sulfate ions incorporated into the ester molecule"
+          ],
+          "correctIndex": 1,
+          "hint": "Esterification is reversible and produces water as a byproduct; removing water shifts the reaction toward ester formation.",
+          "explanation": "Concentrated H₂SO₄ catalyzes proton transfer and absorbs the water produced during condensation, maximizing ester yield.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Dual Role of Conc. H₂SO₄ in Esterification",
+          "studyTip": "Concentrated H₂SO₄ catalyzes esterification AND removes produced water to push the reversible reaction forward."
+        },
+        {
+          "id": 23,
+          "question": "Why is accidental consumption of even a small quantity of methanol (CH₃OH) fatal or blinding in humans, whereas dilute ethanol causes temporary intoxication?",
+          "options": [
+            "Methanol freezes blood inside arteries at 37°C",
+            "In the liver, methanol is oxidized to methanal (HCHO), which reacts rapidly with cell components, coagulates protoplasm, and destroys the optic nerve",
+            "Methanol dissolves calcium from skull bones",
+            "Methanol converts hemoglobin into carboxyhemoglobin"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the toxic liver oxidation product of methanol described in NCERT Chapter 4 (Carbon and its Compounds).",
+          "explanation": "Hepatic oxidation converts methanol into methanal (formaldehyde), which coagulates cellular protoplasm and damages the optic nerve, causing blindness and death.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Toxicity of Methanol vs Dilute Ethanol",
+          "studyTip": "Liver enzymes oxidize methanol into methanal (HCHO), coagulating cellular protoplasm and destroying the optic nerve."
+        },
+        {
+          "id": 24,
+          "question": "Which balanced chemical equation accurately represents the formation of insoluble scum when sodium stearate soap (C₁₇H₃₅COONa) is used in hard water containing dissolved calcium chloride (CaCl₂)?",
+          "options": [
+            "C₁₇H₃₅COONa + CaCl₂ → C₁₇H₃₅COOCl + CaNaCl",
+            "2C₁₇H₃₅COONa(aq) + CaCl₂(aq) → (C₁₇H₃₅COO)₂Ca(s)↓ + 2NaCl(aq)",
+            "C₁₇H₃₅COONa + CaCl₂ → CaCO₃(s) + C₁₇H₃₅Cl + NaCl",
+            "2C₁₇H₃₅COONa + CaCl₂ → CaH₂ + 2CO₂ + 2NaCl"
+          ],
+          "correctIndex": 1,
+          "hint": "Divalent Ca²⁺ pairs with two stearate anions (C₁₇H₃₅COO⁻) to form an insoluble calcium soap precipitate.",
+          "explanation": "Two stearate ions precipitate with one Ca²⁺ ion as insoluble calcium stearate scum, consuming soap before any lather can form.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Calcium Stearate Scum Precipitation Equation",
+          "studyTip": "Divalent Ca²⁺ precipitates two stearate anions together as insoluble (C₁₇H₃₅COO)₂Ca scum in hard water."
+        },
+        {
+          "id": 25,
+          "question": "When methane (CH₄) reacts with excess chlorine gas in the presence of diffused sunlight, chlorine atoms sequentially replace hydrogen atoms one by one. What is the final fully substituted product at the end of this chain of reactions?",
+          "options": [
+            "Chloromethane (CH₃Cl)",
+            "Dichloromethane (CH₂Cl₂)",
+            "Trichloromethane / chloroform (CHCl₃)",
+            "Tetrachloromethane / carbon tetrachloride (CCl₄)"
+          ],
+          "correctIndex": 3,
+          "hint": "All four C-H bonds of methane are eventually replaced by C-Cl bonds in excess chlorine.",
+          "explanation": "Sequential substitution proceeds CH₄ → CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄, ending at tetrachloromethane (CCl₄).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Exhaustive Photochemical Chlorination of Methane",
+          "studyTip": "In excess Cl₂ under UV sunlight, step-by-step substitution continues all the way to tetrachloromethane (CCl₄)."
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "title": "Biology",
+      "questionCount": 25,
+      "questions": [
+        {
+          "id": 1,
+          "question": "How does the mode of food intake in Paramoecium differ structurally from that in Amoeba, even though both are unicellular heterotrophic organisms?",
+          "options": [
+            "Paramoecium absorbs dissolved sugars across its entire pellicle, whereas Amoeba uses cilia",
+            "Amoeba uses temporary finger-like pseudopodia anywhere on its cell surface to engulf food into a food vacuole, whereas Paramoecium has a definite cell shape and uses coordinated hair-like cilia covering its surface to sweep food to a specific oral spot",
+            "Paramoecium digests food extracellularly outside its body, whereas Amoeba uses chloroplasts",
+            "Both engulf food exclusively through a permanent mouth pore at the anterior tip"
+          ],
+          "correctIndex": 1,
+          "hint": "Contrast temporary pseudopodial engulfment on a flexible cell membrane against ciliary sweeping toward a fixed cytostome.",
+          "explanation": "Amoeba extends temporary pseudopodia from any point on its changing cell surface, while Paramoecium maintains a fixed shape and directs food particles to a specific ingestion site using cilia.",
+          "chapter": "Life Processes",
+          "topic": "Food Ingestion in Paramoecium vs Amoeba",
+          "studyTip": "Amoeba extends temporary pseudopodia anywhere, whereas fixed-shape Paramoecium sweeps food via cilia to an oral groove."
+        },
+        {
+          "id": 2,
+          "question": "Which option accurately pairs each human digestive enzyme with its secretory gland, active pH environment, and catalytic product?",
+          "options": [
+            "Pepsin: Pancreas, alkaline pH, fatty acids; Trypsin: Stomach, acidic pH, maltose",
+            "Pepsin: Gastric glands, acidic pH, peptones/proteoses; Trypsin: Pancreas, alkaline pH, peptides; Lipase: Pancreas/intestinal juice, alkaline pH, fatty acids and glycerol",
+            "Salivary amylase: Liver, acidic pH, amino acids; Lipase: Gastric glands, neutral pH, glucose",
+            "Trypsin: Salivary glands, neutral pH, glycerol; Pepsin: Small intestine, alkaline pH, amino acids"
+          ],
+          "correctIndex": 1,
+          "hint": "Stomach enzymes require acidic HCl, whereas pancreatic and intestinal enzymes operate in alkaline bile-neutralized chyme.",
+          "explanation": "Gastric pepsin initiates protein breakdown in acidic gastric juice, while pancreatic trypsin and lipase digest proteins and emulsified fats respectively in the alkaline small intestine.",
+          "chapter": "Life Processes",
+          "topic": "Gland, Optimum pH & Products of Digestive Enzymes",
+          "studyTip": "Match acidic gastric pepsin (proteins → peptones) vs alkaline pancreatic trypsin and lipase in the small intestine."
+        },
+        {
+          "id": 3,
+          "question": "During cellular respiration, energy released from glucose breakdown is used immediately to synthesize ATP from ADP and inorganic phosphate (Pᵢ). How much energy is released when the terminal phosphate linkage in ATP is broken using water, and which cellular processes depend on it?",
+          "options": [
+            "3.05 kJ/mol; exclusively passive osmosis in roots",
+            "30.5 kJ/mol; endothermic cellular processes including muscle contraction, protein synthesis, and conduction of nervous impulses",
+            "305 kJ/mol; only extracellular digestion in the stomach",
+            "0.305 kJ/mol; stomatal closing by evaporation"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the exact standard bond-hydrolysis energy figure quoted for ATP in NCERT Chapter 5 (Life Processes).",
+          "explanation": "Hydrolysis of ATP's terminal phosphate bond releases 30.5 kJ/mol of energy to drive energy-requiring cellular work such as muscle contraction, macromolecule synthesis, and nerve impulse conduction.",
+          "chapter": "Life Processes",
+          "topic": "ATP Hydrolysis Energy Value (30.5 kJ/mol)",
+          "studyTip": "Breaking ATP's terminal phosphate bond releases 30.5 kJ/mol to drive muscle contraction, protein synthesis, and nerve signaling."
+        },
+        {
+          "id": 4,
+          "question": "How does the net direction of gas exchange across green plant leaves change between dark nighttime conditions and bright daytime sunlight?",
+          "options": [
+            "At night, O₂ release dominates; during the day, CO₂ release dominates",
+            "At night, photosynthesis stops so CO₂ elimination is the major net exchange; during the day, CO₂ generated in respiration is used up for photosynthesis so O₂ release is the major net event",
+            "Plants absorb O₂ and release CO₂ exclusively at noon",
+            "Stomata remain hermetically sealed both day and night in all mesophytes"
+          ],
+          "correctIndex": 1,
+          "hint": "Respiration runs continuously 24 hours a day, whereas photosynthesis occurs only in light and consumes CO₂ faster than respiration produces it.",
+          "explanation": "Without light at night, respiratory CO₂ diffuses out; in daylight, photosynthetic CO₂ fixation exceeds respiratory CO₂ output, resulting in net oxygen evolution.",
+          "chapter": "Life Processes",
+          "topic": "Day vs Night Net Leaf Gas Exchange",
+          "studyTip": "Respiration emits CO₂ continuously, while bright daytime photosynthesis outpaces respiration to yield net O₂ release."
+        },
+        {
+          "id": 5,
+          "question": "Normal human arterial blood pressure is approximately 120 / 80 mm Hg. What do the two readings represent physically, and what vascular change directly causes hypertension (high blood pressure)?",
+          "options": [
+            "120 mm Hg is atrial relaxation pressure and 80 mm Hg is venous pressure; caused by dilation of veins",
+            "120 mm Hg is systolic pressure during ventricular contraction and 80 mm Hg is diastolic pressure during ventricular relaxation; hypertension is caused by constriction of arterioles increasing resistance to blood flow",
+            "120 mm Hg is pulmonary pressure and 80 mm Hg is lymphatic pressure; caused by excess platelets",
+            "Both numbers measure blood pressure inside the vena cava"
+          ],
+          "correctIndex": 1,
+          "hint": "Ventricular systole generates peak arterial pressure, while arteriole narrowing increases peripheral vascular resistance.",
+          "explanation": "Systolic pressure (120 mm Hg) occurs during ventricular contraction and diastolic pressure (80 mm Hg) during relaxation; narrowed arterioles elevate resistance and can lead to artery rupture and internal bleeding.",
+          "chapter": "Life Processes",
+          "topic": "Systolic vs Diastolic Pressure & Hypertension",
+          "studyTip": "Ventricle contraction creates 120 mm Hg systolic pressure; narrowed arterioles raise flow resistance, causing hypertension."
+        },
+        {
+          "id": 6,
+          "question": "What immediate physiological crisis occurs if a patient suffers a severe drop in circulating blood platelets following an infection?",
+          "options": [
+            "Red blood cells lose all hemoglobin immediately",
+            "Blood fails to clot at sites of vascular injury, causing prolonged blood loss and a drop in pressure that reduces the pumping efficiency of the circulatory system",
+            "White blood cells digest healthy arterial walls",
+            "Lymphatic vessels stop absorbing digested fats in the intestine"
+          ],
+          "correctIndex": 1,
+          "hint": "Platelets circulate throughout the body and plug leaks by clotting blood at points of injury.",
+          "explanation": "Without platelets to initiate clot formation at injured vessels, continuous leakage lowers systemic blood pressure and impairs cardiac pumping efficiency.",
+          "chapter": "Life Processes",
+          "topic": "Role of Blood Platelets in Clotting & Pressure",
+          "studyTip": "Platelets seal damaged blood vessels; low platelet counts prevent clotting, causing leaks that drop circulatory pressure."
+        },
+        {
+          "id": 7,
+          "question": "Which two physiological parameters directly regulate how much water is reabsorbed as glomerular filtrate passes along a human nephron tubule?",
+          "options": [
+            "Heart rate and lung tidal volume",
+            "How much excess water is present in the body and how much dissolved waste needs to be excreted",
+            "Blood platelet count and bile secretion rate",
+            "Ambient air temperature and salivary amylase concentration"
+          ],
+          "correctIndex": 1,
+          "hint": "Osmoregulation balances body hydration against the minimum water needed to flush dissolved urea and salts.",
+          "explanation": "Tubular water reabsorption adjusts dynamically according to the body's hydration state and the solute load requiring excretion.",
+          "chapter": "Life Processes",
+          "topic": "Physiological Control of Nephron Water Reabsorption",
+          "studyTip": "Renal tubules adjust water reabsorption dynamically based on excess body water and dissolved waste load."
+        },
+        {
+          "id": 8,
+          "question": "Trace the exact intracellular sequence of signal transmission within a single neuron from stimulus detection to chemical release at the synapse:",
+          "options": [
+            "Axon terminal → Axon → Cell body → Dendritic tip",
+            "Dendritic tip (creates electrical impulse) → Cell body (cyton) → Axon → Axon terminal (releases neurotransmitters)",
+            "Cell body → Myelin sheath → Dendrite → Nucleus",
+            "Synapse → Axon → Dendrite → Receptor"
+          ],
+          "correctIndex": 1,
+          "hint": "Information is acquired at the branched dendritic tips and travels down the long axon to its nerve endings.",
+          "explanation": "A chemical stimulus at a dendritic tip triggers an electrical impulse that propagates through the cell body and along the axon to release neurotransmitters at the axon terminal.",
+          "chapter": "Control and Coordination",
+          "topic": "Intracellular Nerve Impulse Pathway in a Neuron",
+          "studyTip": "Trace signal direction cleanly: dendritic tip → cell body (cyton) → axon → axon terminal synapse."
+        },
+        {
+          "id": 9,
+          "question": "Why did spinal reflex arcs evolve in animals despite the presence of a complex thinking brain?",
+          "options": [
+            "The brain is completely disconnected from sensory nerves in the skin",
+            "Thinking in the cerebral cortex involves complex interactions across dense neural networks and is too slow to prevent severe burns or injury from sudden hazards",
+            "Spinal neurons consume zero ATP energy",
+            "Reflex arcs allow animals to see in total darkness"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare the speed of a direct local spinal connection against multi-neuron cognitive processing in the brain.",
+          "explanation": "Routing input nerves directly to output nerves in the spinal cord produces rapid protective responses before slower cognitive processing in the brain can occur.",
+          "chapter": "Control and Coordination",
+          "topic": "Why Spinal Reflex Arcs Bypass Slow Brain Thinking",
+          "studyTip": "Direct spinal input-to-output wiring cuts reaction latency to prevent burns before slow cortical processing finishes."
+        },
+        {
+          "id": 10,
+          "question": "Which anatomical structures protect the delicate central nervous system (brain and spinal cord) against physical impact and mechanical shock?",
+          "options": [
+            "Rib cage and sternum for both brain and spinal cord",
+            "The brain sits inside a bony cranium (skull) cushioned by a fluid-filled balloon (meninges/cerebrospinal fluid), while the spinal cord is protected inside the bony vertebral column (backbone)",
+            "Cartilaginous rings around the brain and smooth muscle around the spinal cord",
+            "Pericardial membrane around the brain and pleural fluid around the spine"
+          ],
+          "correctIndex": 1,
+          "hint": "Feel the hard bony coverings around your head and down the center of your back.",
+          "explanation": "The bony cranium plus shock-absorbing cerebrospinal fluid shields the brain, while the segmented bony vertebral column houses and protects the spinal cord.",
+          "chapter": "Control and Coordination",
+          "topic": "Cranial, CSF & Vertebral Protection of CNS",
+          "studyTip": "Bone (skull and vertebral column) plus fluid-filled cerebrospinal cushioning safeguard soft brain and spinal cord tissues."
+        },
+        {
+          "id": 11,
+          "question": "Which pairing accurately contrasts the physiological effects of gibberellins and abscisic acid (ABA) in higher plants?",
+          "options": [
+            "Gibberellins induce leaf wilting; abscisic acid promotes rapid stem elongation",
+            "Gibberellins help in the growth of the stem (internode elongation), whereas abscisic acid inhibits growth and causes wilting of leaves",
+            "Both inhibit cell division in fruits and seeds",
+            "Gibberellins close stomata during drought; abscisic acid triggers phototropism"
+          ],
+          "correctIndex": 1,
+          "hint": "Gibberellins act alongside auxins as growth promoters, whereas abscisic acid is the primary growth-inhibiting stress hormone.",
+          "explanation": "Gibberellins stimulate stem elongation, whereas abscisic acid acts as a growth inhibitor that triggers stomatal closure and leaf wilting under stress.",
+          "chapter": "Control and Coordination",
+          "topic": "Gibberellins Stem Growth vs Abscisic Acid Stress",
+          "studyTip": "Gibberellins partner with auxins to elongate stems, whereas abscisic acid acts as a stress inhibitor triggering leaf wilting."
+        },
+        {
+          "id": 12,
+          "question": "How does chemical coordination via hormones differ fundamentally from electrical coordination via nerve impulses in multicellular animals?",
+          "options": [
+            "Electrical impulses reach every cell in the body continuously, whereas hormones travel only along axons",
+            "Electrical impulses reach only cells connected by nervous tissue and require reset time before firing again, whereas hormones diffuse via blood to reach all cells steadily and persistently, though slower to act",
+            "Hormones travel faster than electrical impulses",
+            "Nervous tissue uses blood plasma to conduct impulses"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare targeted, rapid, transient nerve wiring against widespread, slower, sustained bloodstream signaling.",
+          "explanation": "Nerve impulses are fast and localized to innervated cells with refractory recovery periods, whereas blood-borne hormones provide broad, sustained systemic regulation.",
+          "chapter": "Control and Coordination",
+          "topic": "Electrical Nerve Signaling vs Hormonal Coordination",
+          "studyTip": "Nerve signals hit wired targets fast but briefly; blood-borne hormones diffuse broadly for steady, sustained control."
+        },
+        {
+          "id": 13,
+          "question": "Why do subtle variations inevitably arise during DNA replication in dividing cells, and what happens if a newly generated DNA copy is so severely altered that it cannot work with the inherited cellular apparatus?",
+          "options": [
+            "DNA polymerase intentionally deletes half the genes; the cell becomes a virus",
+            "Because no biochemical reaction is 100% reliable, minor copying variations occur; however, extreme DNA alterations incompatible with existing cellular machinery cause the newborn cell to die",
+            "Variations occur only when cells are exposed to X-rays; severe mutations always create superior organisms",
+            "Ribosomes rewrite DNA after cell division finishes"
+          ],
+          "correctIndex": 1,
+          "hint": "Biochemical reactions have small error rates, and severe incompatibility with cytoplasmic machinery is lethal.",
+          "explanation": "Imperfect biochemical copying introduces subtle genetic variations, whereas drastic changes that disrupt essential cellular functions result in cell death.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "DNA Copying Variations vs Fatal Incompatibility",
+          "studyTip": "Imperfect replication generates minor adaptive variation, while drastic errors incompatible with cell machinery kill the daughter cell."
+        },
+        {
+          "id": 14,
+          "question": "Which combination of advantages explains why horticulturalists propagate banana, orange, rose, and jasmine via vegetative methods (cutting, layering, or grafting) rather than seeds?",
+          "options": [
+            "These plants produce toxic seeds; vegetative plants require no sunlight",
+            "These plants have lost the capacity to produce viable seeds, vegetatively propagated plants bear flowers and fruits earlier than seed-grown plants, and all offspring remain genetically identical to the parent",
+            "Vegetative propagation induces rapid genetic mutations in every generation",
+            "Seeds of rose and banana can germinate only in saltwater"
+          ],
+          "correctIndex": 1,
+          "hint": "Think about seedless crops, speed to flowering/fruiting, and preserving desirable parent traits.",
+          "explanation": "Vegetative propagation enables cultivation of seedless varieties, accelerates flowering/fruiting, and preserves exact parental characteristics.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Advantages of Vegetative Propagation",
+          "studyTip": "Propagate seedless plants (banana, rose), harvest earlier flowers/fruits, and preserve exact clonal parent traits."
+        },
+        {
+          "id": 15,
+          "question": "When a dicot seed germinates underground in total darkness before its first leaves unfold above the soil, what energy source sustains the growing embryo?",
+          "options": [
+            "Photosynthesis carried out by the radicle in the soil",
+            "Stored reserve food inside the cotyledons is mobilized until the plumule emerges above ground and forms green photosynthetic leaves",
+            "Absorption of glucose directly from soil humus through the seed coat",
+            "Chemosynthesis by root nodule bacteria"
+          ],
+          "correctIndex": 1,
+          "hint": "Cotyledons serve as the seed's built-in nutrient pantry during early germination.",
+          "explanation": "Reserve nutrients packed in the cotyledons fuel respiration and growth of the radicle and plumule until green leaves emerge into sunlight.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Cotyledon Nutrition During Underground Germination",
+          "studyTip": "Before green leaves reach sunlight, stored nutrients inside cotyledons power embryo respiration and early growth."
+        },
+        {
+          "id": 16,
+          "question": "Why does sexual maturation of reproductive tissues in humans occur gradually during adolescence rather than immediately during early childhood?",
+          "options": [
+            "Reproductive organs are absent at birth and form only at age 15",
+            "During early childhood, bodily energy and resources are directed primarily toward general somatic growth to reach adult body size; as somatic growth slows down, reproductive tissues mature",
+            "Pituitary hormones are inactive until bones stop growing completely",
+            "Chromosomes duplicate only during teenage years"
+          ],
+          "correctIndex": 1,
+          "hint": "Growing organisms allocate resources first to building overall body size before investing in reproductive maturity.",
+          "explanation": "General body growth takes priority in childhood so the individual attains adequate size and physiological capacity before reproductive maturation begins at puberty.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Timing of Adolescent Sexual Maturation",
+          "studyTip": "Childhood prioritizes overall somatic growth before reallocating energy toward reproductive tissue maturation at puberty."
+        },
+        {
+          "id": 17,
+          "question": "How are human male gametes (sperm) and female gametes (ova) structurally adapted to their respective functions in sexual reproduction?",
+          "options": [
+            "Sperm are large and stationary with heavy yolk; ova are tiny with long flagella",
+            "Sperm are tiny, motile cells with a long tail to swim toward the female germ cell, whereas ova are large, non-motile cells containing rich nutrient stores to nourish the early embryo",
+            "Both sperm and ova are flagellated and swim actively in the uterus",
+            "Ova contain 46 chromosomes while sperm contain 23 chromosomes"
+          ],
+          "correctIndex": 1,
+          "hint": "One gamete is specialized for active locomotion; the other is specialized for nutrient storage.",
+          "explanation": "Motile sperm are streamlined for travel to the oviduct, while nutrient-dense ova support initial embryonic divisions prior to implantation.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Motile Sperm vs Nutrient-Rich Ovum Adaptations",
+          "studyTip": "Flagellated sperm maximize travel efficiency, while large non-motile ova store cytoplasm/nutrients for the early zygote."
+        },
+        {
+          "id": 18,
+          "question": "Which classification accurately separates bacterial sexually transmitted diseases (STDs) from viral sexually transmitted diseases?",
+          "options": [
+            "Bacterial STDs: HIV-AIDS and Warts; Viral STDs: Gonorrhea and Syphilis",
+            "Bacterial STDs: Gonorrhea and Syphilis; Viral STDs: Warts and HIV-AIDS",
+            "Bacterial STDs: Malaria and Kala-azar; Viral STDs: Syphilis and Gonorrhea",
+            "All STDs are caused by protozoans"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the exact four STDs listed in NCERT Class 10 Chapter 7 (How do Organisms Reproduce?).",
+          "explanation": "Gonorrhea and syphilis are bacterial infections, whereas genital warts and HIV-AIDS are viral infections transmitted through sexual contact.",
+          "chapter": "How do Organisms Reproduce?",
+          "topic": "Bacterial vs Viral Sexually Transmitted Diseases",
+          "studyTip": "Group gonorrhea and syphilis cleanly under bacterial STDs, and genital warts and HIV-AIDS under viral STDs."
+        },
+        {
+          "id": 19,
+          "question": "A tall pea plant of unknown genotype is crossed with a homozygous dwarf pea plant (tt). Out of 120 offspring raised, 62 are tall and 58 are dwarf. What is the genotype of the tall parent, and what percentage of the tall offspring are homozygous dominant (TT)?",
+          "options": [
+            "TT; 50%",
+            "Tt; 0%",
+            "Tt; 25%",
+            "Tt; 50%"
+          ],
+          "correctIndex": 1,
+          "hint": "A 1 : 1 tall-to-dwarf test-cross ratio identifies the parent as Tt; write out the Punnett square of Tt × tt and inspect the genotypes of the tall progeny.",
+          "explanation": "Crossing Tt × tt produces 50% Tt (tall) and 50% tt (dwarf). Because the dwarf parent contributes only t alleles, every single tall offspring is heterozygous (Tt), so 0% are homozygous dominant (TT).",
+          "chapter": "Heredity and Evolution",
+          "topic": "Monohybrid Test Cross Offspring Genotype",
+          "studyTip": "In Tt × tt, every tall offspring receives a recessive t from the dwarf parent—meaning 100% are Tt and 0% are TT."
+        },
+        {
+          "id": 20,
+          "question": "In Mendel's dihybrid cross (RRYY × rryy), how many distinct genotypes appear among the 16 squares of the F₂ Punnett square, and what fraction of the F₂ plants are homozygous for both traits (RRYY, RRyy, rrYY, or rryy)?",
+          "options": [
+            "4 distinct genotypes; 1/16",
+            "9 distinct genotypes; 4/16 (or 1/4)",
+            "9 distinct genotypes; 2/16 (or 1/8)",
+            "16 distinct genotypes; 9/16"
+          ],
+          "correctIndex": 1,
+          "hint": "Multiply the 3 genotypes of seed shape (RR, Rr, rr) by the 3 genotypes of seed color (YY, Yy, yy), and count the 4 corner double-homozygotes.",
+          "explanation": "Independent assortment yields 3 × 3 = 9 distinct genotypes in F₂, and the four double-homozygous genotypes (RRYY, RRyy, rrYY, rryy) each occur once out of 16, totaling 4/16 = 1/4.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Counting Dihybrid F₂ Genotypes & Homozygotes",
+          "studyTip": "Multiply 3 × 3 genotypes to get 9 total combinations; four double-homozygotes appear at 1/16 each (4/16 = 1/4 total)."
+        },
+        {
+          "id": 21,
+          "question": "Why do somatic cells of sexually reproducing organisms carry two copies (a homologous pair) of every chromosome, whereas mature gametes carry only a single set of chromosomes?",
+          "options": [
+            "One chromosome of each pair dissolves during puberty",
+            "Each parent contributes one set of chromosomes to the zygote; during germ-cell formation, meiosis separates each homologous pair so each gamete receives only one chromosome from each pair, keeping chromosome count constant across generations",
+            "Gametes contain only cytoplasmic DNA",
+            "Somatic cells duplicate chromosomes every time they respire"
+          ],
+          "correctIndex": 1,
+          "hint": "Meiotic segregation of homologous pairs ensures that fusing two gametes restores—rather than doubles—the diploid chromosome number.",
+          "explanation": "Separating one member of each chromosome pair into gametes halves the chromosome number so fertilization restores the exact species-specific diploid complement.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Homologous Chromosome Segregation in Gametes",
+          "studyTip": "Meiosis separates one chromosome from each pair into gametes so fertilization preserves constant species chromosome count."
+        },
+        {
+          "id": 22,
+          "question": "In garden peas, round seed (R) is completely dominant over wrinkled seed (r). When two heterozygous round-seeded plants (Rr × Rr) are crossed, 400 F₂ seeds are collected. Approximately how many of these 400 seeds carry at least one recessive r allele?",
+          "options": [
+            "100 seeds",
+            "200 seeds",
+            "300 seeds",
+            "400 seeds"
+          ],
+          "correctIndex": 2,
+          "hint": "Write the F₂ genotypic ratio (1 RR : 2 Rr : 1 rr) and add the proportions of both Rr and rr.",
+          "explanation": "In Rr × Rr, 1/4 are RR, 2/4 are Rr, and 1/4 are rr. Both Rr and rr carry at least one r allele, accounting for 3/4 × 400 = 300 seeds.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Counting Recessive Allele Carriers in F₂",
+          "studyTip": "Sum both heterozygotes (Rr, 2/4) and homozygous recessives (rr, 1/4) to get 3/4 carrying at least one r allele."
+        },
+        {
+          "id": 23,
+          "question": "Why does a natural pond or lake remain clean and self-sustaining without human intervention, whereas a home glass aquarium requires periodic water cleaning and an oxygen aerator?",
+          "options": [
+            "Pond water contains dissolved chlorine that sterilizes waste",
+            "A natural pond is a complete, self-sustaining ecosystem containing diverse decomposers (bacteria and fungi) that recycle organic wastes, whereas an artificial aquarium lacks a complete decomposer community and natural circulation",
+            "Aquarium fish excrete ten times more urea than pond fish",
+            "Glass walls block all visible light from reaching aquarium plants"
+          ],
+          "correctIndex": 1,
+          "hint": "Compare a complete natural ecosystem with decomposers against an incomplete artificial ecosystem.",
+          "explanation": "Natural ponds possess balanced populations of producers, consumers, and decomposers that break down waste and recycle nutrients, whereas artificial aquariums lack self-sustaining decomposer cycles.",
+          "chapter": "Our Environment",
+          "topic": "Natural Pond vs Artificial Aquarium Sustainability",
+          "studyTip": "Natural ponds include complete decomposer food webs that recycle wastes, unlike artificial aquariums needing manual cleaning."
+        },
+        {
+          "id": 24,
+          "question": "In the four-step aquatic food chain: Algae → Aquatic Insect Larvae → Small Minnow → Kingfisher Bird, which organism occupies the third trophic level and functions as a secondary consumer?",
+          "options": [
+            "Algae",
+            "Aquatic insect larvae",
+            "Small minnow",
+            "Kingfisher bird"
+          ],
+          "correctIndex": 2,
+          "hint": "Producers occupy trophic level 1, primary consumers occupy trophic level 2, and secondary consumers occupy trophic level 3.",
+          "explanation": "Algae (1st trophic level, producer) → Insect larvae (2nd trophic level, primary consumer) → Small minnow (3rd trophic level, secondary consumer) → Kingfisher (4th trophic level, tertiary consumer).",
+          "chapter": "Our Environment",
+          "topic": "Identifying Trophic Levels in Aquatic Food Chains",
+          "studyTip": "Count carefully: Producer = 1st, Primary consumer = 2nd, Secondary consumer = 3rd trophic level (small minnow)."
+        },
+        {
+          "id": 25,
+          "question": "What landmark international agreement was forged under the United Nations Environment Programme (UNEP) in 1987 to protect the stratospheric ozone layer, and what binding action did it mandate?",
+          "options": [
+            "Kyoto Protocol; banned all nitrogen fertilizers",
+            "Montreal Protocol; mandated freezing CFC production at 1986 levels and phasing out CFCs in refrigeration and fire extinguishers",
+            "Paris Accord; required replacing all paper cups with clay cups",
+            "Geneva Convention; banned nuclear reactors globally"
+          ],
+          "correctIndex": 1,
+          "hint": "Recall the 1987 UNEP treaty named after a Canadian city that targeted chlorofluorocarbons.",
+          "explanation": "Under the 1987 UNEP Montreal Protocol, nations agreed to freeze CFC production at 1986 levels and mandate CFC-free refrigerators worldwide to halt ozone depletion.",
+          "chapter": "Our Environment",
+          "topic": "1987 UNEP Montreal Protocol on CFCs",
+          "studyTip": "The 1987 Montreal Protocol froze CFC production at 1986 levels globally to protect stratospheric ozone."
         }
       ]
     }
