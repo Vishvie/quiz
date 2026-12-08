@@ -109,11 +109,11 @@ function initDOM() {
   DOM.btnCloseModal = document.getElementById("btnCloseModal");
 }
 
+function isPythonServerActive() {
+  return window.location.port === "8000";
+}
+
 function getApiUrl(endpoint) {
-  if (window.location.port !== "8000") {
-    const host = (window.location.hostname && window.location.hostname !== "localhost") ? window.location.hostname : "127.0.0.1";
-    return `http://${host}:8000${endpoint}`;
-  }
   return endpoint;
 }
 
@@ -159,15 +159,17 @@ async function fetchAttempts() {
     }
   }
 
-  // 2. Try Local Python Server
+  // 2. Try Local Python Server (only when served from port 8000)
   let serverAttempts = [];
-  try {
-    const res = await fetch(getApiUrl("/api/attempts"));
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data)) serverAttempts = data;
-    }
-  } catch (e) {}
+  if (isPythonServerActive()) {
+    try {
+      const res = await fetch(getApiUrl("/api/attempts"));
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) serverAttempts = data;
+      }
+    } catch (e) {}
+  }
   AdminState.serverAttempts = serverAttempts;
 
   // 3. Read localStorage fallback
@@ -725,14 +727,16 @@ async function deleteAttempt(attemptOrId, candName) {
     }
   }
 
-  // 2. Delete from Python server
-  try {
-    await fetch(getApiUrl("/api/attempts/delete"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: attemptId })
-    });
-  } catch (e) {}
+  // 2. Delete from Python server (only when served from port 8000)
+  if (isPythonServerActive()) {
+    try {
+      await fetch(getApiUrl("/api/attempts/delete"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: attemptId })
+      });
+    } catch (e) {}
+  }
 
   // 3. Delete from localStorage & local state
   AdminState.serverAttempts = AdminState.serverAttempts.filter(a => a.id !== attemptId);

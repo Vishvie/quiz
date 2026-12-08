@@ -99,12 +99,11 @@ const AppState = {
   hasFinished: false
 };
 
+function isPythonServerActive() {
+  return window.location.port === "8000";
+}
+
 function getApiUrl(endpoint) {
-  // If running via VS Code Live Server (e.g. port 5500, 5501) or file://, target port 8000 where server.py runs
-  if (window.location.port !== "8000") {
-    const host = (window.location.hostname && window.location.hostname !== "localhost") ? window.location.hostname : "127.0.0.1";
-    return `http://${host}:8000${endpoint}`;
-  }
   return endpoint;
 }
 
@@ -209,18 +208,20 @@ const Storage = {
       }
     }
 
-    // 2. Also check Local Python Server if available
+    // 2. Also check Local Python Server if served from port 8000
     let serverData = null;
-    try {
-      const res = await fetch(getApiUrl("/api/attempts"));
-      if (res.ok) {
-        const parsed = await res.json();
-        if (Array.isArray(parsed)) {
-          serverData = parsed;
-          this.serverAttempts = parsed;
+    if (isPythonServerActive()) {
+      try {
+        const res = await fetch(getApiUrl("/api/attempts"));
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed)) {
+            serverData = parsed;
+            this.serverAttempts = parsed;
+          }
         }
-      }
-    } catch(e) {}
+      } catch(e) {}
+    }
 
     const pending = this.getPendingSync();
     const localData = this.getLocalAttempts();
@@ -288,14 +289,16 @@ const Storage = {
       }
     }
 
-    // Also send to local Python server if available
-    try {
-      await fetch(getApiUrl("/api/attempts"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(attempt)
-      });
-    } catch(e) {}
+    // Also send to local Python server if served from port 8000
+    if (isPythonServerActive()) {
+      try {
+        await fetch(getApiUrl("/api/attempts"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(attempt)
+        });
+      } catch(e) {}
+    }
   },
 
   initRealtimeSync() {
@@ -334,9 +337,11 @@ const Storage = {
     this.cachedAttempts = [];
     localStorage.removeItem(this.ATTEMPTS_KEY);
     localStorage.removeItem(this.PENDING_SYNC_KEY);
-    try {
-      await fetch(getApiUrl("/api/attempts/clear"), { method: "POST" });
-    } catch(e) {}
+    if (isPythonServerActive()) {
+      try {
+        await fetch(getApiUrl("/api/attempts/clear"), { method: "POST" });
+      } catch(e) {}
+    }
   },
 
   getLastUser() {
