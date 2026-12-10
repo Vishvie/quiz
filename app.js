@@ -432,9 +432,16 @@ const DOM = {
 };
 
 // Initialization
+const MAX_DAYS = 10;
+
+function formatDayLabel(day) {
+  const d = Number(day) || 1;
+  return d === MAX_DAYS ? `Day ${d} (Final)` : `Day ${d}`;
+}
+
 function getLatestUnlockedDay() {
   let latest = 1;
-  for (let d = 1; d <= 20; d++) {
+  for (let d = 1; d <= MAX_DAYS; d++) {
     if (isDayUnlocked(d)) latest = d;
   }
   return latest;
@@ -447,7 +454,7 @@ function init() {
   }
 
   AppState.selectedDay = getLatestUnlockedDay();
-  DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
+  DOM.headerTitle.textContent = AppState.selectedDay ? formatDayLabel(AppState.selectedDay) : "";
   initDrawer();
   updateSubjectStatuses();
 
@@ -515,7 +522,7 @@ function showScreen(screenId) {
     DOM.btnHeaderBack.style.display = "none";
     DOM.quizStatus.style.display = "none";
     DOM.headerRightIcons.style.display = "flex";
-    DOM.headerTitle.textContent = AppState.selectedDay ? `Day ${AppState.selectedDay}` : "";
+    DOM.headerTitle.textContent = AppState.selectedDay ? formatDayLabel(AppState.selectedDay) : "";
     updateSubjectStatuses();
   } else if (screenId === "quiz") {
     DOM.screenQuiz.classList.add("active");
@@ -1486,7 +1493,7 @@ function setupEventListeners() {
   DOM.btnResumeExam.addEventListener("click", resumeExam);
 }
 
-// Side Drawer (Day 1 to Day 20)
+// Side Drawer (Day 1 to Day 10)
 function openDrawer() {
   DOM.appDrawer.classList.add("open");
   DOM.drawerBackdrop.classList.add("active");
@@ -1498,6 +1505,8 @@ function closeDrawer() {
 }
 
 function isDayUnlocked(dayNumber) {
+  if (dayNumber < 1 || dayNumber > MAX_DAYS) return false;
+
   // Day 1 is unlocked so the test can be started immediately
   if (dayNumber === 1) return true;
 
@@ -1510,7 +1519,7 @@ function isDayUnlocked(dayNumber) {
 
   const now = new Date();
   // Days 1-3 unlocked Dec 1-3, 2026; starting from Day 4, schedule moves +1 day:
-  // Day 4 unlocks on Dec 5, 2026; Day 5 unlocks on Dec 6, 2026; ... Day 20 unlocks on Dec 21, 2026.
+  // Day 4 unlocks on Dec 5, 2026; ... Day 10 (Final) unlocks on Dec 11, 2026.
   // JS month is 0-indexed (11 = December)
   const unlockDayOfMonth = dayNumber >= 4 ? dayNumber + 1 : dayNumber;
   const targetDate = new Date(2026, 11, unlockDayOfMonth, 0, 0, 0);
@@ -1521,10 +1530,11 @@ function initDrawer() {
   if (!DOM.drawerDaysList) return;
   DOM.drawerDaysList.innerHTML = "";
 
-  for (let day = 1; day <= 20; day++) {
+  for (let day = 1; day <= MAX_DAYS; day++) {
     const unlocked = isDayUnlocked(day);
     const isLocked = !unlocked;
     const isActive = (AppState.selectedDay === day);
+    const dayLabel = formatDayLabel(day);
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -1533,7 +1543,7 @@ function initDrawer() {
 
     btn.innerHTML = `
       <div class="drawer-day-left">
-        <span class="drawer-day-num">Day ${day}</span>
+        <span class="drawer-day-num">${dayLabel}</span>
         <span class="drawer-day-status">${isLocked ? 'Locked' : (isActive ? 'Active' : 'Available')}</span>
       </div>
       <div class="drawer-day-right">
@@ -1543,7 +1553,7 @@ function initDrawer() {
 
     btn.addEventListener("click", () => {
       if (isLocked) {
-        alert(`Day ${day} is locked.`);
+        alert(`${dayLabel} is locked.`);
         return;
       }
       selectDay(day);
@@ -1556,7 +1566,7 @@ function initDrawer() {
 
 function selectDay(day) {
   AppState.selectedDay = day;
-  DOM.headerTitle.textContent = `Day ${day}`;
+  DOM.headerTitle.textContent = formatDayLabel(day);
   initDrawer();
   updateSubjectStatuses();
 }
