@@ -1,4 +1,4 @@
-// Standard 4 Subject Question Bank - Day 1 to Day 9 (25 Questions each)
+// Standard 4 Subject Question Bank - Day 1 to Day 9 (25 Questions each), Day 10 Final (20 Questions each, no hints)
 const DEFAULT_TESTS = [
   {
     "id": "math",
@@ -16297,6 +16297,1240 @@ const TESTS_BY_DAY = {
           "chapter": "Heredity and Evolution",
           "topic": "Monohybrid Test Cross 1:1 Ratio Interpretation",
           "studyTip": "A 50% tall : 50% dwarf test-cross result confirms the unknown tall parent carries a recessive allele (Tt)."
+        }
+      ]
+    }
+  ],
+  "10": [
+    {
+      "id": "math",
+      "title": "Mathematics",
+      "questionCount": 20,
+      "noHints": true,
+      "questions": [
+        {
+          "id": 1,
+          "question": "What type of number is obtained when a rational number is multiplied by an irrational number?",
+          "options": [
+            "Always rational",
+            "Always irrational",
+            "Always an integer",
+            "Either rational or irrational"
+          ],
+          "correctIndex": 3,
+          "explanation": "If the rational number is 0, the product is 0 (which is rational). If the rational number is nonzero, the product is always irrational. Hence, the result can be either rational or irrational.",
+          "chapter": "Real Numbers",
+          "topic": "Properties of Rational and Irrational Numbers",
+          "studyTip": "Always test 0 as a boundary case when checking closure properties of rational and irrational numbers."
+        },
+        {
+          "id": 2,
+          "question": "For a cubic polynomial P(x), if P(1) = 2, P(2) = 4, P(3) = 8, and P(4) = 16, then what is the value of P(5)?",
+          "options": [
+            "32",
+            "30",
+            "48",
+            "42"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a cubic polynomial, the third finite differences are constant. Values: 2, 4, 8, 16, P(5). First differences: 2, 4, 8, P(5) − 16. Second differences: 2, 4, P(5) − 24. Third differences: 2, P(5) − 28. Equating third differences gives P(5) − 28 = 2, so P(5) = 30.",
+          "chapter": "Polynomials",
+          "topic": "Finite Differences of Cubic Polynomials",
+          "studyTip": "For any polynomial of degree n, the n-th finite differences at equally spaced inputs are constant."
+        },
+        {
+          "id": 3,
+          "question": "What is the probability of getting a composite number when selecting one number at random from the list of the first 50 natural numbers?",
+          "options": [
+            "7/25",
+            "18/25",
+            "17/25",
+            "33/50"
+          ],
+          "correctIndex": 2,
+          "explanation": "Among the first 50 natural numbers (1 to 50), 1 is neither prime nor composite, and there are 15 prime numbers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47). Thus there are 50 − 1 − 15 = 34 composite numbers, giving probability 34/50 = 17/25.",
+          "chapter": "Probability",
+          "topic": "Prime and Composite Counting Probability",
+          "studyTip": "Remember that 1 is neither prime nor composite when counting composite numbers in an interval."
+        },
+        {
+          "id": 4,
+          "question": "If the system of linear equations x + y + z = 6, x + 2y + 5z = 9, and x + 5y + λz = k (where λ and k are real numbers) has infinitely many solutions, then what is the value of λ?",
+          "options": [
+            "17",
+            "14",
+            "13",
+            "15"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subtracting the first equation from the second and third gives y + 4z = 3 and 4y + (λ − 1)z = k − 6. For infinitely many solutions, these two equations must be proportional: 4 / 1 = (λ − 1) / 4 = (k − 6) / 3, which gives λ − 1 = 16, so λ = 17 (with k = 18).",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Consistency and Infinitely Many Solutions",
+          "studyTip": "Eliminate one variable first to reduce a three-variable linear system to two proportional equations."
+        },
+        {
+          "id": 5,
+          "question": "How many real values of K exist for which the three lines x − 2y + 3 = 0, Kx + 3y + 1 = 0, and 4x − Ky + 2 = 0 have a common point of intersection?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "For three lines to be concurrent, the determinant of their coefficients must be 0: 1(6 + K) + 2(2K − 4) + 3(−K² − 12) = −3K² + 5K − 38 = 0, i.e., 3K² − 5K + 38 = 0. Its discriminant is 25 − 4(3)(38) = −431 < 0, so there are 0 real values of K.",
+          "chapter": "Coordinate Geometry",
+          "topic": "Concurrency of Three Straight Lines",
+          "studyTip": "Check the discriminant of the concurrency determinant equation to determine how many real parameter values exist."
+        },
+        {
+          "id": 6,
+          "question": "Find the area (in sq. units) of the triangular region bounded by the straight lines x − y + 2 = 0, 4x − y − 4 = 0, and the x-axis.",
+          "options": [
+            "5",
+            "6",
+            "3",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "The line x − y + 2 = 0 meets the x-axis at B(−2, 0), and 4x − y − 4 = 0 meets the x-axis at Q(1, 0). Solving the two lines simultaneously gives x + 2 = 4x − 4 ⇒ x = 2, y = 4, so their intersection is R(2, 4). Triangle BRQ has base BQ = 1 − (−2) = 3 and height 4, so its area is (1/2) × 3 × 4 = 6 sq. units.",
+          "chapter": "Pair of Linear Equations",
+          "topic": "Area of Triangle Bounded by Lines",
+          "studyTip": "Find the x-intercepts for the triangle base and the intersection point's y-coordinate for the height."
+        },
+        {
+          "id": 7,
+          "question": "If the roots of the quadratic equation x² − bx + c = 0 are two consecutive integers, then what is the value of b² − 4c?",
+          "options": [
+            "3",
+            "−2",
+            "1",
+            "2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Let the roots be α and β = α + 1. Then (α − β)² = (α + β)² − 4αβ = b² − 4c. Since |α − β| = 1 for consecutive integers, b² − 4c = 1² = 1.",
+          "chapter": "Quadratic Equations",
+          "topic": "Discriminant and Difference of Roots",
+          "studyTip": "Use the identity (α − β)² = b² − 4c whenever a problem relates the difference of roots to coefficients."
+        },
+        {
+          "id": 8,
+          "question": "If the equations ⁴√x + ⁴√(97 − x) = 5 and x² − px + q = 0 have a pair of common real roots, then what is the value of p?",
+          "options": [
+            "97",
+            "−44",
+            "−97",
+            "44"
+          ],
+          "correctIndex": 0,
+          "explanation": "Let u = ⁴√x ≥ 0 and v = ⁴√(97 − x) ≥ 0, so u + v = 5 and u⁴ + v⁴ = 97. Setting t = uv gives (25 − 2t)² − 2t² = 97 ⇒ t² − 50t + 264 = 0 ⇒ t = 6 or t = 44. Since uv ≤ (u + v)² / 4 = 6.25, t = 6, so {u, v} = {2, 3}. Thus x = 2⁴ = 16 or x = 3⁴ = 81, giving sum of roots p = 16 + 81 = 97.",
+          "chapter": "Quadratic Equations",
+          "topic": "Symmetric Radical Equations & Common Roots",
+          "studyTip": "Substitute u = ⁴√x and v = ⁴√(a − x) to turn symmetric fourth-root equations into a quadratic in uv."
+        },
+        {
+          "id": 9,
+          "question": "Given a + c = 15 and b = 36/5. If the quadratic equation a(b − c)x² + b(c − a)x + c(a − b) = 0 has equal roots, then what is the value of a² + c²?",
+          "options": [
+            "108",
+            "120",
+            "215",
+            "117"
+          ],
+          "correctIndex": 3,
+          "explanation": "The sum of coefficients a(b − c) + b(c − a) + c(a − b) = 0, so x = 1 is a root. Because both roots are equal, each root is 1, so their product c(a − b) / [a(b − c)] = 1, giving 2ac = b(a + c) = (36/5)(15) = 108. Hence a² + c² = (a + c)² − 2ac = 15² − 108 = 117.",
+          "chapter": "Quadratic Equations",
+          "topic": "Equal Roots via Coefficient Sum",
+          "studyTip": "Always check whether coefficients sum to zero (making x = 1 a root) before expanding the discriminant."
+        },
+        {
+          "id": 10,
+          "question": "Let the sum of the first 12 odd-indexed terms (a₁, a₃, a₅, ..., a₂₃) of an arithmetic progression equal −72/5 times the first term (a₁ ≠ 0). If the sum of the first n terms of the same AP equals zero, then what is the value of n?",
+          "options": [
+            "10",
+            "12",
+            "11",
+            "14"
+          ],
+          "correctIndex": 2,
+          "explanation": "The 12 odd-indexed terms form an AP with first term a₁ and common difference 2d, so their sum is (12/2)[2a₁ + 11(2d)] = 12(a₁ + 11d) = −(72/5)a₁ ⇒ a₁ + 11d = −(6/5)a₁ ⇒ d = −a₁/5. Setting S_n = (n/2)[2a₁ + (n − 1)(−a₁/5)] = 0 yields 2 − (n − 1)/5 = 0 ⇒ n = 11.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Subsequence Sums and Zero Sum Index",
+          "studyTip": "Odd-positioned terms of an AP form a new AP with the same first term and twice the common difference."
+        },
+        {
+          "id": 11,
+          "question": "In similar right triangles △ABC ~ △DEF with a linear scale factor of 2.90 and ∠C = ∠F = 90°, if tan A = 21/20, what is the value of sin D?",
+          "options": [
+            "20/29",
+            "20/31",
+            "21/29",
+            "21/31"
+          ],
+          "correctIndex": 2,
+          "explanation": "Since △ABC ~ △DEF, ∠D = ∠A, and trigonometric ratios depend only on angle measure, not the scale factor. With tan A = 21/20, the hypotenuse ratio is √(21² + 20²) = √841 = 29, so sin D = sin A = 21/29.",
+          "chapter": "Triangles",
+          "topic": "Similarity and Invariance of Trigonometric Ratios",
+          "studyTip": "Corresponding angles of similar triangles are equal, so their trigonometric ratios remain independent of scale factor."
+        },
+        {
+          "id": 12,
+          "question": "If 10 sin⁴θ + 15 cos⁴θ = 6, then what is the value of (27 cosec⁶θ + 8 sec⁶θ) / (16 sec⁸θ)?",
+          "options": [
+            "2/5",
+            "3/4",
+            "3/5",
+            "1/5"
+          ],
+          "correctIndex": 0,
+          "explanation": "Let s = sin²θ, so cos²θ = 1 − s. Then 10s² + 15(1 − s)² = 6 ⇒ 25s² − 30s + 9 = 0 ⇒ (5s − 3)² = 0 ⇒ sin²θ = 3/5 and cos²θ = 2/5. Thus 27 cosec⁶θ = 27(5/3)³ = 125, 8 sec⁶θ = 8(5/2)³ = 125, and 16 sec⁸θ = 16(5/2)⁴ = 625. The ratio is (125 + 125)/625 = 250/625 = 2/5.",
+          "chapter": "Introduction to Trigonometry",
+          "topic": "Higher-Power Trigonometric Identities",
+          "studyTip": "Express cos²θ as 1 − sin²θ to convert fourth-power sine/cosine equations into a quadratic in sin²θ."
+        },
+        {
+          "id": 13,
+          "question": "In a quarter circle OAB with ∠AOB = 90°, a segment CE drawn from point C on radius OB perpendicular to OB meets arc AB at E and intersects chord AB at D such that CD = 9 units and DE = 6 units. If the area of the quarter circle is Kπ/4 sq. units, what is the value of K?",
+          "options": [
+            "289",
+            "225",
+            "298",
+            "239"
+          ],
+          "correctIndex": 0,
+          "explanation": "Let R be the radius of the quarter circle (OA = OB = OE = R). Since △OAB is isosceles right-angled (∠OBA = 45°) and CD ⊥ OB, △BCD is also an isosceles right triangle with BC = CD = 9, so OC = R − 9. In right triangle OCE, CE = 9 + 6 = 15, giving (R − 9)² + 15² = R² ⇒ 18R = 306 ⇒ R = 17. Since the area is πR²/4 = Kπ/4, K = 17² = 289.",
+          "chapter": "Areas Related to Circles",
+          "topic": "Quarter Circle Geometry & Chord Intersection",
+          "studyTip": "Connect the center to any point on the arc to form a right triangle of hypotenuse R."
+        },
+        {
+          "id": 14,
+          "question": "Consider the frequency distribution (xᵢ: 3, 8, 11, 10, 5, 4 with corresponding frequencies fᵢ: 5, 2, 3, 2, 4, 4). Match Column-A with Column-B: Column-A: (P) Mean of the data set, (Q) Median of the data set, (R) Mode of the data set, (S) Number of data values above the average. Column-B: (1) 2.50, (2) 5.00, (3) 6.00, (4) 3.00, (5) 7.00.",
+          "options": [
+            "P3, Q2, R4, S5",
+            "P3, Q2, R1, S5",
+            "P3, Q2, R4, S3",
+            "P3, Q3, R4, S5"
+          ],
+          "correctIndex": 0,
+          "explanation": "Total frequency Σfᵢ = 20 and Σfᵢxᵢ = 3(5) + 8(2) + 11(3) + 10(2) + 5(4) + 4(4) = 120, so Mean = 120/20 = 6.00 (P3). Sorting xᵢ gives cumulative counts: 3 (1–5), 4 (6–9), 5 (10–13); the 10th and 11th terms are both 5, so Median = 5.00 (Q2). Mode is 3.00 with highest frequency 5 (R4). Values above average (> 6) are 8, 10, and 11, with total count 2 + 2 + 3 = 7.00 (S5).",
+          "chapter": "Statistics",
+          "topic": "Mean, Median & Mode of Grouped Data",
+          "studyTip": "Sort the xᵢ values in ascending order before locating the median positions N/2 and N/2 + 1."
+        },
+        {
+          "id": 15,
+          "question": "Each statement in Column-A is restated in Column-B with an appropriate condition so that it becomes TRUE. Match Column-A with Column-B: Column-A: (P) If the diagonals of a quadrilateral are equal, then it is a rectangle; (Q) A line joining two points on two sides of a triangle is parallel to the third side; (R) √p is irrational for all positive integers p; (S) All quadratic equations have two real roots. Column-B: (1) √p is irrational for all primes p; (2) If the diagonals of a parallelogram are equal, then it is a rectangle; (3) A line joining the midpoints of two sides of a triangle is parallel to the third side; (4) All quadratic equations have at most two real roots; (5) √p is irrational for all positive primes p; (6) All quadratic equations have at least two real roots.",
+          "options": [
+            "P1, Q3, R5, S4",
+            "P2, Q3, R1, S4",
+            "P2, Q3, R2, S4",
+            "P2, Q3, R6, S6"
+          ],
+          "correctIndex": 1,
+          "explanation": "Only a parallelogram (not an arbitrary quadrilateral like an isosceles trapezium) with equal diagonals is guaranteed to be a rectangle (P2). By the Midpoint Theorem, the line joining the midpoints of two sides is parallel to the third side (Q3). √p is irrational for all primes p (R1). A quadratic equation has at most two real roots (S4).",
+          "chapter": "Triangles",
+          "topic": "Conditions for Geometric and Algebraic Statements",
+          "studyTip": "Verify counterexamples carefully to identify the exact minimal hypothesis needed to make a theorem true."
+        },
+        {
+          "id": 16,
+          "question": "If 6 + 10 + 14 + ... up to m terms equals 1 + 3 + 5 + 7 + ... up to n terms, where both m and n are positive integers less than 25, how many values of m are possible?",
+          "options": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanation": "The left-hand AP (a = 6, d = 4) sums to (m/2)[12 + 4(m − 1)] = 2m(m + 2). The right-hand sum of n odd natural numbers equals n². For m, n < 25, 2m(m + 2) = n² < 625 requires m ≤ 16. Testing integers 1 ≤ m ≤ 16 yields perfect squares only at m = 2 (2·2·4 = 16 = 4², n = 4) and m = 16 (2·16·18 = 576 = 24², n = 24). Thus 2 values of m are possible.",
+          "chapter": "Arithmetic Progressions",
+          "topic": "Equating AP Sums with Diophantine Bounds",
+          "studyTip": "Remember that the sum of the first n odd positive integers is always n²."
+        },
+        {
+          "id": 17,
+          "question": "From an aircraft vertically above a straight road, the angles of depression of two cars on the same side of the aircraft are observed to be 45° and 60° respectively. If the cars are x km apart and the height of the aircraft above the road is given by (x / p)(q + √q), then what is the value of p + q?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "7"
+          ],
+          "correctIndex": 0,
+          "explanation": "Let h be the aircraft's height. Since the two cars are on the same side, x = h(cot 45° − cot 60°) = h(1 − 1/√3) = h(√3 − 1)/√3. Solving for h gives h = x√3/(√3 − 1) = (x/2)(3 + √3). Matching with (x/p)(q + √q) yields p = 2 and q = 3, so p + q = 5.",
+          "chapter": "Applications of Trigonometry",
+          "topic": "Angles of Depression & Rationalizing Surds",
+          "studyTip": "When two objects lie on the same side of the observer, their separation is h(cot θ₁ − cot θ₂)."
+        },
+        {
+          "id": 18,
+          "question": "In a rectangle ABCD, a circle drawn inside touches three of its sides: AD, AB (at its midpoint E), and BC. A line segment from E to a point G on side CD intersects the circle at H such that EH = 6 cm and EG = 11 cm. If the area of rectangle ABCD is A cm², what is the value of A / 11?",
+          "options": [
+            "5",
+            "8",
+            "11",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "Since the circle touches AD, AB at midpoint E, and BC, its diameter equals side AB = 2r. Let T be the other endpoint of the vertical diameter ET (so ET = AB), and let B' be the foot of the perpendicular from E onto CD (so EB' = BC). Since ∠EHT = 90° (angle in a semicircle) and ∠EB'G = 90°, △EHT ~ △EB'G, giving ET · EB' = EH · EG. Thus Area(ABCD) = AB · BC = 6 × 11 = 66 cm², so A / 11 = 6.",
+          "chapter": "Circles",
+          "topic": "Inscribed Circle in Rectangle & Similar Right Triangles",
+          "studyTip": "Drop a perpendicular or draw the diameter through the point of tangency to create similar right triangles."
+        },
+        {
+          "id": 19,
+          "question": "The outer dimensions (length, breadth, and height) of a closed wooden box with uniform wall thickness are 10 cm, 9 cm, and 7 cm respectively. If the total inner surface area of the box is 262 cm², what is the uniform wall thickness of the box?",
+          "options": [
+            "0.5 cm",
+            "1 cm",
+            "1.5 cm",
+            "2 cm"
+          ],
+          "correctIndex": 1,
+          "explanation": "Let the uniform wall thickness be t cm. Inner dimensions are (10 − 2t), (9 − 2t), and (7 − 2t). Total inner surface area is 2[(10 − 2t)(9 − 2t) + (9 − 2t)(7 − 2t) + (7 − 2t)(10 − 2t)] = 262. Testing t = 1 gives 2[8×7 + 7×5 + 5×8] = 2[56 + 35 + 40] = 262 cm².",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Hollow Closed Cuboid Wall Thickness",
+          "studyTip": "Each inner dimension of a closed box shrinks by twice the uniform wall thickness (2t)."
+        },
+        {
+          "id": 20,
+          "question": "A 600 ml capacity water bottle with a circular cylindrical lower base has a total height of 15 cm and is partially filled with a volume V ml of water. When kept upright in normal position, the water level is 8 cm from the bottom. When kept upside down, the water level goes up to 11 cm from the top cap. What is the value of V / 100?",
+          "options": [
+            "3",
+            "4.5",
+            "4",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanation": "Let A be the cross-sectional area of the uniform circular base. Upright, water occupies a cylinder of height 8 cm, so V = 8A. Upside down, the empty air occupies the uniform bottom section of height 15 − 11 = 4 cm, so V_air = 4A. Total bottle volume is V + V_air = 12A = 600 ml ⇒ A = 50 ml/cm. Thus V = 8 × 50 = 400 ml, and V / 100 = 4.",
+          "chapter": "Surface Areas and Volumes",
+          "topic": "Volume Conservation in Inverted Containers",
+          "studyTip": "Compare the cylindrical water height upright with the cylindrical air height when inverted to eliminate the irregular neck."
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "questionCount": 20,
+      "noHints": true,
+      "questions": [
+        {
+          "id": 1,
+          "question": "A stone is dropped from a tower at time t = 0 with initial velocity u = 0 m/s, and simultaneously another stone is projected vertically upward with initial velocity u₁ m/s. Which description best represents the graph of the relative distance s between the two stones plotted against time t while both are in motion?",
+          "options": [
+            "A curve starting at the origin and curving upward (concave up)",
+            "A straight line passing through the origin with a constant positive slope",
+            "A curve starting at the origin that bends downward and flattens out",
+            "A line rising linearly to a peak and then falling linearly back to zero"
+          ],
+          "correctIndex": 1,
+          "explanation": "While both stones move under gravity, both experience the same downward acceleration g, so their relative acceleration is a_rel = 0. With relative initial velocity u₁, the relative separation is s = u₁t, which is a straight line through the origin with constant positive slope.",
+          "chapter": "Motion and Kinematics",
+          "topic": "Relative Motion Under Gravity",
+          "studyTip": "Two bodies moving freely under gravity always have zero relative acceleration, making their relative velocity constant."
+        },
+        {
+          "id": 2,
+          "question": "A race car starting from rest moves along a straight track. Its acceleration increases linearly from 0 at t = 0 s to 8 m/s² at t = 10 s, and then remains constant at 8 m/s² for t > 10 s. At what time from the start will the car reach a speed of 80 m/s?",
+          "options": [
+            "10 s",
+            "18 s",
+            "15 s",
+            "20 s"
+          ],
+          "correctIndex": 2,
+          "explanation": "The area under the acceleration–time graph equals the change in velocity. From t = 0 to t = 10 s, the triangular area is (1/2) × 10 × 8 = 40 m/s. To gain the remaining 40 m/s at constant acceleration 8 m/s² takes 40 / 8 = 5 s, so the car reaches 80 m/s at t = 10 + 5 = 15 s.",
+          "chapter": "Motion and Kinematics",
+          "topic": "Area Under Acceleration–Time Graph",
+          "studyTip": "Compute the area under the a–t graph segment by segment to find velocity changes when acceleration varies."
+        },
+        {
+          "id": 3,
+          "question": "A motorist is moving in a straight line with a constant acceleration. It crosses two positions S₁ and S₂ on its path with velocities a m/s and b m/s respectively. What will be the velocity of the vehicle at the midpoint of the line S₁S₂?",
+          "options": [
+            "√(a² + b²)",
+            "√((a² + b²) / 2)",
+            "√(a² + b²) / 2",
+            "√((a² + b²) / (2(a + b)))"
+          ],
+          "correctIndex": 1,
+          "explanation": "Using v² − u² = 2As for each half-interval of length d/2: v_m² − a² = Ad and b² − v_m² = Ad. Equating both gives v_m² − a² = b² − v_m², so 2v_m² = a² + b², giving v_m = √((a² + b²) / 2).",
+          "chapter": "Motion and Kinematics",
+          "topic": "Midpoint Velocity Under Uniform Acceleration",
+          "studyTip": "For constant acceleration over equal spatial halves, the square of the midpoint velocity is the average of u² and v²."
+        },
+        {
+          "id": 4,
+          "question": "Read the Assertion (A) and Reason (R) and mark the correct option.\nAssertion (A): To float, a body must displace liquid whose weight is greater than the actual weight of the body.\nReason (R): In the case of floating, the body experiences no net downward force.",
+          "options": [
+            "Both A and R are true, and R is the correct explanation of A.",
+            "Both A and R are true, but R is not the correct explanation of A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "correctIndex": 3,
+          "explanation": "By the law of flotation, a floating body in equilibrium displaces a weight of liquid equal to (not greater than) its own weight. Because upward buoyant force equals downward weight, the net downward force is zero. Thus A is false and R is true.",
+          "chapter": "Gravitation and Flotation",
+          "topic": "Archimedes' Principle and Law of Flotation",
+          "studyTip": "A body in floating equilibrium displaces liquid of weight equal to its own weight, yielding zero net vertical force."
+        },
+        {
+          "id": 5,
+          "question": "Two transparent slabs (face L × L, depth d) are placed on a table. A short light pulse travels normally through length L of each slab. One slab is ordinary glass with refractive index n_g, and the other has unknown refractive index n. If the pulse through the unknown slab arrives later by Δt, what is n (ignoring dispersion and internal reflections)?",
+          "options": [
+            "n = n_g − cΔt / L",
+            "n = n_g − Δt / (cL)",
+            "n = n_g + cΔt / L",
+            "n = (L n_g / c) + Δt"
+          ],
+          "correctIndex": 2,
+          "explanation": "The transit time in a medium of refractive index n and thickness L is t = nL / c. The delay is Δt = (nL / c) − (n_g L / c) = (n − n_g)L / c, which gives n = n_g + cΔt / L.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Optical Path Length and Transit Time",
+          "studyTip": "Light travels at speed c / n in a medium, so transit time over distance L is nL / c."
+        },
+        {
+          "id": 6,
+          "question": "A straight conductor AB carrying current I from A to B is bent so that (1) and (3) are straight collinear horizontal segments running left-to-right from A toward B, joined by an upward-curving clockwise semicircular arch (2) between them. Point O lies inside the semicircular arch strictly above the horizontal line containing (1) and (3). Which statement correctly describes the magnetic field directions at O due to portions (1), (2), and (3)?",
+          "options": [
+            "The directions of the magnetic field due to (1) & (3) are the same, and opposite to that of (2)",
+            "The directions of the magnetic field due to (3) & (2) are the same, and opposite to that of (1)",
+            "The directions of the magnetic field due to (1) & (2) are the same, and opposite to that of (3)",
+            "The directions of the magnetic field due to (1), (2) & (3) are all in the same direction"
+          ],
+          "correctIndex": 0,
+          "explanation": "By the right-hand thumb rule, currents moving left-to-right in (1) and (3) produce magnetic fields pointing out of the page at point O above the line. Meanwhile, clockwise current in the upper semicircular loop (2) produces a magnetic field pointing into the page at O, opposite to (1) and (3).",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Right-Hand Rule for Composite Conductors",
+          "studyTip": "Apply the right-hand rule separately to each straight and curved segment to compare field directions at an interior point."
+        },
+        {
+          "id": 7,
+          "question": "Two identical bulbs P and Q, each of resistance R ohm, are connected in parallel across an ideal battery of emf V volts with negligible internal resistance. Now a resistor of R/2 ohm is connected in parallel only with bulb Q, while bulb P remains unchanged. Which bulb will glow brighter after the resistor is connected?",
+          "options": [
+            "Bulb P glows brighter than bulb Q",
+            "Bulb Q glows brighter than bulb P",
+            "Both the bulbs glow with equal brightness",
+            "Both bulbs become dimmer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because the battery is ideal with negligible internal resistance, the potential difference across every parallel branch remains fixed at V. Both bulb P and bulb Q still receive voltage V across resistance R, dissipating equal power V²/R and glowing with equal brightness.",
+          "chapter": "Electricity",
+          "topic": "Ideal Voltage Source in Parallel Circuits",
+          "studyTip": "Adding parallel branches across an ideal (zero internal resistance) battery does not alter the voltage across existing parallel branches."
+        },
+        {
+          "id": 8,
+          "question": "An elephant is standing on a boat floating in a lake, and the water level is marked as L₁. While still on the boat, the elephant drinks some water directly from the lake. Assuming no spillage and ideal behavior, what happens to the water level in the lake?",
+          "options": [
+            "The water level rises",
+            "The water level falls",
+            "The water level remains unchanged",
+            "The water level first rises and then falls"
+          ],
+          "correctIndex": 2,
+          "explanation": "If the elephant drinks mass m of water (volume m / ρ), that volume is removed from the lake. However, the boat plus elephant gains weight mg, so the boat sinks slightly to displace an extra weight mg of water—corresponding to an equal volume m / ρ. The two effects cancel, leaving the water level unchanged.",
+          "chapter": "Gravitation and Flotation",
+          "topic": "Buoyancy Conservation on a Floating Vessel",
+          "studyTip": "Whenever weight m is transferred from a lake onto a floating boat, the extra displaced water volume equals the removed water volume."
+        },
+        {
+          "id": 9,
+          "question": "A person can see clearly only beyond 1.5 m. For comfortable reading at 25 cm, what lens power is required and what eye defect does the person have?",
+          "options": [
+            "−3.3 D, Myopia",
+            "−4.7 D, Myopia",
+            "+3.3 D, Hypermetropia",
+            "+4.7 D, Hypermetropia"
+          ],
+          "correctIndex": 2,
+          "explanation": "Being unable to see clearly closer than 1.5 m indicates hypermetropia (near point shifted to 1.5 m). With u = −0.25 m and v = −1.5 m, 1/f = 1/v − 1/u = −1/1.5 + 1/0.25 = −2/3 + 4 = +10/3 ≈ +3.3 D.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Hypermetropia Correction Power",
+          "studyTip": "For hypermetropia, set u = −0.25 m and v = −(near point in meters) in the thin-lens formula."
+        },
+        {
+          "id": 10,
+          "question": "Read the Assertion (A) and Reason (R) to mark the correct option.\nAssertion (A): According to Fleming’s Left-Hand Rule, the direction of force on a current-carrying conductor is perpendicular to both the magnetic field and the current.\nReason (R): The conductor experiences this force because its own magnetic field pushes against the external magnetic field, producing a net mechanical force.",
+          "options": [
+            "Both A and R are true, and R is the correct explanation of A.",
+            "Both A and R are true, but R is not the correct explanation of A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "correctIndex": 1,
+          "explanation": "Both statements are accepted as true: Fleming's Left-Hand Rule gives the force perpendicular to both magnetic field and current, and interaction between the conductor's field and the external field causes the mechanical force. However, R merely explains why a force acts, not why its direction is mutually perpendicular to both field and current as stated in A.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Fleming's Left-Hand Rule & Magnetic Force",
+          "studyTip": "Check whether the Reason accounts for the specific property in the Assertion (mutually perpendicular direction), not just the general existence of a force."
+        },
+        {
+          "id": 11,
+          "question": "A student immersed a glass prism in water. What observation will he make when white light passes through it?",
+          "options": [
+            "The deviation increases and the spectrum becomes wider.",
+            "The deviation decreases and the spectrum becomes narrower.",
+            "Both deviation and dispersion become zero.",
+            "The deviation remains the same but dispersion decreases."
+          ],
+          "correctIndex": 1,
+          "explanation": "When a glass prism is immersed in water, the relative refractive index of glass drops from n_g / 1 (≈ 1.5) to n_g / n_w (≈ 1.5 / 1.33 ≈ 1.13). Because both deviation and angular dispersion increase with relative refractive index, the deviation decreases and the spectrum becomes narrower.",
+          "chapter": "Human Eye and Colourful World",
+          "topic": "Refraction and Dispersion Through a Prism in a Medium",
+          "studyTip": "Immersing a glass prism in a medium of refractive index > 1 reduces its relative refractive index and weakens both deviation and dispersion."
+        },
+        {
+          "id": 12,
+          "question": "A horizontal force of 10 N pushes a block of mass 5 kg against a vertical wall, holding the block stationary. What is the magnitude of the frictional force acting between the block and the wall? (Take g = 10 m/s²)",
+          "options": [
+            "10 N",
+            "60 N",
+            "50 N",
+            "None of these"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because the block is stationary vertically, upward static friction between the wall and the block must balance the downward weight of the block: f = mg = 5 × 10 = 50 N. The 10 N horizontal push supplies the normal reaction, not the vertical frictional force.",
+          "chapter": "Force and Laws of Motion",
+          "topic": "Static Friction Equilibrium on a Vertical Wall",
+          "studyTip": "Static friction on a stationary block equals the net applied force parallel to the surface—here the vertical weight mg."
+        },
+        {
+          "id": 13,
+          "question": "A conductor is placed in a magnetic field directed from North to South, and the electrons in the conductor are flowing from East to West. What is the direction of the force on the conductor?",
+          "options": [
+            "Upwards",
+            "Downwards",
+            "Towards the north",
+            "Towards the south"
+          ],
+          "correctIndex": 1,
+          "explanation": "Since electrons flow from East to West, the conventional current flows from West to East. With the magnetic field directed from North to South and conventional current from West to East, Fleming's Left-Hand Rule gives the force pointing vertically downwards.",
+          "chapter": "Magnetic Effects of Electric Current",
+          "topic": "Direction of Force on Moving Electrons",
+          "studyTip": "Always reverse the electron flow direction to get the conventional current direction before applying Fleming's Left-Hand Rule."
+        },
+        {
+          "id": 14,
+          "question": "A light ray inside a slab of refractive index n₁ = √3 strikes the boundary at an angle of incidence 60°. The external medium’s refractive index is gradually reduced and finally becomes n₂ = √2. What happens to total internal reflection (TIR) of the ray?",
+          "options": [
+            "TIR stops because the external refractive index decreases.",
+            "TIR stops only when the external refractive index becomes 1.",
+            "TIR continues at n₂ = √2, because the critical angle becomes smaller than 60°.",
+            "TIR stops at n₂ = √2, because the critical angle becomes greater than 60°."
+          ],
+          "correctIndex": 2,
+          "explanation": "At n₂ = √2, the critical angle satisfies sin θ_c = n₂ / n₁ = √2 / √3 = √(2/3) ≈ 0.8165. Since sin 60° = √3 / 2 ≈ 0.8660 > sin θ_c, we have θ_c ≈ 54.7° < 60°. Because the angle of incidence exceeds the critical angle, TIR continues.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Critical Angle and Total Internal Reflection",
+          "studyTip": "Compare sin i with n₂ / n₁ directly: TIR occurs whenever sin i > n₂ / n₁."
+        },
+        {
+          "id": 15,
+          "question": "A boy stands on a weighing machine inside a lift accelerating upward with an acceleration of 2 m/s². If acceleration due to gravity is 10 m/s², by what percentage will his measured weight increase or decrease?",
+          "options": [
+            "The boy becomes lighter by 10%",
+            "The boy becomes heavier by 10%",
+            "The boy becomes lighter by 20%",
+            "The boy becomes heavier by 20%"
+          ],
+          "correctIndex": 3,
+          "explanation": "In an upward-accelerating lift, the normal reaction (apparent weight) is N = m(g + a) = m(10 + 2) = 12m, compared to true weight mg = 10m. The fractional increase is (12m − 10m) / 10m = 0.20, so the boy appears 20% heavier.",
+          "chapter": "Force and Laws of Motion",
+          "topic": "Apparent Weight in an Accelerating Lift",
+          "studyTip": "Apparent weight increases to m(g + a) during upward acceleration and drops to m(g − a) during downward acceleration."
+        },
+        {
+          "id": 16,
+          "question": "Four resistors of 6 Ω, 6 Ω, 6 Ω, and 2 Ω are connected radially from a central junction O to four points C, B, D, and A respectively on a circular outer ring of zero resistance. What is the equivalent resistance between the central junction O and the outer ring?",
+          "options": [
+            "1 Ω",
+            "2 Ω",
+            "4 Ω",
+            "20 Ω"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because the outer circular ring has zero resistance, points A, B, C, and D are all at the same electric potential. Hence all four radial resistors (6 Ω, 6 Ω, 6 Ω, and 2 Ω) are connected in parallel between O and the ring: 1/R_eq = 1/6 + 1/6 + 1/6 + 1/2 = 1/2 + 1/2 = 1, giving R_eq = 1 Ω.",
+          "chapter": "Electricity",
+          "topic": "Equipotential Shorting in Parallel Networks",
+          "studyTip": "A zero-resistance ring connects all attached terminals to the same potential, placing those branches in parallel."
+        },
+        {
+          "id": 17,
+          "question": "The refractive index of diamond with respect to water is approximately 1.8 and the absolute refractive index of water is 4/3. If the refractive index of diamond with respect to glass (refractive index 1.5) is expressed as x / 10, what is the value of x?",
+          "options": [
+            "12",
+            "15",
+            "16",
+            "18"
+          ],
+          "correctIndex": 2,
+          "explanation": "Since n_d / n_w = 1.8 and n_w = 4/3, the absolute refractive index of diamond is n_d = 1.8 × (4/3) = 2.4. Relative to glass (n_g = 1.5), n_{d/g} = 2.4 / 1.5 = 1.6 = 16 / 10, so x = 16.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Relative Refractive Index Chain Relations",
+          "studyTip": "Convert relative refractive indices into absolute ratios first using n_{a/b} = n_a / n_b."
+        },
+        {
+          "id": 18,
+          "question": "A convex mirror used for rear-view on an automobile has a radius of curvature of 4 m. If a vehicle is located at 2 m in front of this mirror, the size of the image is (√n) / 4 times the size of the object. What is the value of n?",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "correctIndex": 1,
+          "explanation": "For a convex mirror, f = +R/2 = +2 m and u = −2 m. By the mirror formula, 1/v = 1/f − 1/u = 1/2 − (−1/2) = 1, so v = +1 m. Magnification m = −v/u = −1/(−2) = 1/2. Setting (√n)/4 = 1/2 gives √n = 2, so n = 4.",
+          "chapter": "Light – Reflection and Refraction",
+          "topic": "Convex Mirror Magnification",
+          "studyTip": "For a convex mirror with object distance |u| equal to focal length f, the virtual image always forms at f/2 with magnification +1/2."
+        },
+        {
+          "id": 19,
+          "question": "A machine gun fires bullets of mass 30 g with a velocity of 800 m/s. The person holding it can exert a maximum force of 168 N on the gun. What is the maximum number of bullets that can be fired per second?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each bullet carries momentum p = mv = (0.03 kg)(800 m/s) = 24 kg·m/s. Firing k bullets per second requires force F = k · mv = 24k N. For 24k ≤ 168, the maximum rate is k = 168 / 24 = 7 bullets per second.",
+          "chapter": "Force and Laws of Motion",
+          "topic": "Rate of Change of Momentum and Recoil Force",
+          "studyTip": "Convert bullet mass from grams to kilograms before computing force = (number per second) × m × v."
+        },
+        {
+          "id": 20,
+          "question": "An electric bulb is rated 220 V, 40 W. When it is connected to a 110 V supply line, what will be the power consumed?",
+          "options": [
+            "20 W",
+            "10 W",
+            "5 W",
+            "40 W"
+          ],
+          "correctIndex": 1,
+          "explanation": "The bulb's resistance from its rating is R = V² / P = 220² / 40. Connected across half the voltage (110 V = 220 / 2), the power consumed becomes P' = V'² / R = 40 × (110 / 220)² = 40 × (1/4) = 10 W.",
+          "chapter": "Electricity",
+          "topic": "Electrical Power Scaling with Voltage",
+          "studyTip": "At constant filament resistance, power scales with the square of applied voltage: P' = P_rated × (V_actual / V_rated)²."
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "questionCount": 20,
+      "noHints": true,
+      "questions": [
+        {
+          "id": 1,
+          "question": "An electron jumps from orbit P to orbit Q and loses energy, while the same electron when jumping from orbit R to orbit Q gains energy. What is the increasing order of distance of these orbits from the nucleus?",
+          "options": [
+            "P < Q < R",
+            "R < Q < P",
+            "P < R < Q",
+            "R < P < Q"
+          ],
+          "correctIndex": 1,
+          "explanation": "Higher orbits farther from the nucleus have higher energy. Losing energy from P to Q implies E_P > E_Q (r_P > r_Q). Gaining energy from R to Q implies E_R < E_Q (r_R < r_Q). Hence the distance order is R < Q < P.",
+          "chapter": "Atomic Structure",
+          "topic": "Bohr Orbits Energy and Radius Order",
+          "studyTip": "Electrons absorb energy when moving outward to larger orbits and emit energy when falling inward."
+        },
+        {
+          "id": 2,
+          "question": "At 20 °C, the solubility of salt X is 34.7 g in 100 g of water. If the density of the saturated solution is 1.3 g/ml, what is the weight/volume (w/v) percentage of the solution?",
+          "options": [
+            "25.76",
+            "32.98",
+            "33.49",
+            "22.56"
+          ],
+          "correctIndex": 2,
+          "explanation": "Total mass of saturated solution = 34.7 + 100 = 134.7 g. Solution volume = mass / density = 134.7 / 1.3 ml ≈ 103.615 ml. Thus w/v % = (34.7 / 103.615) × 100 = (34.7 × 130) / 134.7 ≈ 33.49%.",
+          "chapter": "Mole Concept and Solutions",
+          "topic": "Weight/Volume Percentage from Solubility and Density",
+          "studyTip": "Always add solute mass and solvent mass before dividing by solution density to obtain solution volume."
+        },
+        {
+          "id": 3,
+          "question": "If the mass of a neutron is doubled and that of a proton is halved, the molecular mass of H₂O containing only ¹H and ¹⁶O atoms will:",
+          "options": [
+            "Increase by about 25%",
+            "Decrease by about 25%",
+            "Increase by about 16%",
+            "Decrease by about 16%"
+          ],
+          "correctIndex": 2,
+          "explanation": "In H₂O (two ¹H and one ¹⁶O), there are 2(1) + 8 = 10 protons and 2(0) + 8 = 8 neutrons, giving normal mass 18 u. Changing masses gives 10(0.5) + 8(2) = 5 + 16 = 21 u. The percentage change is (21 − 18) / 18 × 100% = +16.67%, i.e., an increase of about 16%.",
+          "chapter": "Atomic Structure",
+          "topic": "Nucleon Mass Contribution in Molecules",
+          "studyTip": "Count total protons and neutrons across all atoms in the formula before scaling their respective masses."
+        },
+        {
+          "id": 4,
+          "question": "In which of the following reactions is hydrogen peroxide (H₂O₂) acting as a reducing agent?",
+          "options": [
+            "2FeCl₂ + 2HCl + H₂O₂ → 2FeCl₃ + 2H₂O",
+            "Cl₂ + H₂O₂ → 2HCl + O₂",
+            "2HI + H₂O₂ → 2H₂O + I₂",
+            "H₂SO₄ + H₂O₂ → H₂SO₄ + H₂O"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Cl₂ + H₂O₂ → 2HCl + O₂, chlorine is reduced from oxidation state 0 (in Cl₂) to −1 (in HCl), while oxygen in H₂O₂ is oxidized from −1 to 0 (in O₂). Because H₂O₂ reduces Cl₂ while itself being oxidized, it acts as a reducing agent.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Redox Behavior of Hydrogen Peroxide",
+          "studyTip": "When H₂O₂ acts as a reducing agent, it releases O₂ gas as oxygen oxidizes from −1 to 0."
+        },
+        {
+          "id": 5,
+          "question": "The reaction 3HClO₃ → HClO₄ + Cl₂ + 2O₂ + H₂O is an example of:",
+          "options": [
+            "Oxidation reaction",
+            "Reduction reaction",
+            "Decomposition reaction",
+            "Disproportionation reaction"
+          ],
+          "correctIndex": 3,
+          "explanation": "In HClO₃, chlorine has oxidation state +5. In the products, chlorine is simultaneously oxidized to +7 (in HClO₄) and reduced to 0 (in Cl₂). A redox reaction in which the same element undergoes both oxidation and reduction is a disproportionation reaction.",
+          "chapter": "Chemical Reactions and Equations",
+          "topic": "Disproportionation Redox Reactions",
+          "studyTip": "Check the oxidation numbers of the central element in all products to spot disproportionation (+5 going to both +7 and 0)."
+        },
+        {
+          "id": 6,
+          "question": "Which species among the following can act as both an acid and a base?",
+          "options": [
+            "HSO₄⁻",
+            "SO₄²⁻",
+            "H₃O⁺",
+            "Cl⁻"
+          ],
+          "correctIndex": 0,
+          "explanation": "HSO₄⁻ is amphiprotic: it can donate a proton (H⁺) to form SO₄²⁻ (acting as a Brønsted acid) and accept a proton to form H₂SO₄ (acting as a Brønsted base).",
+          "chapter": "Acids, Bases and Salts",
+          "topic": "Amphiprotic Brønsted–Lowry Species",
+          "studyTip": "An amphiprotic ion must possess at least one ionizable H⁺ to donate and a lone pair/negative charge to accept H⁺."
+        },
+        {
+          "id": 7,
+          "question": "A silvery-white metal X reacts with water at room temperature to produce a water-soluble compound Y and a colourless gas Z. The reaction is highly exothermic and Z catches fire immediately during the reaction. The aqueous solution of Y reacts with a stoichiometric amount of dilute HCl to give a solution of pH = 7. What are X, Y, and Z respectively?",
+          "options": [
+            "Al, Al(OH)₃, H₂",
+            "Na, NaOH, H₂O",
+            "K, KCl, H₂",
+            "Na, NaOH, H₂"
+          ],
+          "correctIndex": 3,
+          "explanation": "Sodium (Na) is a silvery-white alkali metal that reacts violently and exothermically with cold water to form soluble NaOH (strong alkali) and H₂ gas, which ignites immediately. Neutralizing NaOH with stoichiometric HCl yields neutral NaCl(aq) with pH = 7.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Reaction of Alkali Metals with Cold Water",
+          "studyTip": "Match both the violent cold-water reaction (Na or K) and the soluble alkali product (NaOH) that neutralizes HCl to pH 7."
+        },
+        {
+          "id": 8,
+          "question": "When an object made of metal X is kept in air for a considerable time, it loses its shine and turns almost black due to a layer of substance Y. When an object made of metal Z is kept in damp air, it gets coated with a green layer of substance S. Metal X is the best conductor of electricity, whereas metal Z is the next best conductor. Identify X, Y, Z, and S respectively.",
+          "options": [
+            "Silver, silver sulphide, copper & basic copper carbonate",
+            "Copper, basic copper carbonate, silver & silver sulphide",
+            "Copper, copper oxide, silver & silver sulphide",
+            "Silver, silver sulphide, zinc & zinc carbonate"
+          ],
+          "correctIndex": 0,
+          "explanation": "Silver (Ag) is the best electrical conductor and tarnishes black in air by reacting with trace H₂S to form silver sulphide (Ag₂S). Copper (Cu) is the next best electrical conductor and forms a green patina of basic copper carbonate [CuCO₃·Cu(OH)₂] in damp air.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Corrosion and Tarnishing of Silver and Copper",
+          "studyTip": "Remember: Ag tarnishes black (Ag₂S), while Cu develops a green basic copper carbonate coating."
+        },
+        {
+          "id": 9,
+          "question": "Which of the following beneficiation (ore concentration) processes is used for the mineral bauxite (Al₂O₃·2H₂O)?",
+          "options": [
+            "Froth flotation",
+            "Leaching",
+            "Liquation",
+            "Magnetic separation"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bauxite (Al₂O₃·2H₂O) is concentrated by chemical leaching (Baeyer's process), in which Al₂O₃ dissolves selectively in hot concentrated NaOH as sodium aluminate while insoluble Fe₂O₃ and SiO₂ impurities are filtered off.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Concentration of Bauxite Ore (Baeyer's Leaching)",
+          "studyTip": "Use chemical leaching when the desired metal oxide is amphoteric or soluble in a selective reagent while gangue is not."
+        },
+        {
+          "id": 10,
+          "question": "Why is NaCN added as a depressant in the froth flotation process when an ore contains a mixture of ZnS and PbS?",
+          "options": [
+            "ZnS forms a soluble complex, Na₂[Zn(CN)₄], while PbS forms the froth.",
+            "PbS forms a soluble complex, Na₂[Pb(CN)₄], while ZnS forms the froth.",
+            "Pb(CN)₂ gets precipitated without any effect on ZnS.",
+            "Zn(CN)₂ gets precipitated without any effect on PbS."
+          ],
+          "correctIndex": 0,
+          "explanation": "In separating ZnS from PbS by froth flotation, NaCN acts as a depressant that reacts selectively with ZnS to form the soluble complex Na₂[Zn(CN)₄], preventing ZnS from entering the froth and allowing PbS to be floated.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Depressants in Froth Flotation",
+          "studyTip": "NaCN selectively complexes ZnS as soluble Na₂[Zn(CN)₄] so only PbS rises with the froth."
+        },
+        {
+          "id": 11,
+          "question": "What is the correct IUPAC name of the compound CH₃–CO–CH₂–CH(OH)–CHO?",
+          "options": [
+            "5-Oxo-4-hydroxypentan-2-one",
+            "4-Hydroxy-5-al-pentan-2-one",
+            "2-Hydroxy-4-oxopentanal",
+            "1-al-4-oxo-pentan-2-ol"
+          ],
+          "correctIndex": 2,
+          "explanation": "Among aldehyde (–CHO), ketone (–CO–), and alcohol (–OH), the aldehyde group has highest IUPAC priority and gets C-1 and suffix '-al'. Numbering from –CHO places –OH at C-2 ('hydroxy') and –CO– at C-4 ('oxo'). Alphabetically, 'hydroxy' precedes 'oxo': 2-Hydroxy-4-oxopentanal.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "IUPAC Nomenclature of Polyfunctional Compounds",
+          "studyTip": "Assign C-1 to the highest-priority principal group (here –CHO) and list substituent prefixes alphabetically."
+        },
+        {
+          "id": 12,
+          "question": "Read the Assertion (A) and Reason (R) to mark the correct option.\nAssertion (A): But-1-ene and 2-Methylpropene are position isomers.\nReason (R): Position isomers have the same molecular formula but differ with respect to the position of the multiple bonds or functional group.",
+          "options": [
+            "Assertion and Reason both are correct statements and Reason is the correct explanation for Assertion.",
+            "Assertion and Reason both are correct statements but Reason is not the correct explanation for Assertion.",
+            "Assertion is a correct statement but Reason is a wrong statement.",
+            "Assertion is a wrong statement but Reason is a correct statement."
+          ],
+          "correctIndex": 3,
+          "explanation": "But-1-ene (4-carbon linear chain) and 2-Methylpropene (3-carbon branched chain) differ in their carbon skeleton, so they are chain isomers, not position isomers. Thus Assertion (A) is wrong, whereas Reason (R) accurately defines position isomers.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Chain vs Position Structural Isomerism",
+          "studyTip": "Check the length of the longest continuous carbon chain first: a change in parent chain length means chain isomerism."
+        },
+        {
+          "id": 13,
+          "question": "Which of the following is the correct IUPAC name?",
+          "options": [
+            "3-Ethyl-4,4-dimethylheptane",
+            "4,4-Dimethyl-3-ethylheptane",
+            "5-Ethyl-4,4-dimethylheptane",
+            "4,4-Bis(methyl)-3-ethylheptane"
+          ],
+          "correctIndex": 0,
+          "explanation": "For the 7-carbon heptane chain, numbering from the end that gives lower locants produces (3, 4, 4) rather than (4, 4, 5). Ignoring the multiplying prefix 'di-', 'ethyl' comes alphabetically before 'methyl', giving 3-Ethyl-4,4-dimethylheptane.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "IUPAC Lowest Locant & Alphabetization Rules",
+          "studyTip": "Always minimize the first point of difference in the locant set and ignore prefixes like 'di-' when alphabetizing."
+        },
+        {
+          "id": 14,
+          "question": "Four metals A, B, C, and D are added separately to aqueous salt solutions with these observations: A gives displacement with CuSO₄ and AgNO₃ (no reaction with FeSO₄, Al₂(SO₄)₃); B gives displacement with FeSO₄, CuSO₄, and AgNO₃ (no reaction with Al₂(SO₄)₃); C displaces all four including Al₂(SO₄)₃; D gives no reaction with any of the four. What is the correct decreasing order of reactivity?",
+          "options": [
+            "C > A > B > D",
+            "D > A > B > C",
+            "D > B > A > C",
+            "C > B > A > D"
+          ],
+          "correctIndex": 3,
+          "explanation": "C displaces Al, so C is the most reactive. B displaces Fe (unlike A) but not Al, so Al > B > Fe > A. A displaces Cu and Ag, while D displaces none (even Ag). Hence the decreasing reactivity order is C > B > A > D.",
+          "chapter": "Metals and Non-metals",
+          "topic": "Reactivity Series via Metal Displacement",
+          "studyTip": "Count how many salt solutions each metal displaces (using Al > Fe > Cu > Ag) to rank reactivity cleanly."
+        },
+        {
+          "id": 15,
+          "question": "A hydrocarbon A (C₃H₈) on treatment with chlorine in the presence of sunlight forms compound B as the major product. Reaction of B with aqueous KOH gives C, which upon treatment with concentrated H₂SO₄ at 443 K yields D. Hydrogenation of D gives back A. What is the correct sequence of reactions involved?",
+          "options": [
+            "Substitution, substitution, addition, dehydration",
+            "Substitution, substitution, dehydration, addition",
+            "Substitution, dehydration, addition, addition",
+            "Addition, substitution, dehydration, substitution"
+          ],
+          "correctIndex": 1,
+          "explanation": "Step 1: C₃H₈ + Cl₂ (sunlight) → chloropropane (free-radical substitution). Step 2: chloropropane + aq. KOH → propanol (nucleophilic substitution). Step 3: propanol with conc. H₂SO₄ at 443 K → propene (dehydration). Step 4: propene + H₂ → propane (addition).",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Organic Reaction Pathways of Hydrocarbons",
+          "studyTip": "Remember: alkane + Cl₂/hν and haloalkane + aq. KOH are substitutions, hot conc. H₂SO₄ causes dehydration, and H₂ across C=C is addition."
+        },
+        {
+          "id": 16,
+          "question": "The difference in the number of hydrogen atoms present in the third homologue of the alkane series and the second homologue of the alkene series is X. The sum of the hydrogen atoms present in the first homologue of the alkene series and the first homologue of the alkyne series is Y. What is the value of Y − X?",
+          "options": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "correctIndex": 1,
+          "explanation": "The 3rd alkane is propane (C₃H₈, 8 H atoms) and the 2nd alkene is propene (C₃H₆, 6 H atoms), so X = 8 − 6 = 2. The 1st alkene is ethene (C₂H₄, 4 H atoms) and the 1st alkyne is ethyne (C₂H₂, 2 H atoms), so Y = 4 + 2 = 6. Therefore Y − X = 6 − 2 = 4.",
+          "chapter": "Carbon and its Compounds",
+          "topic": "Homologous Series Formulas",
+          "studyTip": "Note that the alkene and alkyne series begin at n = 2 carbons (ethene C₂H₄ and ethyne C₂H₂), whereas alkanes start at n = 1 (CH₄)."
+        },
+        {
+          "id": 17,
+          "question": "The number of moles of magnesium phosphate that will contain 0.25 moles of oxygen atoms is 3.125 × 10^y. What is the value of y?",
+          "options": [
+            "−1",
+            "−3",
+            "−2",
+            "2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Magnesium phosphate has the formula Mg₃(PO₄)₂, so 1 mole contains 2 × 4 = 8 moles of oxygen atoms. Therefore 0.25 moles of oxygen atoms correspond to 0.25 / 8 = 0.03125 = 3.125 × 10⁻² moles of Mg₃(PO₄)₂, giving y = −2.",
+          "chapter": "Mole Concept and Solutions",
+          "topic": "Stoichiometric Atom Counting in Ionic Formulas",
+          "studyTip": "Write the balanced chemical formula Mg₃(PO₄)₂ carefully before multiplying oxygen subscripts by 2."
+        },
+        {
+          "id": 18,
+          "question": "3.42 g of sucrose (C₁₂H₂₂O₁₁) is dissolved in 18 g of water in a beaker. If the total number of oxygen atoms in the solution is expressed as 66.8 × 10^x, what is the value of x?",
+          "options": [
+            "21",
+            "22",
+            "23",
+            "24"
+          ],
+          "correctIndex": 1,
+          "explanation": "Molar mass of sucrose is 342 g/mol, so 3.42 g = 0.01 mol sucrose, contributing 0.01 × 11 = 0.11 mol O atoms. 18 g water = 1 mol H₂O, contributing 1 mol O atoms. Total O atoms = 1.11 × 6.022 × 10²³ ≈ 6.68 × 10²³ = 66.8 × 10²², so x = 22.",
+          "chapter": "Mole Concept and Solutions",
+          "topic": "Avogadro Number and Total Atom Count in Solutions",
+          "studyTip": "Include oxygen atoms from both the solute (sucrose) and the solvent (water) when counting total oxygen atoms."
+        },
+        {
+          "id": 19,
+          "question": "Two elements A and B contain 13 and 8 protons respectively, while the numbers of neutrons in A and B are 14 and 8 respectively. What is the formula unit mass of the compound formed between A and B?",
+          "options": [
+            "43 u",
+            "75 u",
+            "102 u",
+            "118 u"
+          ],
+          "correctIndex": 2,
+          "explanation": "Element A (Z = 13, Al) has valency 3 and mass number 13 + 14 = 27 u. Element B (Z = 8, O) has valency 2 and mass number 8 + 8 = 16 u. They combine to form A₂B₃ (Al₂O₃), whose formula unit mass is 2(27) + 3(16) = 54 + 48 = 102 u.",
+          "chapter": "Atomic Structure",
+          "topic": "Valency and Formula Unit Mass",
+          "studyTip": "Determine each element's valency from its atomic number (proton count) and its atomic mass from protons + neutrons."
+        },
+        {
+          "id": 20,
+          "question": "An oxide of nitrogen has a vapour density of 54. If the molecular formula of the oxide is N_xO_y, what is the value of x + y?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "7"
+          ],
+          "correctIndex": 3,
+          "explanation": "Molar mass = 2 × Vapour Density = 2 × 54 = 108 g/mol. Setting 14x + 16y = 108 gives 7x + 8y = 54. The only positive integer solution is x = 2 and y = 5 (N₂O₅: 28 + 80 = 108 g/mol). Hence x + y = 2 + 5 = 7.",
+          "chapter": "Mole Concept and Solutions",
+          "topic": "Vapour Density and Molecular Formula Determination",
+          "studyTip": "Use Molecular Mass = 2 × Vapour Density and check integer solutions to 14x + 16y = M."
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "title": "Biology",
+      "questionCount": 20,
+      "noHints": true,
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which one of the following statements is incorrect?",
+          "options": [
+            "Cell compartmentalization is absent in prokaryotes.",
+            "Mitochondria are absent in bacteria.",
+            "Amoeba is an example of prokaryotic cells.",
+            "Chloroplast is absent in E. coli."
+          ],
+          "correctIndex": 2,
+          "explanation": "Amoeba is a unicellular eukaryotic protozoan with a true membrane-bound nucleus and organelles, not a prokaryotic cell.",
+          "chapter": "Cell Biology",
+          "topic": "Prokaryotic vs Eukaryotic Organization",
+          "studyTip": "Distinguish unicellular eukaryotes (Amoeba, Paramoecium, Yeast) from prokaryotes (bacteria like E. coli)."
+        },
+        {
+          "id": 2,
+          "question": "Golgi body is a cellular organelle found in plants and animals. Which among the following statements are correct about Golgi body? (a) Provides mechanical strength to cells; (b) It is also present in cytoplasm of bacteria; (c) It receives, processes and packages insulin in secretory vesicles; (d) Suicide bags of cells are formed from Golgi body.",
+          "options": [
+            "(a) and (b)",
+            "(b) and (c)",
+            "(c) and (d)",
+            "(a) and (d)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Golgi apparatus processes, modifies, and packages secretory proteins like insulin into secretory vesicles (c) and gives rise to lysosomes—the suicide bags of the cell (d). It is absent in prokaryotic bacteria and does not provide mechanical strength.",
+          "chapter": "Cell Biology",
+          "topic": "Functions of the Golgi Apparatus",
+          "studyTip": "Remember the Golgi body packages secretory proteins and produces primary lysosomes."
+        },
+        {
+          "id": 3,
+          "question": "According to the fluid mosaic model of the plasma membrane proposed by S.J. Singer and G.L. Nicolson, which of the following statements are true? (a) Its 'fluid' nature is due to flexibility of the phospholipid bilayer; (b) Its 'mosaic' nature is due to scattered distribution of proteins; (c) Water can diffuse freely in and out of the plasma membrane; (d) Glucose can diffuse freely in and out of the plasma membrane.",
+          "options": [
+            "(a), (b), (c), & (d)",
+            "(a), (b) & (c)",
+            "(a), (b) & (d)",
+            "(b), (c) & (d)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Phospholipid bilayer fluidity accounts for the 'fluid' nature (a), embedded/scattered proteins create the 'mosaic' pattern (b), and water diffuses freely via osmosis (c). Glucose is a large polar molecule that cannot freely diffuse across the lipid core and requires carrier-mediated transport.",
+          "chapter": "Cell Biology",
+          "topic": "Fluid Mosaic Model & Membrane Permeability",
+          "studyTip": "Large polar solutes like glucose require carrier proteins (facilitated diffusion/active transport), unlike water."
+        },
+        {
+          "id": 4,
+          "question": "Chromosomes are thread-like structures carrying genetic information. Which of the following statements are true? (a) A metacentric chromosome appears V-shaped during anaphase; (b) Humans have 22 pairs of autosomes and one pair of sex chromosomes; (c) Children's sex is determined by their father's sex chromosomes; (d) In tortoise, temperature determines the sex of the hatchlings.",
+          "options": [
+            "(a), (b), (c) and (d)",
+            "(a), (b) and (c) only",
+            "(a), (b) and (d) only",
+            "(b), (c) and (d) only"
+          ],
+          "correctIndex": 0,
+          "explanation": "All four statements are correct: metacentric chromosomes have equal arms and appear V-shaped at anaphase; humans have 22 pairs of autosomes + 1 pair of sex chromosomes (XX/XY); the father's sperm (X or Y) determines child sex; and reptiles like tortoises exhibit temperature-dependent sex determination.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Chromosome Morphology & Sex Determination",
+          "studyTip": "Recall both chromosomal sex determination in humans and environmental (temperature) sex determination in reptiles."
+        },
+        {
+          "id": 5,
+          "question": "Read the following statements: Assertion (A) and Reason (R), and tick the correct option.\nAssertion (A): Veins have thin walls in comparison to arteries.\nReason (R): Because all veins carry deoxygenated blood to the heart.",
+          "options": [
+            "A and R are both true.",
+            "A is true and R is false.",
+            "A is false and R is true.",
+            "A and R are both false."
+          ],
+          "correctIndex": 1,
+          "explanation": "Veins indeed have thinner walls than arteries because blood inside them flows at much lower pressure (A is true). However, not all veins carry deoxygenated blood—the pulmonary veins carry oxygenated blood from the lungs to the left atrium (R is false).",
+          "chapter": "Life Processes",
+          "topic": "Structure and Function of Blood Vessels",
+          "studyTip": "Remember the pulmonary vein is the key exception that carries oxygenated blood."
+        },
+        {
+          "id": 6,
+          "question": "Read the following statements: Assertion (A) and Reason (R), and tick the correct option.\nAssertion (A): A neuron transmits electrical signals in one direction.\nReason (R): Chemical signals received by the dendrite of a neuron are converted subsequently into electrical impulses.",
+          "options": [
+            "A and R are both true.",
+            "A is true and R is false.",
+            "A is false and R is true.",
+            "A and R are both false."
+          ],
+          "correctIndex": 0,
+          "explanation": "At a chemical synapse, neurotransmitters released from the preceding axon terminal bind to receptors on the dendrite, setting off an electrical impulse that travels along the axon in one direction. Both A and R are true.",
+          "chapter": "Control and Coordination",
+          "topic": "Unidirectional Nerve Impulse Transmission",
+          "studyTip": "Synapses act as one-way valves because neurotransmitter vesicles reside only on the presynaptic axon terminal."
+        },
+        {
+          "id": 7,
+          "question": "Which of the following statements is not correct?",
+          "options": [
+            "Cardiac muscle cells have a greater number of mitochondria than skeletal muscle cells.",
+            "Cardiac muscle cells and skeletal muscle cells are both involuntary in nature.",
+            "Cardiac muscle cells are smaller in size than skeletal muscle cells.",
+            "Skeletal muscle cells have a greater number of nuclei than cardiac muscle cells."
+          ],
+          "correctIndex": 1,
+          "explanation": "Cardiac muscle is involuntary, whereas skeletal (striated) muscle is under conscious control and is voluntary. Therefore claiming that both are involuntary is incorrect.",
+          "chapter": "Tissues and Muscle Physiology",
+          "topic": "Comparison of Cardiac and Skeletal Muscle",
+          "studyTip": "Distinguish voluntary multinucleated skeletal muscle from involuntary uninucleate/branched cardiac muscle."
+        },
+        {
+          "id": 8,
+          "question": "Goats have longer small intestines in comparison to tigers. Which of the following statements provide the most appropriate explanation? (a) Because food of goat is rich in cellulose; (b) Because a longer small intestine provides the necessary time for proper digestion of cellulose; (c) Because goats lack cellulase enzyme and depend on symbiotic bacteria in their gut; (d) Because goat small intestine is a rich source of lipase.",
+          "options": [
+            "(a) and (d)",
+            "(b) and (d)",
+            "(c) and (d)",
+            "(a), (b) and (c)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Herbivores such as goats consume plant matter rich in cellulose (a). Mammals lack endogenous cellulase and rely on microbial fermentation (c), requiring a longer small intestine to provide adequate time for cellulose digestion and absorption (b).",
+          "chapter": "Life Processes",
+          "topic": "Herbivore vs Carnivore Small Intestine Length",
+          "studyTip": "Relate herbivore intestine length directly to slow cellulose digestion, rather than fat/lipase digestion."
+        },
+        {
+          "id": 9,
+          "question": "Read the following statements: Assertion (A) and Reason (R), and tick the correct option.\nAssertion (A): Human metabolic activities are regulated by thyroid hormones.\nReason (R): Thyroid gland is an exocrine gland located behind the neck.",
+          "options": [
+            "A and R are both true.",
+            "A is true but R is false.",
+            "A is false and R is true.",
+            "A and R are both false."
+          ],
+          "correctIndex": 1,
+          "explanation": "Thyroid hormones (thyroxine/T₄ and T₃) regulate basal metabolic rate of carbohydrates, proteins, and fats (A is true). However, the thyroid is an endocrine (ductless) gland located in the front of the neck around the trachea, not an exocrine gland behind the neck (R is false).",
+          "chapter": "Control and Coordination",
+          "topic": "Endocrine Role and Location of Thyroid Gland",
+          "studyTip": "Hormone-secreting glands like the thyroid are ductless endocrine glands located anteriorly in the neck."
+        },
+        {
+          "id": 10,
+          "question": "Which of the following is the wrong statement for C₃ plants?",
+          "options": [
+            "The first stable product of photosynthesis is 3-phosphoglyceric acid.",
+            "They exhibit high photorespiration.",
+            "Sugarcane is an example of C₃ plants.",
+            "The primary CO₂ acceptor is Ribulose-1,5-bisphosphate."
+          ],
+          "correctIndex": 2,
+          "explanation": "Sugarcane (along with maize and sorghum) is a C₄ plant with Kranz anatomy whose first stable product is oxaloacetic acid, not a C₃ plant.",
+          "chapter": "Life Processes",
+          "topic": "C₃ vs C₄ Photosynthetic Pathways",
+          "studyTip": "Remember classic C₄ examples: maize, sugarcane, and sorghum."
+        },
+        {
+          "id": 11,
+          "question": "In a genetic study of peas, careful and controlled cross-breeding of pea plants for several generations yields tall plants and inflated pods together. Which of the following statements are correct? (a) Both genes for tallness and pod shape are on the same chromosome; (b) This is an example of epistasis; (c) This is an example of linkage; (d) It supports Mendel's Law of Dominance.",
+          "options": [
+            "(a), (b), (c) & (d)",
+            "(a), (b) and (c)",
+            "(a), (c) and (d)",
+            "(b), (c) and (d)"
+          ],
+          "correctIndex": 2,
+          "explanation": "In Pisum sativum, the genes for plant height and pod shape both lie on chromosome 4 (a) and exhibit genetic linkage (c), while consistent expression of dominant tall and inflated traits supports Mendel's Law of Dominance (d). It is not epistasis.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Linkage vs Dominance in Pea Genetics",
+          "studyTip": "Co-inheritance of two traits on the same chromosome reflects linkage, whereas masking of another gene locus is epistasis."
+        },
+        {
+          "id": 12,
+          "question": "Which one of the following statements is not correct for anaerobic respiration?",
+          "options": [
+            "Glucose is broken down to pyruvate.",
+            "Occurs in absence of oxygen.",
+            "Complete oxidation of glucose.",
+            "Occurs in muscle cells during intense exercise."
+          ],
+          "correctIndex": 2,
+          "explanation": "Anaerobic respiration results in incomplete oxidation of glucose (forming ethanol + CO₂ in yeast or lactic acid in muscle cells), releasing far less ATP than complete aerobic oxidation.",
+          "chapter": "Life Processes",
+          "topic": "Aerobic vs Anaerobic Respiration",
+          "studyTip": "Complete oxidation of glucose to CO₂ and H₂O happens only in aerobic respiration."
+        },
+        {
+          "id": 13,
+          "question": "An experimenter analyzed 256 offspring of the F₂ generation obtained by selfing F₁ hybrids and observed that 37.5% of the F₂ plants showed parental phenotypes. Considering complete dominance and independent assortment, the original parents must be:",
+          "options": [
+            "RRYY × RRyy",
+            "RRyy × rrYY",
+            "RRyy × rryy",
+            "RRYY × rryy"
+          ],
+          "correctIndex": 1,
+          "explanation": "In a dihybrid F₂ cross (9:3:3:1), the two middle classes (R_yy and rrY_) each form 3/16 = 18.75%, summing to 6/16 = 37.5%. For 37.5% of F₂ to have parental phenotypes, the parents must be RRyy × rrYY (yielding 3/16 R_yy + 3/16 rrY_ = 37.5%). By contrast, RRYY × rryy gives 10/16 = 62.5% parental.",
+          "chapter": "Heredity and Evolution",
+          "topic": "Parental vs Recombinant Phenotype Proportions in F₂",
+          "studyTip": "Match 3/16 + 3/16 = 37.5% with parents carrying one dominant and one recessive trait each (RRyy × rrYY)."
+        },
+        {
+          "id": 14,
+          "question": "In response to a touch stimulus, the closing of leaflets of Mimosa pudica starts from the point of contact and spreads to adjacent leaflets. This closing and drooping of leaves is due to:",
+          "options": [
+            "Flow of excess sugar away from the leaves resulting in cell flaccidity and wilting",
+            "Change in turgor pressure of leaf tissues",
+            "Rapid ascent of sap to the leaves",
+            "Growth hormone retardation in the leaf zone"
+          ],
+          "correctIndex": 1,
+          "explanation": "Touch triggers electrical/chemical signals causing rapid exit of K⁺ and water from cells in the pulvinus at the leaflet base, reducing turgor pressure so the leaflets fold and droop (thigmonasty/seismonasty).",
+          "chapter": "Control and Coordination",
+          "topic": "Turgor-Driven Nastic Movement in Mimosa pudica",
+          "studyTip": "Nastic movements in Mimosa pudica are rapid and growth-independent, driven by turgor pressure shifts."
+        },
+        {
+          "id": 15,
+          "question": "Poisons like cyanide inhibit Na⁺ efflux and K⁺ influx during cellular transport. This inhibitory effect is reversed by an injection of ATP. This demonstrates that:",
+          "options": [
+            "ATP is a carrier of K⁺ into the cell.",
+            "K⁺ uptake occurs through active membrane transport.",
+            "ATP neutralizes cyanides as an antidote.",
+            "ATP is hydrolyzed by ATPase to release energy."
+          ],
+          "correctIndex": 1,
+          "explanation": "Cyanide blocks mitochondrial ATP synthesis; restoring Na⁺/K⁺ pumping by supplying ATP proves that K⁺ uptake (coupled with Na⁺ efflux via the Na⁺/K⁺ pump) requires metabolic energy and occurs via active membrane transport.",
+          "chapter": "Cell Biology",
+          "topic": "Active Transport and Metabolic Energy Coupling",
+          "studyTip": "When an ATP synthesis inhibitor halts ion uptake and exogenous ATP restores it, the transport process is active."
+        },
+        {
+          "id": 16,
+          "question": "If the photosynthetic photon flux density is kept constant and lights of different colours are provided to a plant, what will be the order of induction of photosynthesis?",
+          "options": [
+            "Red light > white light > blue light > green light",
+            "White light > red light > blue light > green light",
+            "Red light > blue light > white light > green light",
+            "Blue light > red light > white light > green light"
+          ],
+          "correctIndex": 1,
+          "explanation": "White light provides the full visible spectrum enabling cooperative excitation of both photosystems and accessory pigments, yielding the highest induction. Among monochromatic wavelengths, red light drives greater photosynthesis than blue light, while green light is largely reflected and least effective.",
+          "chapter": "Life Processes",
+          "topic": "Action Spectrum and Light Quality in Photosynthesis",
+          "studyTip": "Remember the photosynthesis ranking under full vs monochromatic light: white > red > blue > green."
+        },
+        {
+          "id": 17,
+          "question": "Match Column I with Column II and choose the correct answer: Column I: (A) Bast fibre, (B) Chlorenchyma, (C) Vessels, (D) Sclerenchyma. Column II: (i) photosynthesis, (ii) transport of water and minerals, (iii) phloem, (iv) hypodermis.",
+          "options": [
+            "A-i, B-iv, C-ii, D-iii",
+            "A-ii, B-i, C-iii, D-iv",
+            "A-iii, B-i, C-ii, D-iv",
+            "A-ii, B-iii, C-i, D-iv"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bast fibres are sclerenchymatous fibres associated with phloem (A-iii); chlorenchyma contains chloroplasts for photosynthesis (B-i); xylem vessels conduct water and minerals (C-ii); and sclerenchyma forms the mechanical hypodermis in monocot stems (D-iv).",
+          "chapter": "Plant Tissues",
+          "topic": "Plant Tissue Types and Functions",
+          "studyTip": "Pair bast fibres with phloem and vessels with xylem water transport to eliminate distractors quickly."
+        },
+        {
+          "id": 18,
+          "question": "Read the Assertion (A) and Reason (R) to mark the correct option.\nAssertion (A): The uptake of nutrients like Zn and Co by plant roots is limited.\nReason (R): These nutrients are required in high quantities for promotion of plant growth.",
+          "options": [
+            "Both A and R are true and R is the correct explanation to A.",
+            "Both A and R are true and R is not the correct explanation to A.",
+            "A is true and R is false.",
+            "A is false and R is true."
+          ],
+          "correctIndex": 2,
+          "explanation": "Zinc (Zn) and Cobalt (Co) are trace/micronutrient elements absorbed in very small, limited quantities by roots (A is true). They are required only in minute amounts rather than high quantities (R is false).",
+          "chapter": "Plant Nutrition",
+          "topic": "Micronutrients vs Macronutrients",
+          "studyTip": "Classify Zn, Cu, Mn, B, Mo, and Co as micronutrients needed in trace amounts."
+        },
+        {
+          "id": 19,
+          "question": "Read the Assertion (A) and Reason (R) to mark the correct option.\nAssertion (A): Mitochondrion is a semi-autonomous organelle of a cell.\nReason (R): The circular genome of a mitochondrion codes for some of its proteins and enzymes.",
+          "options": [
+            "Both A and R are true and R is the correct explanation to A.",
+            "Both A and R are true and R is not the correct explanation to A.",
+            "A is true and R is false.",
+            "A is false and R is true."
+          ],
+          "correctIndex": 0,
+          "explanation": "Mitochondria are called semi-autonomous because they possess their own circular DNA and 70S ribosomes to synthesize some of their own proteins and enzymes while relying on nuclear DNA for the rest. Thus both A and R are true and R explains A.",
+          "chapter": "Cell Biology",
+          "topic": "Semi-Autonomous Nature of Mitochondria",
+          "studyTip": "Both mitochondria and plastids are semi-autonomous because they contain circular DNA and ribosomes."
+        },
+        {
+          "id": 20,
+          "question": "Read the Assertion (A) and Reason (R) to mark the correct option.\nAssertion (A): The spindle fibres are responsible for the anaphasic movements of chromosomes.\nReason (R): Colchicine prevents spindle formation by binding to tubulin.",
+          "options": [
+            "Both A and R are true and R is the correct explanation to A.",
+            "Both A and R are true and R is not the correct explanation to A.",
+            "A is true and R is false.",
+            "A is false and R is true."
+          ],
+          "correctIndex": 1,
+          "explanation": "Spindle fibres attach to kinetochores and pull sister chromatids to opposite poles during anaphase (A is true). Colchicine inhibits microtubule polymerization by binding tubulin, blocking spindle assembly (R is true). However, colchicine's mechanism does not explain how spindle fibres drive anaphasic movement.",
+          "chapter": "Cell Division",
+          "topic": "Mitotic Spindle and Colchicine Action",
+          "studyTip": "Distinguish an independent factual statement about a mitotic inhibitor (colchicine) from a causal explanation of normal anaphase."
         }
       ]
     }

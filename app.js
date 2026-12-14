@@ -391,6 +391,7 @@ const DOM = {
   feedbackPanel: document.getElementById("feedbackPanel"),
   feedbackVerdict: document.getElementById("feedbackVerdict"),
   qExplanation: document.getElementById("qExplanation"),
+  hintWrap: document.querySelector(".hint-dropdown-wrap"),
   btnToggleHint: document.getElementById("btnToggleHint"),
   hintChevron: document.getElementById("hintChevron"),
   hintText: document.getElementById("hintText"),
@@ -469,6 +470,7 @@ function init() {
       window.QuizFirebase.getDailyQuestions().then(daily => {
         if (daily && Array.isArray(daily) && daily.length) {
           window.dailyTests = daily;
+          updateSubjectStatuses();
         }
       }).catch(() => {});
     }
@@ -615,6 +617,21 @@ function getSubjectStatusForCandidate(rawName, dayNumber, subjectId) {
   return hasTerminated ? "terminated" : "available";
 }
 
+function getSubjectTestForDay(dayNumber, subjectId) {
+  let testData = null;
+  const dayKey = String(dayNumber);
+  if (typeof TESTS_BY_DAY !== "undefined" && TESTS_BY_DAY && Array.isArray(TESTS_BY_DAY[dayKey])) {
+    testData = TESTS_BY_DAY[dayKey].find(t => t.id === subjectId);
+  }
+  if ((!testData || !testData.questions || !testData.questions.length) && Number(dayNumber) === getLatestUnlockedDay() && window.dailyTests && Array.isArray(window.dailyTests)) {
+    testData = window.dailyTests.find(t => t.id === subjectId);
+  }
+  if ((!testData || !testData.questions || !testData.questions.length) && Number(dayNumber) <= 1 && typeof DEFAULT_TESTS !== "undefined") {
+    testData = DEFAULT_TESTS.find(t => t.id === subjectId);
+  }
+  return testData;
+}
+
 function updateSubjectStatuses() {
   if (!DOM.subjectButtons || !DOM.subjectButtons.length) return;
   const rawName = DOM.inputUserName ? DOM.inputUserName.value.trim() : (AppState.candidateName || Storage.getLastUser());
@@ -622,6 +639,15 @@ function updateSubjectStatuses() {
 
   DOM.subjectButtons.forEach(btn => {
     const subjectId = btn.dataset.subject;
+    const metaEl = btn.querySelector(".subject-meta");
+    if (metaEl) {
+      const testData = getSubjectTestForDay(dayNum, subjectId);
+      const count = (testData && Array.isArray(testData.questions) && testData.questions.length)
+        ? testData.questions.length
+        : (testData && Number(testData.questionCount)) || 25;
+      metaEl.textContent = `${count} questions`;
+    }
+
     const status = rawName ? getSubjectStatusForCandidate(rawName, dayNum, subjectId) : "available";
     const badge = btn.querySelector(".subject-status-badge");
     const chevron = btn.querySelector(".chevron");
@@ -690,17 +716,7 @@ function selectSubject(subjectId) {
     return;
   }
 
-  let testData = null;
-  const dayKey = String(AppState.selectedDay);
-  if (typeof TESTS_BY_DAY !== "undefined" && TESTS_BY_DAY && Array.isArray(TESTS_BY_DAY[dayKey])) {
-    testData = TESTS_BY_DAY[dayKey].find(t => t.id === subjectId);
-  }
-  if ((!testData || !testData.questions || !testData.questions.length) && Number(AppState.selectedDay) === getLatestUnlockedDay() && window.dailyTests && Array.isArray(window.dailyTests)) {
-    testData = window.dailyTests.find(t => t.id === subjectId);
-  }
-  if ((!testData || !testData.questions || !testData.questions.length) && Number(AppState.selectedDay) <= 1 && typeof DEFAULT_TESTS !== "undefined") {
-    testData = DEFAULT_TESTS.find(t => t.id === subjectId);
-  }
+  const testData = getSubjectTestForDay(AppState.selectedDay, subjectId);
 
   if (!testData || !testData.questions || !testData.questions.length) {
     alert(`Questions for Day ${AppState.selectedDay} have not been added yet.`);
@@ -759,7 +775,13 @@ function renderQuestion(idx) {
   DOM.feedbackPanel.style.display = "none";
   DOM.hintText.style.display = "none";
   DOM.btnToggleHint.classList.remove("open");
-  DOM.hintText.textContent = q.hint || "No hint available.";
+
+  const hintContent = (q && typeof q.hint === "string") ? q.hint.trim() : "";
+  const showHint = Boolean(hintContent) && !AppState.currentSubject?.noHints;
+  if (DOM.hintWrap) {
+    DOM.hintWrap.style.display = showHint ? "" : "none";
+  }
+  DOM.hintText.textContent = showHint ? hintContent : "";
   DOM.btnNext.disabled = true;
   DOM.btnNext.textContent = (idx === total - 1) ? "Finish test" : "Next";
 
